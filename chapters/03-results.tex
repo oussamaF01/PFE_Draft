@@ -305,18 +305,46 @@ The remaining overload events occurred primarily in scenarios where the total of
 
 Figure~\ref{fig:slice_load_distribution} shows the distribution of eMBB, URLLC, and mMTC load among the gNodeBs.
 
-\begin{figure}[htbp]
+\begin{figure}[p]
     \centering
-    \resultfigure{0.95\linewidth}{figures/slice_load_distribution.pdf}
-    \caption{Slice-level load distribution across the gNodeBs for the baseline and proposed controllers.}
+    \includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{img/output(6).png}
+    \caption{Per-slice load distribution across six evaluation scenarios before and after hierarchical reinforcement-learning control. Hatched bars represent the default network state and solid bars represent the state after control. The dashed line marks the normalized overload threshold.}
     \label{fig:slice_load_distribution}
 \end{figure}
 
 The slice-aware state representation enables the upper-level controller to distinguish between a cell that is overloaded by high-throughput eMBB traffic and one that is affected by delay-sensitive URLLC traffic or a large population of mMTC devices. This distinction is important because equal total cell loads do not necessarily imply equal service conditions.
 
-For the eMBB slice, the proposed controller reduced the slice-level imbalance from \textbf{[value]} to \textbf{[value]}. The corresponding reductions for URLLC and mMTC were \textbf{[value]} and \textbf{[value]}, respectively.
+Across the six scenarios in Figure~\ref{fig:slice_load_distribution}, the controller redistributes the dominant slice away from the initially most-loaded gNodeB. In the single-cell-overload case, the initial load of gNodeB~0 decreases from $1.10$ to $0.93$, while the loads of gNodeBs~1 and~2 increase from $0.75$ and $0.70$ to $0.84$ and $0.78$, respectively. All three cells consequently remain below the normalized overload threshold after control. In the two-cell mixed-slice case, the initial loads of gNodeBs~0 and~1 decrease from $1.04$ and $1.02$ to $0.91$ and $0.89$, while gNodeB~2 increases from $0.60$ to $0.86$. These changes show that the policy responds to both aggregate congestion and the slice responsible for that congestion.
 
-The largest improvement was observed for the \textbf{[slice name]} slice because \textbf{[brief data-supported explanation]}. The smallest improvement occurred for the \textbf{[slice name]} slice, which can be explained by \textbf{[brief data-supported explanation]}.
+\subsection{Detailed Controller Response Across Scenarios}
+\label{subsec:controller_response_scenarios}
+
+Figure~\ref{fig:embb_redistribution_detail} isolates the eMBB-overload case from Figure~\ref{fig:slice_load_distribution}. Before control, gNodeB~1 carries a normalized eMBB load of $0.90$, compared with $0.24$ at each neighbouring cell. After control, the distribution becomes $0.39$, $0.60$, and $0.39$ for gNodeBs~0, 1, and~2. The overloaded cell therefore releases $0.30$ normalized-load units, with the additional demand distributed symmetrically between its neighbours.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.94\linewidth]{img/output(4).png}
+    \caption{Detailed eMBB load redistribution for the overload-at-gNodeB~1 scenario. Hatched bars show the default state and solid bars show the state after HRL control.}
+    \label{fig:embb_redistribution_detail}
+\end{figure}
+
+The heatmaps in Figures~\ref{fig:upper_agent_scenario_commands} and~\ref{fig:lower_agent_scenario_offsets} expose the decisions that produce the observed redistribution. A negative upper-level bias requests offloading along the indicated direction, whereas a positive value favours retaining traffic at the source side of that relation. The lower agent translates this intention into an A3 offset: negative offsets make the corresponding handover easier and positive offsets make it harder.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{img/upper_agent_bias_varied_neutral_values.png}
+    \caption{Upper-agent slice-bias commands across the six evaluation scenarios. Negative values request offloading, positive values favour retention, and values close to zero indicate a near-neutral command.}
+    \label{fig:upper_agent_scenario_commands}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{img/lower_agent_offsets_final_clean.png}
+    \caption{Lower-agent A3 offsets generated from the upper-level commands across the six evaluation scenarios. Negative offsets facilitate handover in the indicated direction, whereas positive offsets make it more restrictive.}
+    \label{fig:lower_agent_scenario_offsets}
+\end{figure}
+
+The two control levels exhibit consistent directional behaviour. For example, when eMBB is concentrated at gNodeB~1, the upper agent assigns negative eMBB biases to directions $1\!\rightarrow\!0$ and $1\!\rightarrow\!2$ and positive biases to the reverse directions. The lower agent maps these commands to $-6$~dB offsets in the desired offloading directions and $+4$~dB in the reverse directions. The mMTC-overload case produces the same directional pattern specifically in the mMTC column. For high URLLC concentration at gNodeB~0, the strongest response instead appears in the URLLC column. Near-zero values in the other slice columns show that the controller avoids applying an unrelated slice adjustment when the overload is slice-specific.
 
 \subsection{Throughput Satisfaction}
 

@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex main"] 1784713544.12252 "main.aux" "main.bbl" "main" 1784713555.94287 0
+["bibtex main"] 1784719898.43903 "main.aux" "main.bbl" "main" 1784719949.89904 0
   "./references.bib" 1784300998.41184 1443 953a8492d756c3f77c6731d96f2c0575 ""
   "./related_work_load_balancing.bib" 1784219253.46752 2051 f8ed239d062058be81db4efb22e3e3df ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/base/plain.bst" 1292289607 20613 bd3fbfa9f64872b81ac57a0dd2ed855f ""
-  "main.aux" 1784713555.42709 74652 73cdc17fd6e5629659e15c1d9be2e048 "pdflatex"
+  "main.aux" 1784719949.41545 77644 02a2e34ba99f8be5886bd02896d2400f "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1784713544.2255 "/home/oussama/Desktop/EPT_PFE_draft/main.tex" "main.pdf" "main" 1784713555.94313 0
+["pdflatex"] 1784719936.95181 "/home/oussama/Desktop/EPT_PFE_draft/main.tex" "main.pdf" "main" 1784719949.89931 0
   "/etc/texmf/web2c/texmf.cnf" 1783783455.2178 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/home/oussama/Desktop/EPT_PFE_draft/main.tex" 1784305120.1438 3213 5c52c9f8bfe9225e0a249f786c7b3819 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/arabi/ararabeyes.enc" 1166539393 4300 29625246282220eee486459e4bfd8c75 ""
@@ -280,7 +280,7 @@
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1783783553 3640682 e89d22c7cd4be4f9235f7e504f2181d2 ""
   "chapters/01-introduction.tex" 1783772580 16733 5ac6c686c88062af4799c46a8256fbe7 ""
   "chapters/02-content.tex" 1784300998.17684 34513 6bc68a950ca9fdf2386aff19b7fa1d85 ""
-  "chapters/03-results.tex" 1784713532.11989 48431 7005e24bd13ff68c99cfd4d864127233 ""
+  "chapters/03-results.tex" 1784719936.7405 51910 9c36a0d4cdb38e0b7703129ef8fa3e4a ""
   "chapters/04-conclusion.tex" 1784303838.61377 9409 3fed4a9777a4d89f0e46b45d2462d926 ""
   "chapters/04-limitations.tex" 1784292969.22516 17037 caf62e8c51848f29d4510ba8d9740734 ""
   "chapters/System.tex" 1784304242.43501 96167 ad16db6dd09bddf20a9362f5185b586f ""
@@ -312,8 +312,11 @@
   "img/limitation_sinr_vs_spectral_efficiency.png" 1784292942.03873 122224 4f1fe424d6d17fa6e34e9077bc80aeff ""
   "img/limitation_sinr_vs_throughput_per_prb.png" 1784292942.04202 128010 0ef1939440440e61c5f1ea3fc1121a32 ""
   "img/limitation_spectral_efficiency_vs_prbs.png" 1784292942.04034 122280 3d61cbb08c34a29c68424d5f482c3316 ""
+  "img/lower_agent_offsets_final_clean.png" 1784719505.4929 302458 2aec221142c3492e20e94c6d3220c2d9 ""
   "img/lower_agent_training_reward.png" 1784502977.89024 670873 3e003a11f29f84225f7a502daface630 ""
   "img/lower_train_setup.png" 1784304111.13966 154162 4f8094aae233ca2dc8cdfb9e1cff24a3 ""
+  "img/output(4).png" 1784717063.58713 50908 48706428a42b719c8db2647945f97ed4 ""
+  "img/output(6).png" 1784717777.67444 152037 a7fa0849250151462fed62cfdaa5ae27 ""
   "img/paper_style_topology.png" 1783772578 47269 226fa11c2bd9c2acb4120c31c60371d1 ""
   "img/pingpong_comparison.png" 1784713453.58835 988285 56ffa006909c8b12083b4e5d7d325497 ""
   "img/ppo_training_diagnostics.png" 1784493568 328175 0f6143578fe50defe0ba5d8b91ba5d70 ""
@@ -328,14 +331,15 @@
   "img/thd.png" 1783772578 98471 4efc911d52fb85992ecf9570239b6a98 ""
   "img/ue_mobility_handover.png" 1783772578 473569 e9f05c8e334714b34c1193a5a2cd5fc3 ""
   "img/ue_sinr_throughput_delay.png" 1783772578 495655 69f469f98391b9ec3235060e5f51b638 ""
+  "img/upper_agent_bias_varied_neutral_values.png" 1784719661.55174 470783 6e02440781e51aa707b446e2ee0bdbe2 ""
   "img/upper_train_setup.png" 1784304089.38827 128587 807bcaf184deb2a87c4a3c2f577c8bd8 ""
-  "main.aux" 1784713555.42709 74652 73cdc17fd6e5629659e15c1d9be2e048 "pdflatex"
-  "main.bbl" 1784713544.21979 2202 e9164d1babb7b64b39d4bddd2b874fbf "bibtex main"
-  "main.lof" 1784713555.43304 10347 50a6d0ea45ee53c2db5726d0290a5d04 "pdflatex"
-  "main.lot" 1784713555.43304 3297 45a39fb03aa0578e4bfb939bb3d537c0 "pdflatex"
-  "main.out" 1784713555.43288 29851 e90acbb53436856e45dd7f156a9f7980 "pdflatex"
+  "main.aux" 1784719949.41545 77644 02a2e34ba99f8be5886bd02896d2400f "pdflatex"
+  "main.bbl" 1784719898.53229 2202 e9164d1babb7b64b39d4bddd2b874fbf "bibtex main"
+  "main.lof" 1784719949.42213 11572 380aec010dc5651f3990c27ddd4e35ee "pdflatex"
+  "main.lot" 1784719949.42213 3297 779455fd08e9343a372ab70554bfa1f9 "pdflatex"
+  "main.out" 1784719949.42179 30151 2f012794886a40b85879072647037e2d "pdflatex"
   "main.tex" 1784305120.1438 3213 5c52c9f8bfe9225e0a249f786c7b3819 ""
-  "main.toc" 1784713555.43304 28629 3f748aec2c8537e508e1cd3f7212aaa1 "pdflatex"
+  "main.toc" 1784719949.42213 28820 d8d149e33eef4f84dd8d5022ed69d21b "pdflatex"
   (generated)
   "main.aux"
   "main.lof"

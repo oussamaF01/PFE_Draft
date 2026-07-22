@@ -141,57 +141,58 @@
 \contentsline {subsection}{\numberline {\if@rl \I {3.4.4}\else \textLR {4.4.3}\fi }Overload Duration}{\if@rlmain \I {49}\else \textLR {49}\fi }{subsection.4.4.3}%
 \contentsline {section}{\numberline {\if@rl \I {5.4}\else \textLR {4.5}\fi }Slice-Level Performance}{\if@rlmain \I {49}\else \textLR {49}\fi }{section.4.5}%
 \contentsline {subsection}{\numberline {\if@rl \I {1.5.4}\else \textLR {4.5.1}\fi }Slice-Level Load Distribution}{\if@rlmain \I {49}\else \textLR {49}\fi }{subsection.4.5.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.5.4}\else \textLR {4.5.2}\fi }Throughput Satisfaction}{\if@rlmain \I {50}\else \textLR {50}\fi }{subsection.4.5.2}%
-\contentsline {subsection}{\numberline {\if@rl \I {3.5.4}\else \textLR {4.5.3}\fi }Delay Performance}{\if@rlmain \I {50}\else \textLR {50}\fi }{subsection.4.5.3}%
-\contentsline {subsection}{\numberline {\if@rl \I {4.5.4}\else \textLR {4.5.4}\fi }Packet Loss and Failure Rate}{\if@rlmain \I {51}\else \textLR {51}\fi }{subsection.4.5.4}%
-\contentsline {section}{\numberline {\if@rl \I {6.4}\else \textLR {4.6}\fi }Handover Behaviour}{\if@rlmain \I {51}\else \textLR {51}\fi }{section.4.6}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.6.4}\else \textLR {4.6.1}\fi }Accepted and Rejected Handovers}{\if@rlmain \I {51}\else \textLR {51}\fi }{subsection.4.6.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.6.4}\else \textLR {4.6.2}\fi }Ping-Pong Behaviour}{\if@rlmain \I {52}\else \textLR {52}\fi }{subsection.4.6.2}%
-\contentsline {subsection}{\numberline {\if@rl \I {3.6.4}\else \textLR {4.6.3}\fi }SINR before and after Handover}{\if@rlmain \I {52}\else \textLR {52}\fi }{subsection.4.6.3}%
-\contentsline {section}{\numberline {\if@rl \I {7.4}\else \textLR {4.7}\fi }Training Behaviour}{\if@rlmain \I {53}\else \textLR {53}\fi }{section.4.7}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.7.4}\else \textLR {4.7.1}\fi }Upper-Level PPO Training}{\if@rlmain \I {53}\else \textLR {53}\fi }{subsection.4.7.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.7.4}\else \textLR {4.7.2}\fi }Lower-Level Agent Training}{\if@rlmain \I {54}\else \textLR {54}\fi }{subsection.4.7.2}%
-\contentsline {subsection}{\numberline {\if@rl \I {3.7.4}\else \textLR {4.7.3}\fi }Joint Training}{\if@rlmain \I {55}\else \textLR {55}\fi }{subsection.4.7.3}%
-\contentsline {section}{\numberline {\if@rl \I {8.4}\else \textLR {4.8}\fi }Scenario-Specific Results}{\if@rlmain \I {55}\else \textLR {55}\fi }{section.4.8}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.8.4}\else \textLR {4.8.1}\fi }Initially Balanced Scenario}{\if@rlmain \I {55}\else \textLR {55}\fi }{subsection.4.8.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.8.4}\else \textLR {4.8.2}\fi }Single-Cell Overload Scenario}{\if@rlmain \I {56}\else \textLR {56}\fi }{subsection.4.8.2}%
-\contentsline {subsection}{\numberline {\if@rl \I {3.8.4}\else \textLR {4.8.3}\fi }Slice-Specific Overload Scenario}{\if@rlmain \I {56}\else \textLR {56}\fi }{subsection.4.8.3}%
-\contentsline {subsection}{\numberline {\if@rl \I {4.8.4}\else \textLR {4.8.4}\fi }Mixed-Traffic Scenario}{\if@rlmain \I {56}\else \textLR {56}\fi }{subsection.4.8.4}%
-\contentsline {subsection}{\numberline {\if@rl \I {5.8.4}\else \textLR {4.8.5}\fi }Mobility-Based SUMO Scenario}{\if@rlmain \I {56}\else \textLR {56}\fi }{subsection.4.8.5}%
-\contentsline {section}{\numberline {\if@rl \I {9.4}\else \textLR {4.9}\fi }Ablation Study}{\if@rlmain \I {57}\else \textLR {57}\fi }{section.4.9}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.9.4}\else \textLR {4.9.1}\fi }Effect of Slice-Level Observations}{\if@rlmain \I {57}\else \textLR {57}\fi }{subsection.4.9.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.9.4}\else \textLR {4.9.2}\fi }Effect of the Handover Penalty}{\if@rlmain \I {57}\else \textLR {57}\fi }{subsection.4.9.2}%
-\contentsline {subsection}{\numberline {\if@rl \I {3.9.4}\else \textLR {4.9.3}\fi }Effect of Command Hold}{\if@rlmain \I {57}\else \textLR {57}\fi }{subsection.4.9.3}%
-\contentsline {subsection}{\numberline {\if@rl \I {4.9.4}\else \textLR {4.9.4}\fi }Effect of Safe Admission}{\if@rlmain \I {57}\else \textLR {57}\fi }{subsection.4.9.4}%
-\contentsline {section}{\numberline {\if@rl \I {10.4}\else \textLR {4.10}\fi }Statistical Analysis}{\if@rlmain \I {57}\else \textLR {57}\fi }{section.4.10}%
-\contentsline {section}{\numberline {\if@rl \I {11.4}\else \textLR {4.11}\fi }Discussion}{\if@rlmain \I {58}\else \textLR {58}\fi }{section.4.11}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.11.4}\else \textLR {4.11.1}\fi }Main Findings}{\if@rlmain \I {58}\else \textLR {58}\fi }{subsection.4.11.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.11.4}\else \textLR {4.11.2}\fi }Trade-Off between Load Balance and Radio Quality}{\if@rlmain \I {58}\else \textLR {58}\fi }{subsection.4.11.2}%
-\contentsline {subsection}{\numberline {\if@rl \I {3.11.4}\else \textLR {4.11.3}\fi }Trade-Off between Adaptation and Stability}{\if@rlmain \I {58}\else \textLR {58}\fi }{subsection.4.11.3}%
-\contentsline {subsection}{\numberline {\if@rl \I {4.11.4}\else \textLR {4.11.4}\fi }Generalization}{\if@rlmain \I {59}\else \textLR {59}\fi }{subsection.4.11.4}%
-\contentsline {section}{\numberline {\if@rl \I {12.4}\else \textLR {4.12}\fi }Limitations of the Experimental Evaluation}{\if@rlmain \I {59}\else \textLR {59}\fi }{section.4.12}%
-\contentsline {section}{\numberline {\if@rl \I {13.4}\else \textLR {4.13}\fi }Chapter Summary}{\if@rlmain \I {59}\else \textLR {59}\fi }{section.4.13}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.5.4}\else \textLR {4.5.2}\fi }Detailed Controller Response Across Scenarios}{\if@rlmain \I {49}\else \textLR {49}\fi }{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.5.4}\else \textLR {4.5.3}\fi }Throughput Satisfaction}{\if@rlmain \I {52}\else \textLR {52}\fi }{subsection.4.5.3}%
+\contentsline {subsection}{\numberline {\if@rl \I {4.5.4}\else \textLR {4.5.4}\fi }Delay Performance}{\if@rlmain \I {53}\else \textLR {53}\fi }{subsection.4.5.4}%
+\contentsline {subsection}{\numberline {\if@rl \I {5.5.4}\else \textLR {4.5.5}\fi }Packet Loss and Failure Rate}{\if@rlmain \I {53}\else \textLR {53}\fi }{subsection.4.5.5}%
+\contentsline {section}{\numberline {\if@rl \I {6.4}\else \textLR {4.6}\fi }Handover Behaviour}{\if@rlmain \I {54}\else \textLR {54}\fi }{section.4.6}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.6.4}\else \textLR {4.6.1}\fi }Accepted and Rejected Handovers}{\if@rlmain \I {54}\else \textLR {54}\fi }{subsection.4.6.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.6.4}\else \textLR {4.6.2}\fi }Ping-Pong Behaviour}{\if@rlmain \I {54}\else \textLR {54}\fi }{subsection.4.6.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.6.4}\else \textLR {4.6.3}\fi }SINR before and after Handover}{\if@rlmain \I {54}\else \textLR {54}\fi }{subsection.4.6.3}%
+\contentsline {section}{\numberline {\if@rl \I {7.4}\else \textLR {4.7}\fi }Training Behaviour}{\if@rlmain \I {56}\else \textLR {56}\fi }{section.4.7}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.7.4}\else \textLR {4.7.1}\fi }Upper-Level PPO Training}{\if@rlmain \I {56}\else \textLR {56}\fi }{subsection.4.7.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.7.4}\else \textLR {4.7.2}\fi }Lower-Level Agent Training}{\if@rlmain \I {57}\else \textLR {57}\fi }{subsection.4.7.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.7.4}\else \textLR {4.7.3}\fi }Joint Training}{\if@rlmain \I {58}\else \textLR {58}\fi }{subsection.4.7.3}%
+\contentsline {section}{\numberline {\if@rl \I {8.4}\else \textLR {4.8}\fi }Scenario-Specific Results}{\if@rlmain \I {58}\else \textLR {58}\fi }{section.4.8}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.8.4}\else \textLR {4.8.1}\fi }Initially Balanced Scenario}{\if@rlmain \I {58}\else \textLR {58}\fi }{subsection.4.8.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.8.4}\else \textLR {4.8.2}\fi }Single-Cell Overload Scenario}{\if@rlmain \I {59}\else \textLR {59}\fi }{subsection.4.8.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.8.4}\else \textLR {4.8.3}\fi }Slice-Specific Overload Scenario}{\if@rlmain \I {59}\else \textLR {59}\fi }{subsection.4.8.3}%
+\contentsline {subsection}{\numberline {\if@rl \I {4.8.4}\else \textLR {4.8.4}\fi }Mixed-Traffic Scenario}{\if@rlmain \I {59}\else \textLR {59}\fi }{subsection.4.8.4}%
+\contentsline {subsection}{\numberline {\if@rl \I {5.8.4}\else \textLR {4.8.5}\fi }Mobility-Based SUMO Scenario}{\if@rlmain \I {59}\else \textLR {59}\fi }{subsection.4.8.5}%
+\contentsline {section}{\numberline {\if@rl \I {9.4}\else \textLR {4.9}\fi }Ablation Study}{\if@rlmain \I {60}\else \textLR {60}\fi }{section.4.9}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.9.4}\else \textLR {4.9.1}\fi }Effect of Slice-Level Observations}{\if@rlmain \I {60}\else \textLR {60}\fi }{subsection.4.9.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.9.4}\else \textLR {4.9.2}\fi }Effect of the Handover Penalty}{\if@rlmain \I {60}\else \textLR {60}\fi }{subsection.4.9.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.9.4}\else \textLR {4.9.3}\fi }Effect of Command Hold}{\if@rlmain \I {60}\else \textLR {60}\fi }{subsection.4.9.3}%
+\contentsline {subsection}{\numberline {\if@rl \I {4.9.4}\else \textLR {4.9.4}\fi }Effect of Safe Admission}{\if@rlmain \I {60}\else \textLR {60}\fi }{subsection.4.9.4}%
+\contentsline {section}{\numberline {\if@rl \I {10.4}\else \textLR {4.10}\fi }Statistical Analysis}{\if@rlmain \I {60}\else \textLR {60}\fi }{section.4.10}%
+\contentsline {section}{\numberline {\if@rl \I {11.4}\else \textLR {4.11}\fi }Discussion}{\if@rlmain \I {61}\else \textLR {61}\fi }{section.4.11}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.11.4}\else \textLR {4.11.1}\fi }Main Findings}{\if@rlmain \I {61}\else \textLR {61}\fi }{subsection.4.11.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.11.4}\else \textLR {4.11.2}\fi }Trade-Off between Load Balance and Radio Quality}{\if@rlmain \I {61}\else \textLR {61}\fi }{subsection.4.11.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.11.4}\else \textLR {4.11.3}\fi }Trade-Off between Adaptation and Stability}{\if@rlmain \I {61}\else \textLR {61}\fi }{subsection.4.11.3}%
+\contentsline {subsection}{\numberline {\if@rl \I {4.11.4}\else \textLR {4.11.4}\fi }Generalization}{\if@rlmain \I {62}\else \textLR {62}\fi }{subsection.4.11.4}%
+\contentsline {section}{\numberline {\if@rl \I {12.4}\else \textLR {4.12}\fi }Limitations of the Experimental Evaluation}{\if@rlmain \I {62}\else \textLR {62}\fi }{section.4.12}%
+\contentsline {section}{\numberline {\if@rl \I {13.4}\else \textLR {4.13}\fi }Chapter Summary}{\if@rlmain \I {62}\else \textLR {62}\fi }{section.4.13}%
 \select@language {english}
-\contentsline {chapter}{\numberline {5}\bgroup \beginL \latintext Limitations and Future Research Directions\endL \egroup }{\if@rlmain \I {60}\else \textLR {60}\fi }{chapter.5}%
-\contentsline {section}{\numberline {\if@rl \I {1.5}\else \textLR {5.1}\fi }Introduction}{\if@rlmain \I {60}\else \textLR {60}\fi }{section.5.1}%
-\contentsline {section}{\numberline {\if@rl \I {2.5}\else \textLR {5.2}\fi }Simulation Fidelity}{\if@rlmain \I {60}\else \textLR {60}\fi }{section.5.2}%
-\contentsline {section}{\numberline {\if@rl \I {3.5}\else \textLR {5.3}\fi }Scenario and Mobility Coverage}{\if@rlmain \I {60}\else \textLR {60}\fi }{section.5.3}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.3.5}\else \textLR {5.3.1}\fi }Network Geometry Limitations}{\if@rlmain \I {60}\else \textLR {60}\fi }{subsection.5.3.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.3.5}\else \textLR {5.3.2}\fi }SINR Degradation During Load Balancing}{\if@rlmain \I {61}\else \textLR {61}\fi }{subsection.5.3.2}%
-\contentsline {section}{\numberline {\if@rl \I {4.5}\else \textLR {5.4}\fi }State Information and Control Assumptions}{\if@rlmain \I {61}\else \textLR {61}\fi }{section.5.4}%
-\contentsline {section}{\numberline {\if@rl \I {5.5}\else \textLR {5.5}\fi }Reinforcement Learning and Training Limitations}{\if@rlmain \I {63}\else \textLR {63}\fi }{section.5.5}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.5.5}\else \textLR {5.5.1}\fi }Complexity of Joint Training}{\if@rlmain \I {63}\else \textLR {63}\fi }{subsection.5.5.1}%
-\contentsline {section}{\numberline {\if@rl \I {6.5}\else \textLR {5.6}\fi }Safety Guarantees}{\if@rlmain \I {63}\else \textLR {63}\fi }{section.5.6}%
-\contentsline {section}{\numberline {\if@rl \I {7.5}\else \textLR {5.7}\fi }Scalability and Deployment}{\if@rlmain \I {63}\else \textLR {63}\fi }{section.5.7}%
-\contentsline {section}{\numberline {\if@rl \I {8.5}\else \textLR {5.8}\fi }Reproducibility and Experimental Evidence}{\if@rlmain \I {64}\else \textLR {64}\fi }{section.5.8}%
-\contentsline {section}{\numberline {\if@rl \I {9.5}\else \textLR {5.9}\fi }Future Research Directions}{\if@rlmain \I {64}\else \textLR {64}\fi }{section.5.9}%
-\contentsline {section}{\numberline {\if@rl \I {10.5}\else \textLR {5.10}\fi }Conclusion}{\if@rlmain \I {65}\else \textLR {65}\fi }{section.5.10}%
+\contentsline {chapter}{\numberline {5}\bgroup \beginL \latintext Limitations and Future Research Directions\endL \egroup }{\if@rlmain \I {63}\else \textLR {63}\fi }{chapter.5}%
+\contentsline {section}{\numberline {\if@rl \I {1.5}\else \textLR {5.1}\fi }Introduction}{\if@rlmain \I {63}\else \textLR {63}\fi }{section.5.1}%
+\contentsline {section}{\numberline {\if@rl \I {2.5}\else \textLR {5.2}\fi }Simulation Fidelity}{\if@rlmain \I {63}\else \textLR {63}\fi }{section.5.2}%
+\contentsline {section}{\numberline {\if@rl \I {3.5}\else \textLR {5.3}\fi }Scenario and Mobility Coverage}{\if@rlmain \I {63}\else \textLR {63}\fi }{section.5.3}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.3.5}\else \textLR {5.3.1}\fi }Network Geometry Limitations}{\if@rlmain \I {63}\else \textLR {63}\fi }{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.3.5}\else \textLR {5.3.2}\fi }SINR Degradation During Load Balancing}{\if@rlmain \I {64}\else \textLR {64}\fi }{subsection.5.3.2}%
+\contentsline {section}{\numberline {\if@rl \I {4.5}\else \textLR {5.4}\fi }State Information and Control Assumptions}{\if@rlmain \I {64}\else \textLR {64}\fi }{section.5.4}%
+\contentsline {section}{\numberline {\if@rl \I {5.5}\else \textLR {5.5}\fi }Reinforcement Learning and Training Limitations}{\if@rlmain \I {66}\else \textLR {66}\fi }{section.5.5}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.5.5}\else \textLR {5.5.1}\fi }Complexity of Joint Training}{\if@rlmain \I {66}\else \textLR {66}\fi }{subsection.5.5.1}%
+\contentsline {section}{\numberline {\if@rl \I {6.5}\else \textLR {5.6}\fi }Safety Guarantees}{\if@rlmain \I {66}\else \textLR {66}\fi }{section.5.6}%
+\contentsline {section}{\numberline {\if@rl \I {7.5}\else \textLR {5.7}\fi }Scalability and Deployment}{\if@rlmain \I {66}\else \textLR {66}\fi }{section.5.7}%
+\contentsline {section}{\numberline {\if@rl \I {8.5}\else \textLR {5.8}\fi }Reproducibility and Experimental Evidence}{\if@rlmain \I {67}\else \textLR {67}\fi }{section.5.8}%
+\contentsline {section}{\numberline {\if@rl \I {9.5}\else \textLR {5.9}\fi }Future Research Directions}{\if@rlmain \I {67}\else \textLR {67}\fi }{section.5.9}%
+\contentsline {section}{\numberline {\if@rl \I {10.5}\else \textLR {5.10}\fi }Conclusion}{\if@rlmain \I {68}\else \textLR {68}\fi }{section.5.10}%
 \select@language {english}
-\contentsline {chapter}{\numberline {6}\bgroup \beginL \latintext General Conclusion\endL \egroup }{\if@rlmain \I {66}\else \textLR {66}\fi }{chapter.6}%
-\contentsline {section}{\numberline {\if@rl \I {1.6}\else \textLR {6.1}\fi }Overview}{\if@rlmain \I {66}\else \textLR {66}\fi }{section.6.1}%
-\contentsline {section}{\numberline {\if@rl \I {2.6}\else \textLR {6.2}\fi }Main Contributions}{\if@rlmain \I {66}\else \textLR {66}\fi }{section.6.2}%
-\contentsline {section}{\numberline {\if@rl \I {3.6}\else \textLR {6.3}\fi }Answer to the Research Question}{\if@rlmain \I {67}\else \textLR {67}\fi }{section.6.3}%
-\contentsline {section}{\numberline {\if@rl \I {4.6}\else \textLR {6.4}\fi }Limitations}{\if@rlmain \I {67}\else \textLR {67}\fi }{section.6.4}%
-\contentsline {section}{\numberline {\if@rl \I {5.6}\else \textLR {6.5}\fi }Future Perspectives}{\if@rlmain \I {67}\else \textLR {67}\fi }{section.6.5}%
-\contentsline {section}{\numberline {\if@rl \I {6.6}\else \textLR {6.6}\fi }Final Remarks}{\if@rlmain \I {67}\else \textLR {67}\fi }{section.6.6}%
+\contentsline {chapter}{\numberline {6}\bgroup \beginL \latintext General Conclusion\endL \egroup }{\if@rlmain \I {69}\else \textLR {69}\fi }{chapter.6}%
+\contentsline {section}{\numberline {\if@rl \I {1.6}\else \textLR {6.1}\fi }Overview}{\if@rlmain \I {69}\else \textLR {69}\fi }{section.6.1}%
+\contentsline {section}{\numberline {\if@rl \I {2.6}\else \textLR {6.2}\fi }Main Contributions}{\if@rlmain \I {69}\else \textLR {69}\fi }{section.6.2}%
+\contentsline {section}{\numberline {\if@rl \I {3.6}\else \textLR {6.3}\fi }Answer to the Research Question}{\if@rlmain \I {70}\else \textLR {70}\fi }{section.6.3}%
+\contentsline {section}{\numberline {\if@rl \I {4.6}\else \textLR {6.4}\fi }Limitations}{\if@rlmain \I {70}\else \textLR {70}\fi }{section.6.4}%
+\contentsline {section}{\numberline {\if@rl \I {5.6}\else \textLR {6.5}\fi }Future Perspectives}{\if@rlmain \I {70}\else \textLR {70}\fi }{section.6.5}%
+\contentsline {section}{\numberline {\if@rl \I {6.6}\else \textLR {6.6}\fi }Final Remarks}{\if@rlmain \I {70}\else \textLR {70}\fi }{section.6.6}%
 \select@language {english}

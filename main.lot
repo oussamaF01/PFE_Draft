@@ -21,8 +21,8 @@
 \contentsline {table}{\numberline {\if@rl \I {10.3}\else \textLR {3.10}\fi }{\ignorespaces Reproducibility checklist.}}{\if@rlmain \I {43}\else \textLR {43}\fi }{table.caption.59}%
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {\if@rl \I {1.4}\else \textLR {4.1}\fi }{\ignorespaces Overall comparison of the evaluated control strategies.}}{\if@rlmain \I {47}\else \textLR {47}\fi }{table.caption.60}%
-\contentsline {table}{\numberline {\if@rl \I {2.4}\else \textLR {4.2}\fi }{\ignorespaces Handover statistics across the evaluation scenarios.}}{\if@rlmain \I {51}\else \textLR {51}\fi }{table.caption.69}%
-\contentsline {table}{\numberline {\if@rl \I {3.4}\else \textLR {4.3}\fi }{\ignorespaces Ablation study of the proposed hierarchical controller.}}{\if@rlmain \I {57}\else \textLR {57}\fi }{table.caption.79}%
-\contentsline {table}{\numberline {\if@rl \I {4.4}\else \textLR {4.4}\fi }{\ignorespaces Statistical comparison between standard A3 and the proposed controller.}}{\if@rlmain \I {58}\else \textLR {58}\fi }{table.caption.80}%
+\contentsline {table}{\numberline {\if@rl \I {2.4}\else \textLR {4.2}\fi }{\ignorespaces Handover statistics across the evaluation scenarios.}}{\if@rlmain \I {54}\else \textLR {54}\fi }{table.caption.72}%
+\contentsline {table}{\numberline {\if@rl \I {3.4}\else \textLR {4.3}\fi }{\ignorespaces Ablation study of the proposed hierarchical controller.}}{\if@rlmain \I {60}\else \textLR {60}\fi }{table.caption.82}%
+\contentsline {table}{\numberline {\if@rl \I {4.4}\else \textLR {4.4}\fi }{\ignorespaces Statistical comparison between standard A3 and the proposed controller.}}{\if@rlmain \I {61}\else \textLR {61}\fi }{table.caption.83}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
