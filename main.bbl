@@ -1,0 +1,50 @@
+\begin{thebibliography}{1}
+
+\bibitem{alizadeh2024multiagent}
+Alireza Alizadeh, Byungju Lim, and Mai Vu.
+\newblock Multi-agent q-learning for real-time load balancing user association and handover in mobile networks.
+\newblock {\em arXiv preprint arXiv:2412.19835}, 2024.
+
+\bibitem{altman2014pso}
+Zwi Altman, Soumaya Sallem, Ridha Nasri, Berna Sayrac, and Maurice Clerc.
+\newblock Particle swarm optimization for mobility load balancing son in lte networks.
+\newblock {\em arXiv preprint arXiv:1401.6621}, 2014.
+
+\bibitem{habib2023hrl}
+Md~Arafat Habib, Hao Zhou, Pedro~Enrique Iturria-Rivera, Medhat Elsayed, Majid Bavand, Raimundas Gaigalas, Yigit Ozcan, and Melike Erol-Kantarci.
+\newblock Hierarchical reinforcement learning based traffic steering in multi-rat 5g deployments.
+\newblock {\em arXiv preprint arXiv:2301.07818}, 2023.
+
+\bibitem{kang2023ma3c}
+Jikun Kang, Di~Wu, Ju~Wang, Ekram Hossain, Xue Liu, and Gregory Dudek.
+\newblock Multi-agent attention actor-critic algorithm for load balancing in cellular networks.
+\newblock {\em arXiv preprint arXiv:2303.08003}, 2023.
+
+\bibitem{liao2016joint}
+Qi~Liao, Daniyal~Amir Awan, and Slawomir Stanczak.
+\newblock Joint optimization of coverage, capacity and load balancing in self-organizing networks.
+\newblock {\em arXiv preprint arXiv:1607.04754}, 2016.
+
+\bibitem{oranArchitectureResources}
+{O-RAN ALLIANCE}.
+\newblock {O-RAN Architecture and Resources}.
+\newblock \url{https://www.o-ran.org/o-ran-resources}.
+\newblock Accessed: 2026-07-17.
+
+\bibitem{oranOpenFronthaul}
+{O-RAN ALLIANCE}.
+\newblock {WG4: Open Fronthaul Interface}.
+\newblock \url{https://www.o-ran.org/technical-groups/wg4}.
+\newblock Accessed: 2026-07-17.
+
+\bibitem{shen2025decentralized}
+Yang Shen, Shuqi Chai, Bing Li, Xiaodong Luo, Qingjiang Shi, and Rongqing Zhang.
+\newblock Decentralized handover parameter optimization with marl for load balancing in 5g networks.
+\newblock {\em arXiv preprint arXiv:2504.13424}, 2025.
+
+\bibitem{shi2020rlslicing}
+Yi~Shi, Yalin~E. Sagduyu, and Tugba Erpek.
+\newblock Reinforcement learning for dynamic resource optimization in 5g radio access network slicing.
+\newblock {\em arXiv preprint arXiv:2009.06579}, 2020.
+
+\end{thebibliography}

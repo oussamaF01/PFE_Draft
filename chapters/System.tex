@@ -1,0 +1,1742 @@
+
+\chapter{Proposed Methodology}
+
+\section{Introduction}
+
+This chapter presents the design and methodology of the proposed work. The objective is to describe how the considered network environment is modeled, how the simulation scenarios are constructed, and how the learning-based control framework is designed. Since direct experimentation on a real 5G network is complex and risky, a simulation environment is developed to reproduce the main behavior of a simplified multi-gNodeB radio access network.
+
+The chapter first describes the general structure of the proposed system. Then, it presents the design of the simulation environment, including the network topology, gNodeB configuration, user distribution, slice demand generation, radio conditions, PRB-based load calculation, mobility modeling, A3 handover evaluation, and safe admission control. In addition to synthetic mobility, the system can use SUMO to simulate user movement on real city maps imported from OpenStreetMap.
+
+After that, the chapter explains how different traffic and load scenarios are created to evaluate the behavior of the proposed framework under different network conditions. These scenarios include balanced cases, overloaded-cell cases, slice-specific congestion cases, mixed-traffic cases, mobility-based cases, and SUMO-based real-map cases.
+
+The chapter also introduces the conception of the reinforcement learning model. This includes the definition of the state representation, action space, reward function, and safety constraints. In addition, the hierarchical control architecture is described, including the role of the upper-level agent, the lower-level controller, and the safe admission mechanism.
+
+Finally, the training procedure and evaluation metrics are presented. These elements are necessary to analyze the performance of the proposed approach in terms of load balancing, slice-level resource utilization, SLA satisfaction, handover behavior, and reward evolution.
+
+\section{Overview of the Proposed System}
+
+The proposed system is designed to study slice-aware load balancing in a simplified multi-gNodeB 5G radio access network. The main objective is to improve the distribution of radio resources between neighboring gNodeBs while considering the requirements of different network slices. To achieve this, the system combines a simulation environment, a hierarchical reinforcement learning framework, and a safety mechanism.
+
+The simulation environment represents the main components of the considered radio access network. It includes multiple neighboring gNodeBs, a set of user equipment, and three network slices: Enhanced Mobile Broadband (eMBB), Ultra-Reliable Low-Latency Communications (URLLC), and Massive Machine-Type Communications (mMTC). Each user is associated with one slice and generates a specific traffic demand. The gNodeBs have limited radio resource capacity, expressed in terms of physical resource blocks.
+
+At each step, the simulator calculates the load of each gNodeB according to the number of PRBs required by the connected users. The required PRBs depend on the traffic demand of the users and their radio conditions. When the load is not well distributed between neighboring gNodeBs, the control system can influence handover-related decisions in order to improve the global network state.
+
+The proposed control architecture is a multi-agent hierarchical reinforcement learning framework. It contains one centralized upper-level reinforcement learning agent and one lower-level reinforcement learning agent associated with each gNodeB. The upper-level agent observes the global state of the network and selects slice-aware directional commands. Each lower-level agent receives the command addressed to its serving gNodeB, observes its local cell and neighboring conditions, and produces local handover-offset actions. The lower agents are therefore learned policies and not heuristic controllers. A heuristic is used only during staged training to generate controlled upper-level commands and later as a comparison baseline.
+
+Before any resulting handover is executed, a safe admission mechanism checks whether the candidate is acceptable. The lower-level RL agents propose the handover offsets, while the safety mechanism only filters the resulting candidates. It prevents harmful transfers that may overload a target gNodeB, create unnecessary instability, or negatively affect slice-specific service requirements. The safety layer therefore does not replace the learned lower-level policies; it constrains their execution.
+
+The general workflow of the proposed system can be summarized as follows. First, the simulation environment initializes the network topology, gNodeB capacities, users, slices, traffic demands, and mobility traces. Then, at each decision step, the current network state is observed by the hierarchical control framework. The upper-level agent selects a control decision, the lower-level controller converts it into handover-related actions, and the safe admission mechanism validates the feasibility of these actions. Finally, the simulator updates the network state and computes the reward used for learning.
+
+This system design allows the proposed framework to evaluate the effect of learning-based handover control on slice-aware load balancing. It also makes it possible to test different scenarios and analyze the behavior of the controller in terms of load distribution, slice-level resource utilization, service-level agreement satisfaction, handover behavior, and reward evolution.
+
+\section{Simulation Environment Design}
+
+The simulation environment is developed to represent a simplified multi-gNodeB 5G radio access network. Its main role is to provide an environment in which the proposed reinforcement learning framework can interact with the network, observe its state, apply control decisions, and receive feedback through a reward function.
+
+The simulator is designed around the main elements required for slice-aware load balancing. These elements include a set of neighboring gNodeBs, a set of user equipment, different network slices, traffic demands, PRB-based resource usage, radio conditions, mobility traces, and handover-related actions. Each gNodeB has a limited radio resource capacity, and each user consumes a certain number of physical resource blocks depending on its traffic demand and radio conditions.
+
+At the beginning of each simulation scenario, the environment initializes the network topology, the gNodeB capacities, the users, their serving gNodeBs, their slice types, their traffic demands, and their mobility behavior. During the simulation, the environment updates the position of users, computes their radio conditions, and updates the load of each gNodeB according to the users currently connected to it. The load is calculated from the amount of PRBs used by the connected users compared with the available PRB capacity of the gNodeB.
+
+The simulator models radio conditions using the Signal-to-Interference-plus-Noise Ratio (SINR). In this work, SINR is used as an indicator of radio link quality. A higher SINR represents better radio conditions and allows a user to satisfy its traffic demand with fewer PRBs. In contrast, a lower SINR represents poorer radio conditions and increases the number of PRBs required to serve the same demand.
+
+This relation is important for load balancing because moving a user from one gNodeB to another may change its radio conditions. If the target gNodeB provides better SINR, the handover may reduce the PRB demand of the user. However, if the target gNodeB provides worse SINR, the handover may increase PRB demand and degrade the network state. Therefore, the simulator must consider both load distribution and radio quality when evaluating handover-related decisions.
+
+The simulation environment is not intended to reproduce all physical-layer and protocol-level details of a real 5G system. Instead, it provides an abstract model that captures the main relationships needed for the considered problem: user demand, radio resource consumption, cell load, slice-level load distribution, handover behavior, radio quality, mobility, and service constraints. This abstraction makes the environment easier to control and suitable for reinforcement learning experimentation.
+
+At each decision step, the simulator performs the following operations. First, it computes the current network state, including the load of each gNodeB, slice-level resource usage, user positions, SINR values, and possible handover opportunities. Then, the control framework selects an action. After that, the safe admission mechanism checks whether the proposed action can be applied. If the action is accepted, the simulator updates the user association and recalculates the network load. Finally, the environment computes a reward that reflects the quality of the new network state.
+
+This simulation design makes it possible to evaluate the proposed approach under different traffic and load conditions. By changing the initial user distribution, slice demands, radio conditions, gNodeB loads, and mobility patterns, several scenarios can be created to test the robustness of the hierarchical control framework.
+
+\subsection{Simulation Assumptions and Configuration Parameters}
+
+To make the environment reproducible, Table~\ref{tab:environment_parameters} summarizes the numerical configuration used by the simulator and experiments.
+
+\begin{table}[h!]
+    \centering
+    \caption{Main simulation environment parameters.}
+    \label{tab:environment_parameters}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{p{0.25\linewidth} p{0.30\linewidth} p{0.25\linewidth}}
+        \hline
+        \textbf{Category} & \textbf{Parameter} & \textbf{Value} \\
+        \hline
+        Topology & Number of gNodeBs & 3 \\
+        Topology & gNodeB coordinates & $(-270,0)$, $(0,0)$, $(270,0)$ m \\
+        Topology & Inter-site distance & 270 m center-to-neighbor; 540 m outer-to-outer \\
+        Radio & Carrier frequency & 3.5 GHz \\
+        Radio & Channel bandwidth & 20 MHz \\
+        Radio & PRB capacity per gNodeB & 100 PRBs \\
+        Radio & Transmit power & 30 dBm \\
+        Radio & Antenna gain & Not explicitly modeled \\
+        Radio & Path-loss model & Urban macro: $128.1+37.6\log_{10}(d_{\mathrm{km}})+20\log_{10}(f_{\mathrm{GHz}}/2)$ dB \\
+        Radio & Noise figure/noise power & 7 dB; approximately $-114.45$ dBm per PRB \\
+        Mobility & UE speed range & Scenario-defined; static by default unless \texttt{speed\_mps} or SUMO is enabled \\
+        Traffic & eMBB traffic model & CBR; 3000-bit packets at 200 kb/s \\
+        Traffic & URLLC traffic model & CBR; 800-bit packets at 80 kb/s \\
+        Traffic & mMTC traffic model & CBR; 400-bit packets at 20 kb/s \\
+        Scheduler & Scheduling rule & Slice-aware MCS proportional-fair with CSV fading traces \\
+        Handover & A3 hysteresis & 1 dB \\
+        Handover & Time-to-trigger & 3 local steps \\
+        Handover & Bias range & Upper $[-1,1]$; lower $\{-6,-4,-2,0,2,4,6\}$ dB \\
+        Safety & Per-step admission budget & 1 handover per local step by default \\
+        Safety & Per-episode admission budget & 20 per episode; 2 per UE \\
+        Time & Radio substep duration & 1 ms by default \\
+        Time & Lower-agent decision period & 5 local steps in lower dataset utilities \\
+        Time & Upper-agent decision period & 1 s (10 local steps; 1000 radio ticks) \\
+        Time & Episode duration & 12 s by default for upper PPO training \\
+        SLA & eMBB minimum throughput & Delivery-ratio threshold 0.80 \\
+        SLA & URLLC maximum delay & 10 ms deadline; maximum failure ratio 0.01 \\
+        SLA & mMTC service requirement & 1 s deadline; maximum failure ratio 0.01 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+The simulator is a system-level abstraction rather than a complete 3GPP physical-layer implementation. Its purpose is to preserve the causal relationships relevant to load balancing: mobility changes radio quality, radio quality changes spectral efficiency and PRB demand, PRB demand changes cell and slice load, and handover decisions redistribute users and queues. The limitations of this abstraction are discussed explicitly in Section~\ref{subsec:environment_limitations}.
+
+\subsection{Main Elements of the Simulation Environment}
+
+The simulation environment is composed of several interacting elements. Each element represents one part of the simplified 5G radio access network model used in this work.
+
+\begin{itemize}
+    \item \textbf{gNodeBs:} each gNodeB represents a 5G base station with a limited PRB capacity. A gNodeB serves a set of users, and its load is computed from the total PRBs required by these users.
+
+    \item \textbf{User Equipment:} each UE represents a connected user in the network. A UE is associated with one serving gNodeB at a given time and may move to another gNodeB through a handover decision.
+
+    \item \textbf{Network slices:} each UE belongs to one of the considered slices: eMBB, URLLC, or mMTC. The slice determines the type of service demand and the quality requirements that should be preserved.
+
+    \item \textbf{Traffic demand:} each UE generates a traffic demand that must be served by the radio access network. Higher demand requires more radio resources, especially when the radio link quality is poor.
+
+    \item \textbf{Radio conditions:} radio quality is represented mainly through the SINR. The SINR depends on the UE position, the serving gNodeB, and interference from neighboring cells. A lower SINR increases the PRB demand required to serve the same traffic.
+
+    \item \textbf{PRB usage:} the simulator estimates the number of PRBs required by each UE according to its traffic demand and radio conditions. The PRB usage is then used to calculate the load of each gNodeB.
+
+    \item \textbf{Mobility model:} user positions can be fixed, generated synthetically, or obtained from SUMO mobility traces. Mobility changes the radio conditions over time and creates handover opportunities.
+
+    \item \textbf{Handover actions:} the control framework can influence user association by applying handover-related actions, such as A3 offset or bias values. These actions do not directly force all users to move, but modify the handover condition.
+
+    \item \textbf{Safe admission mechanism:} before applying a handover, the simulator checks whether the target gNodeB can accept the user without creating overload or instability.
+
+    \item \textbf{Reward signal:} after each control decision, the simulator computes a reward that evaluates the quality of the new network state. The reward is used by the reinforcement learning agent to improve its policy.
+\end{itemize}
+
+\subsection{Nested Simulation Time Structure}
+
+The simulator uses a nested time structure composed of three levels. The highest level corresponds to the decision window of the upper reinforcement learning agent. Inside each upper-level window, several local steps are executed to update mobility, evaluate handover conditions, and run the radio model. Each local step is further divided into radio substeps used for packet arrivals, scheduling, service, and SLA accounting.
+
+Let $T_H$ denote the duration of one upper-level decision window. This window is divided into $N_L$ local steps, each with duration:
+
+\begin{equation}
+\Delta t_L = \frac{T_H}{N_L}.
+\end{equation}
+
+Each local step is then divided into $N_R$ radio substeps, each with duration:
+
+\begin{equation}
+\Delta t_R = \frac{\Delta t_L}{N_R}.
+\end{equation}
+
+Therefore, the duration of one upper-level decision window can be written as:
+
+\begin{equation}
+T_H = N_L N_R \Delta t_R.
+\end{equation}
+
+For example, if the upper-level window is one second, it can be divided into ten local steps of $100$ ms. Each local step can then contain one hundred radio ticks of $1$ ms. This structure allows the simulator to represent fast radio and traffic dynamics while allowing the reinforcement learning agent to operate at a slower and more stable control time scale.
+
+This separation is important for handover control. Handover-related decisions should not be changed at every radio tick because this could create unstable behavior. Instead, the agent selects an action for an upper window, while the environment internally updates mobility, A3 handover conditions, PRB allocation, queue evolution, and SLA indicators at smaller time scales.
+
+
+\subsection{Mobility Modeling}
+
+The simulation environment supports both controlled synthetic mobility and SUMO-based mobility. In the synthetic mode, each user $u$ is represented by a position vector and a velocity vector:
+
+\begin{equation}
+\mathbf{p}_u(t)=
+\begin{bmatrix}
+x_u(t)\\
+y_u(t)
+\end{bmatrix},
+\qquad
+\mathbf{v}_u(t)=
+\begin{bmatrix}
+v_{x,u}(t)\\
+v_{y,u}(t)
+\end{bmatrix}.
+\end{equation}
+
+For a local interval $\Delta t_L$, the position is updated as:
+
+\begin{equation}
+\mathbf{p}_u(t+\Delta t_L)
+=
+\mathbf{p}_u(t)+\mathbf{v}_u(t)\Delta t_L.
+\end{equation}
+
+Synthetic mobility is used for controlled experiments in which UE trajectories are selected to create specific handover opportunities. Users can be placed near cell boundaries or moved along predefined paths from a source cell toward a neighboring target cell.
+
+For more realistic urban movement, the simulator can import mobility traces generated by SUMO. A road network is obtained from OpenStreetMap, converted into a SUMO network, and used to constrain UE movement to streets, intersections, and routes. The mobility update can be represented as:
+
+\begin{equation}
+\mathbf{p}_u(t+\Delta t_L)
+=
+f_{\mathrm{SUMO}}
+\left(
+\mathbf{p}_u(t),
+r_u(t),
+v_u(t),
+\mathcal{R}
+\right),
+\end{equation}
+
+where $r_u(t)$ is the current road segment, $v_u(t)$ is the UE speed, and $\mathcal{R}$ is the road network. SUMO is used only as a mobility generator. The proposed simulator remains responsible for received-power calculation, SINR estimation, PRB demand, scheduling, load measurement, handover control, and reinforcement-learning interaction.
+
+The position updates produced by either mobility mode affect the distance to every gNodeB and therefore modify received power, SINR, PRB demand, serving-cell load, and handover eligibility.
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/sumo_mobility_paths_handover.png}
+        \caption{SUMO mobility paths and handover locations.}
+        \label{fig:sumo_mobility_paths_handover}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/sumo_spatial_sinr_map.png}
+        \caption{Spatial SINR along road-based mobility traces.}
+        \label{fig:sumo_spatial_sinr_map}
+    \end{subfigure}
+    \caption{SUMO-based mobility and radio-quality evaluation.}
+    \label{fig:sumo_mobility_sinr}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/sumo_city_map_example_1.png}
+        \caption{Road network in Deggendorf.}
+        \label{fig:sumo_deggendorf_map}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/sumo_city_map_example_2.png}
+        \caption{SUMO routes in Munich.}
+        \label{fig:sumo_munich_routes}
+    \end{subfigure}
+    \caption{Examples of real-map mobility scenarios.}
+    \label{fig:sumo_city_maps}
+\end{figure}
+
+\subsection{Radio Link and Load Modeling}
+
+For each UE, the simulator estimates the radio link with respect to the serving gNodeB and neighboring gNodeBs. The received power from gNodeB $i$ at user $u$ is modeled as:
+
+\begin{equation}
+P_{u,i}^{\mathrm{rx,dBm}}
+=
+P_i^{\mathrm{tx,dBm}}
++
+G_i
+-
+PL(d_{u,i})
++
+X_{\sigma},
+\end{equation}
+
+where $P_i^{\mathrm{tx,dBm}}$ is the transmit power, $G_i$ is the antenna gain, $PL(d_{u,i})$ is the path loss at distance $d_{u,i}$, and $X_{\sigma}$ is an optional shadowing term. All power additions and subtractions are performed in dB or dBm. Before calculating SINR, received powers are converted to linear units:
+
+\begin{equation}
+P_{u,i}^{\mathrm{rx,lin}}
+=
+10^{P_{u,i}^{\mathrm{rx,dBm}}/10}.
+\end{equation}
+
+The serving-link SINR is then calculated as:
+
+\begin{equation}
+\mathrm{SINR}_{u,i}
+=
+\frac{P_{u,i}^{\mathrm{rx,lin}}}
+{N_0 B + \sum_{j \neq i} \rho_j P_{u,j}^{\mathrm{rx,lin}}},
+\end{equation}
+
+where $N_0 B$ is the noise power over the considered bandwidth and $\rho_j$ represents the activity factor of interfering gNodeB $j$.
+
+The SINR in decibels is:
+
+\begin{equation}
+\mathrm{SINR}_{u,i}^{\mathrm{dB}}
+=
+10\log_{10}\left(\mathrm{SINR}_{u,i}\right).
+\end{equation}
+
+Based on the estimated SINR, the simulator approximates the achievable rate per PRB using a Shannon-inspired relation:
+
+\begin{equation}
+R_{\mathrm{PRB},u}
+=
+\eta_{\mathrm{eff}} B_{\mathrm{PRB}}
+\log_2\left(1+\mathrm{SINR}_{u,i}\right),
+\end{equation}
+
+where $B_{\mathrm{PRB}}$ is the bandwidth of one PRB and $\eta_{\mathrm{eff}}\in(0,1]$ is an optional implementation-efficiency factor. If no efficiency factor is used in the code, then $\eta_{\mathrm{eff}}=1$.
+
+The requested number of PRBs is:
+
+\begin{equation}
+PRB_u^{\mathrm{demand}}
+=
+\left\lceil
+\frac{D_u}{R_{\mathrm{PRB},u}}
+\right\rceil,
+\end{equation}
+
+where $D_u$ is the traffic demand of user $u$. This relation links radio quality to resource consumption: lower SINR reduces the achievable rate per PRB and therefore increases PRB demand.
+
+The Shannon-inspired model is a controlled abstraction. It does not reproduce discrete NR modulation and coding schemes, BLER, HARQ, retransmissions, or all protocol overheads. It is used to preserve the monotonic relationship between SINR, spectral efficiency, rate, and PRB demand. A standards-based MCS/BLER mapping is left as future work.
+
+\subsection{PRB Scheduling}
+
+After estimating the radio conditions and PRB demand of each user, the simulator performs radio resource scheduling. The scheduler determines how the available PRBs of each gNodeB are distributed among the users currently connected to it. This step is important because the requested demand of users may exceed the available PRB capacity of the serving gNodeB.
+
+Let $\mathcal{U}_i(t)$ denote the set of users connected to gNodeB $i$ at time $t$, and let $C_i$ be the total PRB capacity of this gNodeB. The scheduler assigns a number of PRBs $a_{i,u}(t)$ to each user $u \in \mathcal{U}_i(t)$, under the capacity constraint:
+
+\begin{equation}
+\sum_{u \in \mathcal{U}_i(t)} a_{i,u}(t) \leq C_i,
+\end{equation}
+
+where $a_{i,u}(t)$ is the number of PRBs allocated by gNodeB $i$ to user $u$.
+
+The allocated PRBs are used to serve the queued traffic of each user. The number of transmitted bits depends on both the allocated PRBs and the achievable rate per PRB. It can be expressed as:
+
+\begin{equation}
+B_u^{\text{served}}(t)
+=
+\min \left(
+Q_u(t),
+a_{i,u}(t) R_{\text{PRB},u}(t)
+\right),
+\end{equation}
+
+where $Q_u(t)$ is the queue size of user $u$ and $R_{\text{PRB},u}(t)$ is the achievable data rate per PRB for this user.
+
+The queue of each user is then updated according to the newly arrived traffic and the served traffic:
+
+\begin{equation}
+Q_u(t+1)
+=
+\max \left(0, Q_u(t) + A_u(t) - B_u^{\text{served}}(t) \right),
+\end{equation}
+
+where $A_u(t)$ represents the amount of new traffic arriving for user $u$ during the scheduling period.
+
+In this work, the scheduling process is used to evaluate how much traffic can actually be served under the available radio resources. If a gNodeB is overloaded, not all users may receive enough PRBs to satisfy their demand. This can increase queue sizes, reduce served throughput, and create SLA violations. Therefore, PRB scheduling connects radio conditions, user demand, cell load, and quality of service.
+
+The scheduler also allows the simulator to distinguish between requested resources and actually allocated resources. A user may require a certain number of PRBs according to its demand and SINR, but the serving gNodeB may allocate fewer PRBs if the cell is congested. This distinction is important for evaluating whether the load balancing controller improves the network state by moving users toward less loaded cells.
+
+
+The experiments use a slice-aware MCS proportional-fair scheduler with CSV fading traces. The same scheduling rule is applied to the baseline and reinforcement-learning configurations to preserve a common comparison environment.
+
+\subsection{Load Measurements}
+
+The simulator distinguishes between different notions of PRB load. This distinction is useful because the network state can be evaluated from different perspectives.
+
+The \textbf{allocated PRB load} represents the number of PRBs granted by the scheduler:
+
+\begin{equation}
+L_i^{\text{alloc}} =
+\frac{\sum_{u \in \mathcal{U}_i} PRB_u^{\text{alloc}}}{C_i}.
+\end{equation}
+
+The \textbf{useful PRB load} represents the PRBs that were effectively used to serve queued traffic:
+
+\begin{equation}
+L_i^{\text{useful}} =
+\frac{\sum_{u \in \mathcal{U}_i} PRB_u^{\text{useful}}}{C_i}.
+\end{equation}
+
+The \textbf{demand PRB load} represents the PRBs required by the offered traffic demand, even if the cell does not have enough resources to fully serve it:
+
+\begin{equation}
+L_i^{\text{demand}} =
+\frac{\sum_{u \in \mathcal{U}_i} PRB_u^{\text{demand}}}{C_i}.
+\end{equation}
+
+At slice level, the demand load of slice $s$ at gNodeB $i$ is written as:
+
+\begin{equation}
+L_{i,s}^{\text{demand}} =
+\frac{\sum_{u \in \mathcal{U}_{i,s}} PRB_u^{\text{demand}}}{C_i}.
+\end{equation}
+
+This distinction is important because an overloaded cell may have a high demand load even if the scheduler cannot allocate enough PRBs. For reinforcement learning, demand-based load is useful because it reflects the pressure created by user traffic. Useful and allocated PRBs are useful for analyzing the behavior of the radio scheduler and the actual resource usage.
+
+\subsection{Slice Traffic and SLA Models}
+
+The three slices differ in traffic rate, packet size, deadline, and SLA threshold. Table~\ref{tab:slice_models} summarizes their configuration.
+
+\begin{table}[h!]
+    \centering
+    \caption{Slice-specific traffic and SLA configuration.}
+    \label{tab:slice_models}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{p{0.16\linewidth} p{0.23\linewidth} p{0.18\linewidth} p{0.18\linewidth} p{0.16\linewidth}}
+        \hline
+        \textbf{Slice} & \textbf{Traffic model} & \textbf{Packet/demand parameters} & \textbf{Main SLA} & \textbf{Priority} \\
+        \hline
+        eMBB & Fixed-packet CBR & 3000 bits; 200 kb/s & Delivery ratio $\geq 0.80$ & Slice-aware scheduling \\
+        URLLC & Fixed-packet CBR & 800 bits; 80 kb/s & 10 ms deadline; failure ratio $\leq 0.01$ & Slice-aware scheduling \\
+        mMTC & Fixed-packet CBR & 400 bits; 20 kb/s & 1 s deadline; failure ratio $\leq 0.01$ & Slice-aware scheduling \\
+        \hline
+    \end{tabular}
+\end{table}
+
+These differences allow the slice-aware controller to distinguish a high-throughput eMBB flow, a delay-sensitive URLLC flow, and a large population of low-rate mMTC devices.
+
+
+\subsection{Environment Transition and Step Algorithm}
+
+The simulation environment receives the hierarchical handover-control actions and returns the next network state, the reward signals, and diagnostic indicators. Its transition is represented by:
+
+\begin{equation}
+(s_{t+1},r_t,\mathcal{I}_t)
+=
+\mathcal{E}(s_t,a_t,\xi_t),
+\end{equation}
+
+where $\xi_t$ represents stochastic traffic, radio, and mobility effects, while $\mathcal{I}_t$ contains diagnostics such as cell and slice loads, user associations, SINR, queue state, SLA indicators, accepted and rejected handovers, and ping-pong counters.
+
+At each environment step, the simulator executes the following ordered procedure:
+
+\begin{enumerate}
+    \item Update UE positions using the selected mobility model.
+    \item Compute received powers from serving and neighboring gNodeBs.
+    \item Convert received powers to linear units and calculate SINR.
+    \item Generate traffic arrivals and update UE queues.
+    \item Estimate the PRB demand of every UE.
+    \item Execute the PRB scheduler and calculate served traffic.
+    \item Update cell-level and slice-level load measurements.
+    \item Read the current upper-level commands and lower-level offset actions.
+    \item Apply slice-aware A3 offsets and update time-to-trigger counters.
+    \item Construct and rank eligible handover candidates.
+    \item Apply capacity, radio, budget, cooldown, and stability checks.
+    \item Execute accepted handovers and update serving-cell associations.
+    \item Recompute affected radio, load, queue, and SLA indicators.
+    \item Compute upper-level and lower-level reward components.
+\end{enumerate}
+
+The update order is fixed throughout baseline, training, and evaluation experiments. This is important because changing the order of traffic generation, scheduling, handover execution, and reward computation would change the resulting transition.
+
+\subsection{A3 Handover Evaluation}
+
+In the simulator, handover decisions are evaluated using an A3-based condition. For each connected UE, the environment compares the received signal strength from the serving gNodeB with the received signal strength from neighboring gNodeBs. A handover candidate becomes eligible when the target gNodeB becomes sufficiently better than the serving gNodeB according to the A3 offset and hysteresis margin.
+
+The simplified A3 condition for moving user $u$ from serving gNodeB $i$ to target gNodeB $j$ is written as:
+
+\begin{equation}
+RSRP_{j,u} > RSRP_{i,u} + b_{i,j,s} + H,
+\end{equation}
+
+where $RSRP_{i,u}$ is the received power from the serving gNodeB, $RSRP_{j,u}$ is the received power from the target gNodeB, $b_{i,j,s}$ is the slice-aware A3 offset from gNodeB $i$ to gNodeB $j$ for slice $s$, and $H$ is the hysteresis margin.
+
+The condition must remain valid for a time-to-trigger period before the handover is executed. This avoids triggering handovers due to short radio fluctuations. Therefore, a user is not moved immediately when the target cell becomes slightly better. Instead, the simulator counts consecutive local steps during which the A3 condition is satisfied:
+
+\begin{equation}
+c_{u,i,j}(t+1) =
+\begin{cases}
+c_{u,i,j}(t)+1, & \text{if } RSRP_{j,u} > RSRP_{i,u} + b_{i,j,s} + H, \\
+0, & \text{otherwise}.
+\end{cases}
+\end{equation}
+
+The user becomes eligible for handover if:
+
+\begin{equation}
+c_{u,i,j}(t) \geq T_{\text{TTT}},
+\end{equation}
+
+where $T_{\text{TTT}}$ is the required time-to-trigger expressed in local decision steps.
+
+\subsection{Handover Offset Action}
+
+In the proposed environment, handover control is modeled through A3 offset or bias values between neighboring gNodeBs. These values modify the handover condition by making a target gNodeB more or less attractive for a given slice. Therefore, the controller does not directly move users arbitrarily. Instead, it influences the handover boundary and allows users located near this boundary to satisfy the handover condition earlier.
+
+A negative offset makes the handover condition easier to satisfy:
+
+\begin{equation}
+b_{i,j,s} < 0
+\quad \Rightarrow \quad
+RSRP_{j,u} > RSRP_{i,u} + b_{i,j,s} + H
+\text{ is easier to satisfy}.
+\end{equation}
+
+A positive offset makes the handover condition harder to satisfy:
+
+\begin{equation}
+b_{i,j,s} > 0
+\quad \Rightarrow \quad
+RSRP_{j,u} > RSRP_{i,u} + b_{i,j,s} + H
+\text{ is harder to satisfy}.
+\end{equation}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.95\linewidth]{img/a3_offset_interpretation.png}
+    \caption{Effect of applying a negative A3 offset from gNB 1 to gNB 0 for the eMBB slice. The offset makes gNB 0 more attractive and shifts the handover acceptance region toward gNB 1.}
+    \label{fig:a3_offset_interpretation}
+\end{figure}
+
+Figure~\ref{fig:a3_offset_interpretation} shows how applying a negative offset from gNB 1 to gNB 0 changes the handover acceptance region. Before the offset, only users located near the original boundary can hand over. After applying the offset, the acceptance region shifts toward gNB 1, allowing more users near the boundary to hand over earlier to gNB 0. This mechanism is useful for load balancing because it can encourage users to leave an overloaded cell while still respecting radio conditions.
+\subsection{Directional Safe Admission Budget}\label{subsec:safe_admission}
+
+The safe admission mechanism is used to limit the number of handovers that can be executed during a control period. The A3 condition determines whether a handover is radio-feasible, while the safe admission mechanism controls how many of these feasible handovers are actually allowed to occur.
+
+The admission budget is directional and slice-aware. This means that a separate budget can be defined for each source gNodeB, target gNodeB, and slice. Let $Q_{i,j,s}$ denote the maximum number of users from slice $s$ that can be handed over from gNodeB $i$ to gNodeB $j$ during one control period. The number of accepted handovers must satisfy:
+
+\begin{equation}
+0 \leq H_{i,j,s} \leq Q_{i,j,s},
+\end{equation}
+
+where $H_{i,j,s}$ is the number of actually executed handovers in that direction and slice.
+
+The directional quota is calculated directly from the magnitude of the upper-level action. A proportional formulation is:
+
+\begin{equation}
+Q_{i,j,s}(t)
+=
+\left\lceil
+Q_{\max}
+\left|z_{i,j,s}(t)\right|
+\right\rceil,
+\end{equation}
+
+where $Q_{\max}$ is the maximum number of handovers allowed for one source-target-slice direction during an upper decision window. The absolute value $\left|z_{i,j,s}(t)\right|$ converts the upper action magnitude into an admission intensity. Therefore, an action close to zero permits few or no handovers, while an action whose magnitude is close to one activates a larger quota.
+
+When the available source population must also be considered, the quota is bounded by the number of users belonging to slice $s$ at the source gNodeB:
+
+\begin{equation}
+Q_{i,j,s}(t)
+=
+\min\left(
+|\mathcal{U}_{i,s}(t)|,
+\left\lceil
+Q_{\max}
+\left|z_{i,j,s}(t)\right|
+\right\rceil
+\right).
+\end{equation}
+
+This mechanism prevents aggressive handover behavior. Even if several users satisfy the A3 condition, only a limited number of handovers are accepted. This avoids moving too many users at the same time, reduces the risk of overloading the target gNodeB, and improves the stability of the system.
+
+Therefore, the safe admission budget acts as a filtering layer between handover eligibility and handover execution. A user can be handed over only if the A3 condition is satisfied and if the corresponding directional budget has not been exhausted.
+
+
+In addition to the directional budget, admission applies target-load, radio-feasibility, and handover-budget constraints:
+
+\begin{equation}
+L_j^{\mathrm{after}} \leq L_{\max},
+\end{equation}
+
+\begin{equation}
+\mathrm{SINR}_{u,j}^{\mathrm{after}} \geq \Gamma_s,
+\end{equation}
+
+\begin{equation}
+N_{\mathrm{HO}}^{\mathrm{step}} \leq B_{\mathrm{step}},
+\qquad
+N_{\mathrm{HO}}^{\mathrm{episode}} \leq B_{\mathrm{episode}}.
+\end{equation}
+
+These conditions are enforced as hard constraints before execution. Objectives such as load balance, SLA preservation, and handover reduction are additionally represented through soft reward terms.
+
+\subsection{Environment Validation}
+
+Before training the RL policies, the simulator is validated independently using the following behavioral tests:
+
+\begin{itemize}
+    \item received power decreases with UE--gNodeB distance;
+    \item SINR decreases in interference-dominated regions;
+    \item lower SINR produces higher PRB demand for the same traffic;
+    \item allocated PRBs never exceed gNodeB capacity;
+    \item the total cell load equals the sum of slice-level load contributions;
+    \item queues grow when arrivals exceed served traffic and decrease otherwise;
+    \item changing the A3 offset moves the handover boundary in the expected direction;
+    \item time-to-trigger and cooldown mechanisms reduce short-term and ping-pong handovers;
+    \item the safety layer rejects handovers that violate target-capacity or budget constraints;
+    \item the same random seed reproduces the same scenario and trajectory.
+\end{itemize}
+
+These tests separate environment correctness from policy performance and reduce the risk of attributing simulator errors to the learned controller.
+
+\subsection{Modeling Assumptions and Limitations}
+\label{subsec:environment_limitations}
+
+The proposed simulator is intended for comparative system-level experimentation. It does not reproduce the complete 5G NR protocol stack. The main simplifications include the Shannon-inspired SINR-to-rate relation, simplified propagation and interference, abstract PRB scheduling, and reduced signaling and handover interruption models. Consequently, the numerical results should be interpreted as relative comparisons between control strategies under the same environment assumptions, not as exact predictions of commercial-network performance.
+
+\section{Scenario Construction}
+
+The simulation scenarios are designed to evaluate the behavior of the proposed control framework under different network conditions. A scenario defines the initial state of the simulated radio access network, including the number of gNodeBs, the number of users, the slice of each user, the traffic demand, the initial user association, the mobility behavior, and the load distribution across the network.
+
+The objective of scenario construction is to create controlled situations where the load balancing problem can be clearly observed. Each scenario represents a specific traffic and load condition, such as a balanced network, an overloaded gNodeB, or a slice-specific congestion case. By using several scenarios, the proposed framework can be tested under different levels of difficulty.
+
+In this work, each scenario is built using the following main elements:
+
+\begin{itemize}
+    \item \textbf{Network topology:} defines the number of gNodeBs and their neighborhood relations.
+
+    \item \textbf{gNodeB capacity:} defines the available PRB capacity of each gNodeB.
+
+    \item \textbf{User distribution:} defines the number of users and their initial serving gNodeBs.
+
+    \item \textbf{Slice assignment:} assigns each user to one of the considered slices: eMBB, URLLC, or mMTC.
+
+    \item \textbf{Traffic demand:} defines the amount of radio resources required by each user.
+
+    \item \textbf{Radio conditions:} influence the number of PRBs required by each user.
+
+    \item \textbf{Mobility model:} defines whether users are fixed, follow synthetic paths, or move according to SUMO-generated routes.
+
+    \item \textbf{Initial load state:} determines whether the network starts from a balanced or imbalanced condition.
+\end{itemize}
+
+A general scenario can be represented by a set of gNodeBs:
+
+\begin{equation}
+\mathcal{G} = \{g_1, g_2, ..., g_N\},
+\end{equation}
+
+where $N$ is the number of gNodeBs, and a set of users:
+
+\begin{equation}
+\mathcal{U} = \{u_1, u_2, ..., u_M\},
+\end{equation}
+
+where $M$ is the number of users. Each user $u$ is associated with a serving gNodeB $g_i$, a slice $s \in \mathcal{S}$, and a traffic demand $D_u$.
+
+The slice set is defined as:
+
+\begin{equation}
+\mathcal{S} = \{\text{eMBB}, \text{URLLC}, \text{mMTC}\}.
+\end{equation}
+
+For each user, the required number of PRBs is calculated from its demand and radio conditions. The load of each gNodeB is then computed as the ratio between the total PRBs used by its connected users and its available PRB capacity:
+
+\begin{equation}
+L_i = \frac{\sum_{u \in \mathcal{U}_i} PRB_u}{C_i},
+\end{equation}
+
+where $\mathcal{U}_i$ is the set of users connected to gNodeB $i$, $PRB_u$ is the number of PRBs required by user $u$, and $C_i$ is the PRB capacity of gNodeB $i$.
+
+At slice level, the load contribution of slice $s$ at gNodeB $i$ is calculated as:
+
+\begin{equation}
+L_{i,s} = \frac{\sum_{u \in \mathcal{U}_{i,s}} PRB_u}{C_i},
+\end{equation}
+
+where $\mathcal{U}_{i,s}$ is the set of users connected to gNodeB $i$ and belonging to slice $s$.
+
+The constructed scenarios are used to test whether the proposed control framework can reduce overload, improve load distribution, and preserve slice-level service requirements. During the experiments, the controller observes the current network state and selects handover-related control decisions. The effect of these decisions is then evaluated by comparing the network state before and after the applied actions.
+
+\subsection{Network Topology}
+
+The considered topology is composed of three neighboring gNodeBs. This configuration is simple enough to analyze but still representative of a multi-cell load balancing problem. The central gNodeB can become overloaded, while the neighboring gNodeBs can act as potential target cells for handover-based load redistribution.
+
+\begin{figure}[h!]
+    \centering
+
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/paper_style_topology.png}
+        \caption{Three-gNodeB topology with fixed users initially served by the center cell.}
+        \label{fig:paper_style_topology}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/jain_balance_topology.png}
+        \caption{Controllable load balancing topology with users near handover regions.}
+        \label{fig:jain_balance_topology}
+    \end{subfigure}
+
+    \caption{Topology examples used for scenario construction and handover-based load balancing.}
+    \label{fig:topology_examples}
+\end{figure}
+
+The distance between neighboring gNodeBs and the position of users are selected to create meaningful overlap regions. These overlap regions are important because handover decisions are only useful when the target cell provides an acceptable radio link. Therefore, the topology is designed to make handover possible without making it automatic.
+
+
+\subsection{Overlap and Interference Regions}
+
+In a multi-cell network, users located in overlapping coverage regions may receive signals from more than one gNodeB. These regions are important for handover-based load balancing because they define where the controller can realistically influence user association.
+
+\begin{figure}[h!]
+    \centering
+
+    \begin{subfigure}[b]{0.5\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/interference_zone.png}
+        \caption{Overlap and interference zone.}
+        \label{fig:interference_zone}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.44\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/interference_heatmap.png}
+        \caption{Spatial interference heatmap.}
+        \label{fig:interference_heatmap}
+    \end{subfigure}
+
+    \caption{Interference and overlap analysis for three neighboring cells.}
+    \label{fig:interference_analysis}
+\end{figure}
+
+To better analyze the radio conditions in these regions, an interference heatmap can be generated. This heatmap shows how interference varies spatially depending on the positions of the gNodeBs and their overlapping coverage areas.
+
+\subsection{Handover-Risk Regions}
+
+Handover decisions are sensitive when the received signal strengths from two neighboring gNodeBs are close. In such cases, a small bias or offset may change the selected serving cell. To analyze this behavior, a handover-risk map can be used.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{img/handover_risk_map.png}
+    \caption{Handover-risk map based on the power gap between neighboring gNodeBs.}
+    \label{fig:handover_risk_map}
+\end{figure}
+
+Figure~\ref{fig:handover_risk_map} highlights the areas where handover decisions are more likely to be triggered. These regions correspond to locations where the difference between the strongest and second strongest received signals is small. In such areas, the handover bias can influence the serving cell selection more easily.
+
+This map is useful for scenario construction because it helps identify where users should be placed if the objective is to create controllable handover opportunities. If users are too close to the serving gNodeB, they may not move even when the controller applies a bias. If users are too far from the serving gNodeB, they may hand over automatically. Therefore, users are placed in regions where handover control is possible but still requires a decision.
+
+\subsection{User Mobility and Handover Behavior}
+
+Some scenarios include user mobility in order to study how changing radio conditions affect handover behavior. When a user moves across the topology, its SINR changes over time. If the signal from a neighboring gNodeB becomes better than the signal from the serving gNodeB for a sufficient period, a handover may be triggered.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.95\linewidth]{img/ue_mobility_handover.png}
+    \caption{Example of multiple UE trajectories, SINR evolution, and serving-cell changes.}
+    \label{fig:ue_mobility_handover}
+\end{figure}
+
+Figure~\ref{fig:ue_mobility_handover} shows an example of user mobility and handover behavior. The SINR changes as the users move through the coverage area, and the serving cell changes when the handover condition is satisfied. This allows the simulator to evaluate the effect of mobility, hysteresis, and time-to-trigger on the handover process.
+
+The handover condition is not based only on a single instantaneous signal measurement. Instead, the target gNodeB must remain better than the serving gNodeB for a certain duration. This avoids unstable behavior and reduces unnecessary ping-pong handovers.
+
+\subsection{SINR, Throughput, and Queue Evolution}
+
+The simulator also records the evolution of user-level indicators such as SINR, throughput, delay, served bits, and queue size. These indicators are useful to verify that handover decisions do not only change the load distribution, but also affect the quality experienced by users.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\linewidth]{img/ue_sinr_throughput_delay.png}
+    \caption{Example of SINR, throughput, delay, and served bits for one UE with handover markers.}
+    \label{fig:ue_sinr_throughput_delay}
+\end{figure}
+
+Figure~\ref{fig:ue_sinr_throughput_delay} shows the evolution of several user-level metrics over time. The vertical markers represent handover events. This type of analysis helps verify whether a handover improves or degrades the radio conditions and service quality of a user.
+
+In addition, queue evolution is important because it reflects whether the user demand is being served correctly. When the radio conditions are poor, the queue may increase because the user cannot transmit enough data. When the user reaches a better serving cell, the queue may decrease as the available throughput improves.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.95\linewidth]{img/sinr_load_queue_handover.png}
+    \caption{Example of SINR, gNodeB load, and UE queue evolution around a handover event.}
+    \label{fig:sinr_load_queue_handover}
+\end{figure}
+
+Figure~\ref{fig:sinr_load_queue_handover} illustrates how a handover can affect the serving SINR, the load of the source and target gNodeBs, and the user queue. This is useful for validating the physical behavior of the simulator before training the reinforcement learning controller.
+
+\subsection{Safe Load Redistribution Scenario}
+
+One important scenario is the safe redistribution of users from an overloaded gNodeB to neighboring cells. In this case, several users are initially attached to the same gNodeB, creating a high load. The control framework then attempts to move some users to neighboring gNodeBs in order to reduce overload.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\linewidth]{img/safe_load_redistribution.png}
+    \caption{Example of safe load redistribution from an overloaded gNodeB to neighboring gNodeBs.}
+    \label{fig:safe_load_redistribution}
+\end{figure}
+
+Figure~\ref{fig:safe_load_redistribution} shows an example of safe load redistribution. The serving-cell population changes over time as users are moved from the initially overloaded gNodeB to neighboring gNodeBs. At the same time, the load curves show that the overloaded cell load decreases while the neighboring cells receive additional users without exceeding the safety limit.
+
+This scenario is important because it directly represents the objective of the proposed framework. The goal is not to maximize the number of handovers, but to apply only useful and safe handovers that improve the global load distribution.
+\newpage
+\subsection{Scenario Categories}
+
+The scenarios are created to cover different cases of load imbalance. In some scenarios, the users are distributed almost equally between the gNodeBs, which creates a near-balanced condition. In other scenarios, many users are initially connected to the same gNodeB, which creates an overloaded cell. Some scenarios focus on a specific slice, for example when eMBB users generate high demand in one cell, while other scenarios include a mixed traffic distribution involving eMBB, URLLC, and mMTC users.
+
+The main scenario categories considered in this work are:
+
+\begin{itemize}
+    \item \textbf{Balanced scenarios:} users and demands are distributed almost equally between the gNodeBs. These scenarios verify that the controller does not introduce unnecessary handovers when the network is already balanced.
+
+    \item \textbf{Overloaded-cell scenarios:} many users are initially connected to the same gNodeB, creating congestion. These scenarios test whether the controller can reduce overload by moving users to neighboring cells.
+
+    \item \textbf{Slice-specific scenarios:} the imbalance is mainly caused by one slice, such as eMBB, URLLC, or mMTC. These scenarios evaluate whether the controller can react to slice-level load differences.
+
+    \item \textbf{Mixed-traffic scenarios:} users from different slices coexist in the same topology. These scenarios test whether the controller can balance the network without harming slice-specific requirements.
+
+    \item \textbf{Mobility-based scenarios:} users move through the network and experience changing radio conditions. These scenarios evaluate the effect of mobility and handover timing.
+
+    \item \textbf{SUMO-based real-map scenarios:} users move on real city road networks imported from OpenStreetMap. These scenarios evaluate whether the proposed control framework can operate with more realistic mobility traces.
+\end{itemize}
+
+The main purpose of using multiple scenarios is to avoid evaluating the proposed framework on only one fixed network condition. Instead, the framework is tested under different traffic patterns, user distributions, mobility conditions, real-map movement patterns, and imbalance situations. This makes it possible to analyze whether the learned behavior is stable, general, and useful for different slice-aware load balancing cases.
+\section{Comparison with Existing Load-Balancing Approaches}
+\label{sec:related_work_comparison}
+
+Load balancing in cellular radio access networks has traditionally been addressed through handover-parameter tuning, self-organizing-network functions, mathematical optimization, and rule-based control. More recently, reinforcement learning has been used to adapt user association and handover parameters to dynamic traffic, mobility, and radio conditions. This section reviews representative approaches and positions the proposed safe hierarchical reinforcement learning framework with respect to existing solutions.
+
+\subsection{Conventional and Optimization-Based Approaches}
+
+Early mobility load-balancing solutions mainly relied on fixed handover parameters, manually designed thresholds, or self-optimizing controllers. These methods commonly modify parameters such as the handover margin or Cell Individual Offset in order to move users away from overloaded cells. Their main advantage is simplicity and interpretability. However, a fixed or manually tuned policy may become ineffective when traffic demand, user mobility, interference, and neighboring-cell capacity vary over time.
+
+Altman et al. proposed a Mobility Load Balancing self-organizing-network controller based on multi-objective particle swarm optimization. Their method dynamically adapts handover-margin parameters and incorporates expert knowledge to reduce the optimization search space \cite{altman2014pso}. The approach demonstrates that handover parameters can be optimized automatically rather than configured only through manual engineering. Nevertheless, optimization-based approaches generally require an explicit objective, a predefined search process, and repeated optimization when network conditions change.
+
+Liao et al. formulated a joint optimization framework for coverage, capacity, and load balancing in self-organizing networks \cite{liao2016joint}. Their work illustrates the benefit of considering interacting radio-management objectives jointly. Such approaches can provide mathematically structured decisions, but their complexity grows when user association, radio resources, mobility, interference, and multiple service classes are considered simultaneously.
+
+\subsection{Single-Agent Reinforcement Learning}
+
+Reinforcement learning replaces fixed control rules with a policy learned through interaction with the network environment. Shi et al. applied Q-learning to dynamic resource optimization for 5G radio-access-network slicing \cite{shi2020rlslicing}. Their formulation considers communication and computational resources, stochastic slice requests, priorities, throughput requirements, and latency constraints. The study shows that learning can outperform myopic, random, and first-come-first-served allocation strategies when current decisions affect future resource availability.
+
+Single-agent learning provides adaptability, but one centralized policy may have to learn both global coordination and detailed local execution. As the number of cells, neighboring directions, slices, and users increases, the observation and action spaces become larger. A single policy may also have difficulty separating long-term network objectives from short-term handover decisions.
+
+\subsection{Multi-Agent Reinforcement Learning}
+
+Multi-agent reinforcement learning distributes control among several agents, commonly assigning one agent to each base station or user. Kang et al. formulated cellular load balancing as a Markov game and proposed a robust multi-agent attention actor--critic method \cite{kang2023ma3c}. Their approach encourages cooperation between base stations and uses attention to identify which cells should assist overloaded cells. This work demonstrates the value of collaborative decentralized decision making under uncertainty.
+
+Alizadeh et al. proposed centralized and distributed multi-agent Q-learning policies for real-time user association and handover \cite{alizadeh2024multiagent}. Their reward incorporates handover cost, while their action-selection mechanisms enforce load constraints during learning. The work highlights the ability of online multi-agent learning to adapt to mobility and channel variation.
+
+Shen et al. proposed decentralized multi-agent reinforcement learning for handover-parameter optimization in 5G networks \cite{shen2025decentralized}. Their solution jointly models several handover types and uses consensus approximation to reduce communication overhead when estimating the global average load. This provides a scalable distributed alternative to purely centralized optimization.
+
+Despite these advantages, multi-agent systems introduce coordination and non-stationarity challenges. Since each agent changes its policy during training, the environment observed by the other agents also changes. Independent local improvements may therefore conflict with the global network objective. Communication overhead and credit assignment can also become difficult as the network grows.
+
+\subsection{Hierarchical Reinforcement Learning}
+
+Hierarchical reinforcement learning separates decisions according to their temporal scale or functional role. Habib et al. proposed a two-level HRL approach for load-aware traffic steering in multi-radio-access-technology 5G deployments \cite{habib2023hrl}. Their meta-controller determines a load-balancing threshold, while the lower controller admits traffic to an appropriate radio-access technology. The reported results show improvements over deep Q-learning and threshold-based heuristic baselines in throughput and delay.
+
+This hierarchical idea is closely related to the motivation of the present work: global coordination and local execution should not necessarily be learned by one monolithic policy. However, the considered control problem is different. The present framework focuses on multi-gNodeB, slice-aware handover control. Its upper agent generates continuous source--target--slice directional actions, while a shared lower policy translates these commands into local A3-offset decisions.
+
+\subsection{Positioning of the Proposed Framework}
+
+The proposed framework combines characteristics that are usually treated separately in the related literature:
+
+\begin{itemize}
+    \item a centralized upper-level policy for global and slice-aware coordination;
+    \item one instance of a shared lower-level policy at each gNodeB;
+    \item continuous directional actions for every source--target--slice combination;
+    \item local A3-offset control rather than direct arbitrary reassociation;
+    \item directional handover quotas calculated from the magnitude of the upper action;
+    \item hard admission constraints for capacity, radio feasibility, quota, TTT, and cooldown;
+    \item soft reward penalties for overload, SLA violations, excessive handovers, and command inconsistency;
+    \item staged lower, upper, integration, and joint-training phases.
+\end{itemize}
+
+The upper agent therefore determines \emph{where}, \emph{for which slice}, and \emph{with what intensity} load redistribution should be encouraged. The lower policy determines \emph{how strongly} the local A3 handover condition should be modified. The safe admission layer finally determines whether each resulting candidate may be executed.
+
+Table~\ref{tab:related_work_comparison} summarizes the main differences between representative existing approaches and the proposed framework.
+
+\begin{table}[h!]
+\centering
+\caption{Comparison of representative load-balancing approaches.}
+\label{tab:related_work_comparison}
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{p{0.19\linewidth} p{0.12\linewidth} p{0.11\linewidth} p{0.12\linewidth} p{0.12\linewidth} p{0.13\linewidth} p{0.17\linewidth}}
+\hline
+\textbf{Approach} &
+\textbf{Control structure} &
+\textbf{Slice aware} &
+\textbf{Adaptive} &
+\textbf{Explicit safety} &
+\textbf{Control variable} &
+\textbf{Main limitation} \\
+\hline
+Fixed A3/CIO configuration & Rule based & No & No & Limited & Handover margin or offset & Cannot adapt reliably to changing demand, mobility, or interference. \\
+PSO-based MLB SON \cite{altman2014pso} & Centralized optimization & No & Periodic & Objective constraints & Handover margin & Requires an optimization process and expert-defined search structure. \\
+Joint SON optimization \cite{liao2016joint} & Centralized optimization & No & Periodic & Mathematical constraints & Association, power, and antenna parameters & Model complexity increases with coupled radio-management objectives. \\
+Q-learning for RAN slicing \cite{shi2020rlslicing} & Single agent & Yes & Yes & Resource feasibility constraints & Resource allocation & Does not separate global coordination from local handover execution. \\
+Robust MA3C \cite{kang2023ma3c} & Multi-agent & Not its main focus & Yes & Uncertainty-aware reward & Base-station collaboration and handoff & Agent interaction and training non-stationarity remain challenging. \\
+Multi-agent Q-learning \cite{alizadeh2024multiagent} & Centralized or distributed multi-agent & No & Yes & Load constraints in action selection & User association and handover & User-level action coordination may become complex in large systems. \\
+Decentralized MARL handover optimization \cite{shen2025decentralized} & Distributed multi-agent & No & Yes & Implicit through optimization and evaluation & Handover parameters & Requires coordination or consensus among learning agents. \\
+HRL traffic steering \cite{habib2023hrl} & Two-level hierarchy & Traffic-type aware & Yes & QoS-aware decisions & Threshold and RAT admission & Addresses multi-RAT steering rather than slice-aware inter-cell A3 control. \\
+\textbf{Proposed Safe HRL} & \textbf{Central upper + shared local agents} & \textbf{Yes} & \textbf{Yes} & \textbf{Hard admission layer} & \textbf{Directional commands, quotas, and A3 offsets} & \textbf{Requires staged training and careful coordination between both levels.} \\
+\hline
+\end{tabular}
+}
+\end{table}
+
+The comparison shows that the proposed method is not intended merely to replace a fixed handover offset with a learned offset. Its main contribution is the decomposition of the control problem into global slice-aware coordination, local handover-parameter execution, and explicit safety enforcement. This separation reduces the responsibility assigned to each policy and makes the resulting decisions easier to analyze. At the same time, it introduces additional training and integration complexity, which motivates the staged training procedure described in the methodology chapter.
+
+\subsection{Identified Research Gap}
+
+Existing work demonstrates the effectiveness of optimization, single-agent reinforcement learning, multi-agent reinforcement learning, and hierarchical control for cellular load balancing and resource management. However, the reviewed representative studies do not jointly provide all of the following elements in one framework: continuous slice-aware directional coordination, shared per-gNodeB lower policies, A3-offset execution, action-dependent directional quotas, and hard admission filtering.
+
+The research gap addressed in this thesis is therefore the design of a safe hierarchical controller that coordinates load redistribution globally while preserving local radio feasibility and slice-specific requirements. The proposed framework investigates whether separating strategic coordination from local A3 execution can improve load balance without producing uncontrolled handovers or shifting overload from one gNodeB to another.
+\newpage
+\section{Reinforcement Learning Model Conception}
+
+\subsection{General Conception of the Hierarchical Framework}
+
+The proposed controller uses hierarchical reinforcement learning (HRL) to separate global coordination from local handover execution. A centralized upper-level policy observes the global network state and generates slice-aware directional commands. One instance of a shared lower-level policy is deployed at each gNodeB and translates the command addressed to that cell into local A3-offset actions.
+
+The hierarchy is written as:
+
+\begin{equation}
+z_t=\pi_H(s_t),
+\end{equation}
+
+\begin{equation}
+a_{i,t}^{L}
+=
+\pi_{L,i}\left(o_{i,t}^{L},z_{i,t}\right),
+\qquad i\in\mathcal{G},
+\end{equation}
+
+where $s_t$ is the global state, $z_t$ is the upper command vector, $o_{i,t}^{L}$ is the local observation of gNodeB $i$, and $a_{i,t}^{L}$ is its directional slice-aware offset vector.
+
+The complete decision chain is:
+
+\begin{equation}
+\text{Network State}
+\rightarrow
+\text{Upper Command}
+\rightarrow
+\text{Lower Offset}
+\rightarrow
+\text{A3 Eligibility}
+\rightarrow
+\text{Safe Admission}
+\rightarrow
+\text{Environment Update}.
+\end{equation}
+
+The upper and lower policies are not trained simultaneously from random initialization. First, one shared lower policy is trained using rule-based continuous upper actions and a coordination heuristic. Separately, the upper PPO policy is trained with a deterministic lower heuristic and the same admission layer. The pretrained policies are then combined, evaluated without updates, and finally adapted through controlled joint training.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.96\linewidth]{img/archi.png}
+    \caption{General architecture of the proposed hierarchical reinforcement learning framework.}
+    \label{fig:general_hrl_architecture}
+\end{figure}
+
+
+\paragraph{Implemented topology notation.}
+The experiments use three gNodeBs and three slices. The topology is represented as a three-cell line, with directed neighboring links:
+
+\begin{equation}
+\mathcal{E}
+=
+\left\{
+(0,1),(1,0),(1,2),(2,1)
+\right\},
+\qquad |\mathcal{E}|=4.
+\end{equation}
+
+This notation is used consistently in the definitions of the upper and lower policies. For the shared lower policy, local observations and actions are padded to the maximum number of neighbors, $N_{\max}=2$, and mask values identify unavailable neighbor positions at the edge gNodeBs.
+
+\subsection{Upper-Level Agent}
+
+\subsubsection{Definition and Objective}
+
+The upper-level PPO agent is the global coordination component. It observes load distribution, slice congestion, UE distribution, radio-quality indicators, SLA severity, and recent handover activity. Its role is to assign a continuous coordination value in $[-1,1]$ to every source-target-slice direction. The sign indicates offload, neutral, or retain behavior, while the magnitude controls the strength of the decision and the admission quota.
+
+The upper agent does not select individual users and does not directly apply A3 offsets. It specifies the desired coordination behavior. The lower controller determines the offset magnitude and the admission layer decides which eligible handovers are safe to execute.
+
+\subsubsection{Upper-Level State Space and Dimension}
+
+The upper observation is:
+
+\begin{equation}
+s_t =
+\left[
+L_i,\,
+L_{i,s},\,
+K_{i,s},\,
+\overline{\mathrm{SINR}}_{i,s},\,
+V_{i,s},\,
+H_{i,j,s}^{\mathrm{recent}}
+\right].
+\end{equation}
+
+The global state contains three total cell loads and, for each of the three gNodeBs and three slices, the slice load, UE count, average SINR, and SLA severity. It also includes recent handover activity for every directed link and slice. Therefore:
+
+\begin{equation}
+d_H
+=
+3
++
+4(3\times3)
++
+(|\mathcal{E}|\times3)
+=
+3+36+12
+=
+51.
+\end{equation}
+
+Consequently:
+
+\begin{equation}
+s_t\in\mathbb{R}^{51}.
+\end{equation}
+
+The exact ordering follows the gNodeB indices, slice order
+$\{\mathrm{eMBB},\mathrm{URLLC},\mathrm{mMTC}\}$, and directed-edge order
+$\{(0,1),(1,0),(1,2),(2,1)\}$. This fixed ordering is used during training and evaluation.
+
+
+\subsubsection{Upper-Level Action Space and Encoding}
+
+The upper action contains one continuous coordination value for every directed link and slice:
+
+\begin{equation}
+d_{A,H}
+=
+|\mathcal{E}|\times|\mathcal{S}|
+=
+4\times3
+=
+12.
+\end{equation}
+
+The action is therefore:
+
+\begin{equation}
+z_t
+=
+\left[
+z_{i,j,s}(t)
+\right]_
+{(i,j)\in\mathcal{E},\,s\in\mathcal{S}}
+\in
+[-1,1]^{12}.
+\end{equation}
+
+The sign expresses the desired coordination behavior:
+
+\begin{equation}
+z_{i,j,s}<0
+\Rightarrow
+\text{offload from }i\text{ toward }j,
+\qquad
+z_{i,j,s}>0
+\Rightarrow
+\text{retain users at }i.
+\end{equation}
+
+A value close to zero represents neutral behavior. The magnitude
+$\left|z_{i,j,s}\right|$ expresses the strength of the decision and is used by the admission layer to determine the handover quota:
+
+\begin{equation}
+Q_{i,j,s}(t)
+=
+\min\left(
+|\mathcal{U}_{i,s}(t)|,
+\left\lceil
+Q_{\max}|z_{i,j,s}(t)|
+\right\rceil
+\right).
+\end{equation}
+
+\begin{table}[h!]
+    \centering
+    \caption{Interpretation of the continuous upper-level action.}
+    \label{tab:upper_action_encoding}
+    \begin{tabular}{c c p{0.48\linewidth}}
+        \hline
+        \textbf{Action range} & \textbf{Meaning} & \textbf{Expected behavior}\\
+        \hline
+        $[-1,0)$ & Offload & Encourage movement from source $i$ toward target $j$.\\
+        $0$ & Neutral & Keep the nominal handover behavior.\\
+        $(0,1]$ & Retain & Discourage movement from source $i$ toward target $j$.\\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsubsection{Upper-Level Reward Function}
+
+The upper reward is computed after the complete upper decision window:
+
+\begin{equation}
+r_t^H
+=
+-\alpha J_{\mathrm{load}}(t)
+-\beta J_{\mathrm{slice}}(t)
+-\lambda V_{\mathrm{SLA}}(t)
+-\eta N_{\mathrm{HO}}(t)
+-\mu N_{\mathrm{rejected}}(t).
+\end{equation}
+
+The global imbalance term is:
+
+\begin{equation}
+J_{\mathrm{load}}(t)
+=
+\sum_{i=1}^{N}
+\left(L_i(t)-\overline{L}(t)\right)^2,
+\qquad
+\overline{L}(t)=\frac{1}{N}\sum_{i=1}^{N}L_i(t).
+\end{equation}
+
+The slice-level term is:
+
+\begin{equation}
+J_{\mathrm{slice}}(t)
+=
+\sum_{s\in\mathcal{S}}
+\sum_{i=1}^{N}
+\left(L_{i,s}(t)-\overline{L}_{s}(t)\right)^2.
+\end{equation}
+
+\subsubsection{PPO Action Distribution and Bounding}
+
+The upper actor produces an 18-dimensional continuous action. Stable-Baselines3 samples the policy action and clips it to the environment bounds $[-1,1]$ before application.
+
+The applied command is therefore represented as:
+
+\begin{equation}
+\widetilde z_t\sim
+\mathcal{N}\!\left(\mu_\theta(s_t),\sigma_\theta^2(s_t)\right),
+\qquad
+z_t=\operatorname{clip}(\widetilde z_t,-1,1).
+\end{equation}
+
+\subsubsection{Deterministic Lower Heuristic Used for PPO Pretraining}
+
+During independent upper training, the learned lower policy is replaced by a deterministic mapping:
+
+\begin{equation}
+b_{i,j,s}^{\mathrm{heur}}(t)
+=
+\operatorname{clip}
+\left(
+\kappa_b z_{i,j,s}(t),
+-b_{\max},
++b_{\max}
+\right).
+\end{equation}
+
+
+\subsubsection{Upper-Level PPO Training Configuration}
+
+The upper PPO policy is first trained with a deterministic lower heuristic and the safe admission layer. This is the selected configuration for the independent upper-training phase. The heuristic converts each upper command into a predefined offset response, while admission control remains identical to the final system.
+
+Algorithm~\ref{alg:upper_ppo_training} summarizes the complete upper-level training procedure.
+
+\begin{algorithm}[t]
+\caption{Independent Upper-Level PPO Training with Directional Evaluation}
+\label{alg:upper_ppo_training}
+\begin{algorithmic}[1]
+\Require Scenario set $\mathcal{D}_H$, PPO policy $\pi_H$, lower heuristic $h_L$
+\State Initialize the best evaluation reward $R_{\mathrm{best}}\gets-\infty$
+\For{each training episode}
+\State Reset a scenario and observe $s_t$
+\While{the episode is not finished}
+\State Sample $z_t\sim\pi_H(\cdot\mid s_t)$, with $z_t\in[-1,1]^{12}$
+\State Compute offsets $b_t=h_L(z_t)$
+\State Compute $Q_{i,j,s}=\min\!\left(|\mathcal{U}_{i,s}|,\left\lceil Q_{\max}|z_{i,j,s}|\right\rceil\right)$
+\State Run the environment for one upper decision window
+\State Apply A3 eligibility and safe admission
+\State Compute the upper reward $R_t^H$
+\State Store $(s_t,z_t,R_t^H,s_{t+1})$ in the PPO rollout
+\If{the rollout is complete}
+\State Compute returns and advantage estimates
+\State Update the PPO actor and critic using the clipped objective
+\State Evaluate the updated policy on fixed validation scenarios
+\State Compute the mean evaluation reward $\overline{R}_{\mathrm{eval}}$
+\State Check directional consistency between $z_t$ and the resulting load change
+\If{$\overline{R}_{\mathrm{eval}}>R_{\mathrm{best}}$}
+\State Save the updated policy
+\State $R_{\mathrm{best}}\gets\overline{R}_{\mathrm{eval}}$
+\Else
+\State Restore the best validated policy
+\EndIf
+\EndIf
+\EndWhile
+\EndFor
+\State \Return the best validated policy $\pi_H^{*}$
+\end{algorithmic}
+\end{algorithm}
+
+
+The detailed reward accumulation, rollout construction, and validation procedure are described in the surrounding text. Training PPO with a deterministic lower heuristic isolates global coordination learning from lower-policy approximation errors. After both policies have been trained separately, the heuristic is replaced by the frozen learned lower policy during integration and joint training.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.98\linewidth]{img/upper_train_setup.png}
+    \caption{Independent upper-level PPO training with a deterministic lower heuristic and the admission layer.}
+    \label{fig:upper_training_architecture}
+\end{figure}
+
+\subsubsection{Upper-Level Evaluation}
+
+The upper policy is evaluated without updates using unseen scenario seeds. It is compared against standard A3 control and the rule-based upper coordinator. The main metrics are global load variance, maximum cell load, overload ratio, slice imbalance, SLA severity, handover count, rejected handovers, ping-pong rate, and cumulative reward.
+
+\subsubsection{Directional-Consistency Evaluation}
+
+Define the source slice-load change as:
+
+\begin{equation}
+\Delta L_{i,s}(t)=L_{i,s}(t+1)-L_{i,s}(t).
+\end{equation}
+
+A directional-consistency indicator is:
+
+\begin{equation}
+C_{i,j,s}(t)=
+\begin{cases}
+1, & z_{i,j,s}(t)\Delta L_{i,s}(t)\geq0,\\
+0, & \text{otherwise}.
+\end{cases}
+\end{equation}
+
+The mean consistency score is:
+
+\begin{equation}
+C_{\mathrm{dir}}
+=
+\frac{1}{|\mathcal{E}||\mathcal{S}|}
+\sum_{(i,j)\in\mathcal{E}}
+\sum_{s\in\mathcal{S}}
+C_{i,j,s}.
+\end{equation}
+
+Neutral actions and directions without feasible users are excluded. This score supports checkpoint selection and rollback; PPO advantages remain responsible for the gradient update.
+
+\subsection{Lower-Level Agent}
+
+\subsubsection{Definition and Objective}
+
+One shared lower TD3 policy is trained and subsequently copied to every gNodeB. Each deployed instance receives the local state, padded neighbor information, and the corresponding upper commands. It produces six directional slice-aware offset values, while masked outputs associated with nonexistent neighbors are ignored.
+
+The lower policy must execute the requested offload, retain, or neutral behavior without overloading the target cell, degrading SLA performance, or producing unstable handovers.
+
+
+\subsubsection{Rule-Based Coordination Heuristic for Lower Pretraining}
+
+During lower pretraining, a rule-based coordinator produces continuous upper actions. For source $i$, target $j$, and slice $s$:
+
+\begin{equation}
+\Delta_{i,j,s}
+=
+w_c(L_i-L_j)
++
+w_s(L_{i,s}-L_{j,s})
++
+w_h\,\mathrm{Headroom}_j,
+\end{equation}
+
+\begin{equation}
+z_{i,j,s}^{\mathrm{rule}}
+=
+\operatorname{clip}
+\left(
+-k_h\Delta_{i,j,s},
+-1,
+1
+\right).
+\end{equation}
+
+\subsubsection{Lower-Level Observation Space and Dimension}
+
+For each padded neighbor position and each slice, the local observation contains:
+
+\begin{equation}
+\left[
+L_i,\,
+L_{i,s},\,
+K_{i,s},\,
+\overline{\mathrm{SINR}}_{i,s},\,
+L_j,\,
+L_{j,s},\,
+z_{i,j,s},\,
+b_{i,j,s}^{\mathrm{current}},\,
+c_{i,j,s}^{\mathrm{TTT}}
+\right].
+\end{equation}
+
+With two padded neighbor positions, three slices, and nine values per neighbor-slice pair, the shared lower observation dimension is:
+
+\begin{equation}
+d_L
+=
+N_{\max}\times|\mathcal{S}|\times9
+=
+2\times3\times9
+=
+54.
+\end{equation}
+
+Thus:
+
+\begin{equation}
+o_{i,t}^{L}\in\mathbb{R}^{54}.
+\end{equation}
+
+All continuous variables are clipped to their valid physical ranges and normalized before being passed to the policy. Loads and SLA severity are scaled to approximately $[0,1]$, UE counts are divided by the configured maximum, SINR is clipped and scaled, and TTT or cooldown counters are divided by their maximum configured duration. Upper actions already lie in $[-1,1]$.
+
+\subsubsection{Lower-Level Action Space and Encoding}
+
+The lower action contains one directional slice-aware A3 offset for each padded neighbor position and slice:
+
+\begin{equation}
+d_{A,L}
+=
+N_{\max}\times|\mathcal{S}|
+=
+2\times3
+=
+6.
+\end{equation}
+
+Therefore:
+
+\begin{equation}
+a_{i,t}^{L}
+=
+\left[
+\mathrm{Offset}_{i,j,s}(t)
+\right]_
+{j\in\mathcal{N}_i,\;s\in\mathcal{S}}
+\in
+\mathbb{R}^{6}.
+\end{equation}
+
+The implemented offset values are:
+
+\begin{equation}
+\mathrm{Offset}_{i,j,s}
+\in
+\{-6,-4,-2,0,+2,+4,+6\}\;\mathrm{dB}.
+\end{equation}
+
+A negative offset makes the handover condition easier to satisfy and supports offloading. A positive offset makes the condition more difficult and supports retaining users at the source. Outputs associated with padded nonexistent neighbors are ignored.
+
+\subsubsection{Continuous TD3 Output and Offset Quantization}
+
+TD3 produces a continuous output:
+
+\begin{equation}
+\widetilde b_{i,j,s}
+=
+b_{\max}\tanh(y_{i,j,s}).
+\end{equation}
+
+The simulator applies the nearest allowed offset:
+
+\begin{equation}
+b_{i,j,s}
+=
+\operatorname*{arg\,min}_{b\in\mathcal{B}}
+|b-\widetilde b_{i,j,s}|,
+\qquad
+\mathcal{B}=\{-6,-4,-2,0,+2,+4,+6\}\;\mathrm{dB}.
+\end{equation}
+
+
+\subsubsection{Neighbor Padding and Action Masking}
+
+A binary mask identifies valid neighbors:
+
+\begin{equation}
+m_{i,j}=
+\begin{cases}
+1, & j\in\mathcal{N}_i,\\
+0, & \text{otherwise}.
+\end{cases}
+\end{equation}
+
+The applied action is:
+
+\begin{equation}
+b_{i,j,s}^{\mathrm{applied}}=m_{i,j}b_{i,j,s}.
+\end{equation}
+
+Padded nonexistent-neighbor entries are ignored during execution.
+
+\subsubsection{Lower-Level Reward Function}
+
+The local reward is:
+
+\begin{equation}
+r_{i,\ell}^{L}
+=
+2.0R_{\mathrm{balance}}
++
+0.5R_{\mathrm{direction}}
+-
+3.0P_{\mathrm{overload}}
+-
+0.1P_{\mathrm{handover}},
+\end{equation}
+
+where $\ell$ denotes a lower-level step. The direction term rewards agreement between the sign of the generated offset and the received command. The balance term evaluates the change in the local source-target load relation. The overload term penalizes target-cell overload, while the handover term discourages unnecessary mobility.
+
+\subsubsection{Rule-Based Command Generator and Coordination Heuristic}
+
+During lower-level pretraining, the learned PPO agent is not active. Its behavior is approximated using a rule-based command generator and a coordination heuristic. The command generator ensures coverage of offload, neutral, and retain instructions. The heuristic makes these commands consistent with current source load, target headroom, slice congestion, and radio feasibility.
+
+\begin{algorithm}[t]
+\caption{Shared Lower-Level TD3 Pretraining}
+\label{alg:lower_td3_training}
+\begin{algorithmic}[1]
+\Require Scenario set $\mathcal{D}_L$, shared policy $\pi_L$, command heuristic $h_H$
+\For{each training episode}
+    \State Reset the local environment and safety counters
+    \While{the episode is not finished}
+        \State Generate a continuous coordination command $z_{i,j,s}$
+        \State Observe $o_{i,t}^{L}$ and select $a_{i,t}^{L}=\pi_L(o_{i,t}^{L},z_{i,t})+\epsilon_t$
+        \State Apply the offset, A3 evaluation, and safe admission
+        \State Compute $r_{i,t}^{L}$ and store the transition in the replay buffer
+        \State Update the TD3 critics and delayed actor
+    \EndWhile
+\EndFor
+\State Freeze the best shared policy and copy it to all gNodeBs
+\State \Return $\pi_L^{\mathrm{shared}}$
+\end{algorithmic}
+\end{algorithm}
+
+The detailed TD3 target, replay-buffer, and checkpoint procedures are described in the surrounding text. After training, the shared policy is evaluated on unseen local configurations. The best validated checkpoint is frozen and copied to all three gNodeBs:
+
+\begin{equation}
+\pi_{L,i}
+=
+\pi_L^{\mathrm{shared}},
+\qquad i\in\{0,1,2\}.
+\end{equation}
+
+The frozen checkpoint is later used to initialize integration and joint training.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.76\linewidth,height=0.68\textheight,keepaspectratio]{img/lower_train_setup.png}
+    \caption{Pretraining of one shared lower-level TD3 policy using rule-based coordination commands.}
+    \label{fig:lower_training_architecture}
+\end{figure}
+
+\subsubsection{Lower-Level Evaluation}
+
+The lower policy is tested using feasible offload cases, overloaded-target retain cases, balanced neutral cases, slice-specific congestion, conflicting radio/load conditions, and cases with no eligible candidate. Evaluation reports mean offsets by command and slice, command-sign accuracy, accepted and rejected handovers, overload rate, local balance improvement, SLA severity, ping-pong rate, mean reward, and episode length.
+
+\subsection{Policy Network Architectures}
+
+\begin{table}[h!]
+\centering
+\caption{Policy and value-network architectures.}
+\label{tab:policy_network_architectures}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{0.18\linewidth} p{0.12\linewidth} p{0.23\linewidth} p{0.16\linewidth} p{0.16\linewidth}}
+\hline
+\textbf{Network} & \textbf{Input} & \textbf{Hidden layers} & \textbf{Activation} & \textbf{Output}\\
+\hline
+PPO actor & 48 & SB3 \texttt{MlpPolicy} default, $[64,64]$ & Tanh & 18 continuous bias values\\
+PPO critic & 48 & SB3 \texttt{MlpPolicy} default, $[64,64]$ & Tanh & Scalar value\\
+TD3 actor & 72 current; 10 in old checkpoint & $[64,64]$ in old checkpoint & ReLU & 6 current offsets; 1 in old checkpoint\\
+TD3 critic 1 & State + action & $[64,64]$ in old checkpoint & ReLU & Scalar $Q$\\
+TD3 critic 2 & State + action & $[64,64]$ in old checkpoint & ReLU & Scalar $Q$\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Training Scenario Sampling}
+
+Training scenarios are drawn from a predefined training pool containing balanced, overloaded, slice-specific, mixed-traffic, and mobility cases. One sampled scenario is held for 10 consecutive episodes before another scenario is selected. Within the selected scenario, stochastic traffic arrivals, eligible UE positions, and radio variations are regenerated using training seeds.
+
+The lower agent is first exposed to simple static configurations and controlled commands. More difficult configurations, including competing source cells, mixed slices, and mobility, are introduced after the policy learns the basic offload, retain, and neutral behavior. This creates a curriculum from command interpretation to robust local execution.
+
+Evaluation scenarios use fixed seeds and configurations that are not used for gradient updates. The same evaluation seeds are applied to all baselines and learned controllers.
+
+\subsection{Episode Initialization and Termination}
+
+Each episode contains 40 control steps. At reset, the simulator restores the selected topology, gNodeB capacities, UE positions, serving-cell associations, traffic state, queue state, TTT counters, cooldown counters, held commands, current offsets, admission budgets, and handover-history variables.
+
+Episodes terminate after the fixed horizon. Unsafe candidate handovers are rejected by the admission mechanism rather than terminating the episode. The replay buffer persists across ordinary episode resets during lower-level training but is reinitialized when starting a separate training experiment or incompatible observation/action configuration.
+
+The lower action is held for 5 local control steps, while the upper command is held for 20 local steps. This allows the effect of each upper decision to be observed over several lower actions and radio updates.
+
+\subsection{Reinforcement Learning Hyperparameters}
+
+Table~\ref{tab:rl_hyperparameters} summarizes the training configuration read from the current implementation and available checkpoint metadata.
+
+\begin{table}[h!]
+    \centering
+    \caption{Reinforcement learning training parameters.}
+    \label{tab:rl_hyperparameters}
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabular}{p{0.28\linewidth} p{0.31\linewidth} p{0.25\linewidth}}
+        \hline
+        \textbf{Component} & \textbf{Parameter} & \textbf{Value}\\
+        \hline
+        Lower TD3 & Shared policies trained & 1\\
+        Lower TD3 & Training steps & 50\,000 in old checkpoint metadata\\
+        Lower TD3 & Learning rate & $1\times10^{-3}$ in old checkpoint metadata\\
+        Lower TD3 & Replay-buffer size & 100\,000\\
+        Lower TD3 & Batch size & 128\\
+        Lower TD3 & Discount factor $\gamma_L$ & 0.95\\
+        Lower TD3 & Soft-update factor $\tau$ & 0.005\\
+        Lower TD3 & Exploration noise & Normal action noise, $\sigma=0.25$\\
+        Upper PPO & Training steps & 50\,000 by default\\
+        Upper PPO & Learning rate & $1\times10^{-4}$\\
+        Upper PPO & Rollout length & 4096 steps\\
+        Upper PPO & Batch size & 256\\
+        Upper PPO & Discount factor $\gamma_H$ & 0.99\\
+        Upper PPO & GAE coefficient $\lambda$ & 0.95\\
+        Upper PPO & Clipping range & 0.20\\
+        Temporal & Episode length & 12 upper steps by default\\
+        Temporal & Lower action hold & 5 local steps\\
+        Temporal & Upper command hold & 10 local steps by default; lower utilities use 20\\
+        Sampling & Scenario hold & Curriculum blocks from PPO rollout updates; cycle mode changes by episode\\
+        Evaluation & Episodes per configuration & 10\\
+        Evaluation & Random seeds & Training 7; demand 17; export 42 and demand 99\\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Training-Phase Summary}
+
+\begin{table}[h!]
+    \centering
+    \caption{Staged training procedure of the proposed hierarchy.}
+    \label{tab:training_phases}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{p{0.10\linewidth} p{0.22\linewidth} p{0.23\linewidth} p{0.17\linewidth} p{0.20\linewidth}}
+        \hline
+        \textbf{Phase} & \textbf{Upper component} & \textbf{Lower component} & \textbf{Updated policy} & \textbf{Purpose}\\
+        \hline
+        1 & Rule-based command generator and coordination heuristic & One shared TD3 policy & Lower only & Learn local command execution\\
+        2 & Fixed rule-based commands & Frozen shared TD3 policy & None & Validate lower behavior\\
+        3 & PPO policy & Deterministic lower heuristic & Upper only & Learn global coordination\\
+        4 & Frozen pretrained PPO & Frozen shared TD3 instances & None & Measure integration mismatch\\
+        5 & Pretrained PPO & Pretrained TD3 instances & Alternating upper/lower updates & Adapt the complete hierarchy\\
+        6 & Frozen final policies & Frozen final policies & None & Compare against baselines\\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Hard Safety Constraints and Soft Reward Penalties}
+
+\begin{table}[H]
+\centering
+\caption{Hard constraints and soft penalties.}
+\label{tab:hard_soft_safety}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{0.27\linewidth} p{0.18\linewidth} p{0.40\linewidth}}
+\hline
+\textbf{Mechanism} & \textbf{Type} & \textbf{Effect}\\
+\hline
+Target capacity & Hard & Rejects target overload.\\
+Minimum target SINR & Hard & Rejects radio-infeasible handovers.\\
+Directional quota & Hard & Limits handovers per direction and slice.\\
+TTT and cooldown & Hard & Blocks unstable handovers.\\
+Overload penalty & Soft & Penalizes excessive cell load.\\
+SLA penalty & Soft & Penalizes service degradation.\\
+Handover penalty & Soft & Penalizes excessive mobility.\\
+Direction penalty & Soft & Encourages command following.\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{End-to-End Hierarchical Decision Flow}
+
+\begin{algorithm}[H]
+\caption{End-to-End Hierarchical Decision Flow}
+\label{alg:end_to_end_hrl_flow}
+\begin{algorithmic}[1]
+\State Observe $s_t$ and generate $z_t=\pi_H(s_t)$
+\State Compute directional slice quotas
+\For{each gNodeB $i$}
+    \State Observe $o_{i,t}^{L}$ and generate local offsets
+\EndFor
+\State Apply masks and offset quantization
+\State Evaluate A3 and TTT conditions
+\State Apply admission constraints and execute accepted handovers
+\State Update radio, queues, scheduling, loads, and SLA indicators
+\State Compute upper and lower rewards
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Final Joint Training}
+
+After separate pretraining, the deterministic lower heuristic used during PPO training is replaced by the learned shared TD3 policy. The pretrained lower checkpoint is copied to all gNodeBs, and the pretrained PPO checkpoint supplies the actual high-level commands.
+
+Joint training begins with an evaluation-only warm-up period. This measures the distribution mismatch created by replacing the heuristic lower controller with the learned lower policy. After this baseline is recorded, alternating updates are enabled:
+
+\begin{equation}
+\underbrace{\text{PPO update}}_{\text{TD3 policies fixed}}
+\rightarrow
+\underbrace{\text{TD3 update}}_{\text{PPO policy fixed}}
+\rightarrow
+\text{evaluation}.
+\end{equation}
+
+Algorithm~\ref{alg:joint_training} describes the complete final training phase.
+
+\begin{algorithm}[t]
+\caption{Alternating Joint Training}
+\label{alg:joint_training}
+\begin{algorithmic}[1]
+\Require Pretrained policies $\pi_H$ and $\pi_L^{\mathrm{shared}}$
+\State Copy the shared lower policy to all gNodeBs
+\State Evaluate the frozen hierarchy before adaptation
+\For{each joint-training cycle}
+    \State Freeze the lower policies and update PPO using global rewards
+    \State Freeze PPO and update the shared TD3 policy using local rewards
+    \State Evaluate both levels on fixed unseen scenarios
+    \If{global performance improves without degrading command following}
+        \State Save the joint checkpoint
+    \Else
+        \State Restore the previous best checkpoint
+    \EndIf
+\EndFor
+\State \Return $\pi_H^{\mathrm{joint}},\pi_L^{\mathrm{joint}}$
+\end{algorithmic}
+\end{algorithm}
+
+The detailed reward timing and validation safeguards are described in the surrounding text. The lower learning rate is reduced during this phase, and the original lower-validation scenarios are evaluated periodically. The best lower checkpoint is retained so that joint training cannot silently replace command-following behavior with a policy that only exploits the current upper agent.
+\newpage
+\subsubsection{Reward Timing During Joint Training}
+
+Let one upper decision window contain $M$ lower-level steps. Each lower agent receives one local reward at every lower step:
+
+\begin{equation}
+r_{i,t,m}^{L},
+\qquad m=0,\ldots,M-1.
+\end{equation}
+
+These rewards are stored directly in the TD3 replay buffer with the corresponding local transitions. In contrast, PPO receives one global reward after the complete upper decision window:
+
+\begin{equation}
+R_t^{H}
+=
+\sum_{m=0}^{M-1}
+\gamma_{\mathrm{intra}}^{m}
+r_{t,m}^{\mathrm{global}}.
+\end{equation}
+
+The aggregated reward includes the load, slice, SLA, handover, and rejection indicators accumulated during the window. PPO therefore evaluates the delayed global effect of its command, while TD3 receives denser feedback about local command execution.
+
+The upper and lower objectives remain separate:
+
+\begin{equation}
+\max_{\pi_H}
+\mathbb{E}
+\left[
+\sum_t\gamma_H^tR_t^H
+\right],
+\qquad
+\max_{\pi_{L,i}}
+\mathbb{E}
+\left[
+\sum_{t,m}\gamma_L^{tM+m}r_{i,t,m}^{L}
+\right].
+\end{equation}
+
+The admission layer described in Section~\ref{subsec:safe_admission} remains active during all joint-training exploration.
+
+\begin{figure}[h!]
+    \centering
+    \fbox{
+        \parbox[c][6.8cm][c]{0.88\linewidth}{
+            \centering
+            \textbf{Placeholder for final joint training}\\[0.3cm]
+            Global State $\rightarrow$ PPO $\rightarrow$ Commands\\[0.2cm]
+            Local States + Commands $\rightarrow$ Shared TD3 Instances
+            $\rightarrow$ Offsets\\[0.2cm]
+            Safe Admission $\rightarrow$ Environment\\[0.2cm]
+            Window-Level Global Reward $\rightarrow$ PPO
+            \qquad
+            Step-Level Local Rewards $\rightarrow$ TD3
+        }
+    }
+    \caption{Joint training initialized from the separately pretrained upper and lower policies.}
+    \label{fig:joint_training_architecture}
+\end{figure}
+\newpage
+\subsection{Baselines and Ablation Design}
+
+\begin{table}[h!]
+\centering
+\caption{Evaluation baselines.}
+\label{tab:evaluation_baselines}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{0.28\linewidth} p{0.58\linewidth}}
+\hline
+\textbf{Baseline} & \textbf{Definition}\\
+\hline
+No control & Nominal A3 behavior.\\
+Fixed offset & Constant slice-independent offsets.\\
+Rule-based heuristic & Deterministic load-difference control.\\
+Upper PPO + heuristic lower & PPO with deterministic offset mapping.\\
+Shared lower TD3 only & TD3 driven by rule-based upper actions.\\
+Pretrained hierarchy & PPO and TD3 combined without joint updates.\\
+Full joint HRL & Joint PPO--TD3 with safe admission.\\
+\hline
+\end{tabular}
+\end{table}
+
+The ablation study evaluates:
+\begin{itemize}
+    \item no safe admission;
+    \item no joint training;
+    \item no SLA reward term;
+    \item no handover penalty;
+    \item no directional quota;
+    \item no recent-handover state;
+    \item no slice-level state;
+    \item separate lower policies instead of one shared policy, if implemented.
+\end{itemize}
+
+\subsection{Implementation and Reproducibility}
+
+\begin{table}[h!]
+\centering
+\caption{Reproducibility checklist.}
+\label{tab:reproducibility}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{0.40\linewidth} p{0.36\linewidth}}
+\hline
+\textbf{Item} & \textbf{Value}\\
+\hline
+Python version & 3.12.3\\
+Stable-Baselines3 version & 2.8.0\\
+PyTorch version & 2.12.0+cu130\\
+SUMO version & 1.18.0\\
+Training hardware & CUDA available; PyTorch CUDA 13.0 build\\
+Training seeds & 7 by default\\
+Evaluation seeds & Reset seed offsets derived from the configured seed\\
+Evaluation frequency & After each completed PPO rollout update by default\\
+Checkpoint criterion & Best composite: reward + QoS delivery ratio $-$ ping-pong ratio\\
+Training duration & Not fixed; depends on timesteps and hardware\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Integrated Evaluation}
+
+The final hierarchy is evaluated without policy updates using unseen scenarios and fixed seeds. The following configurations are compared:
+
+\begin{itemize}
+    \item standard A3 handover without load-balancing control;
+    \item rule-based upper coordinator with deterministic lower control;
+    \item rule-based upper coordinator with learned lower agents;
+    \item PPO upper agent with deterministic lower heuristic;
+    \item PPO upper agent with learned lower agents;
+    \item jointly trained PPO and lower agents with safe admission.
+\end{itemize}
+
+Ablation experiments remove slice-level observations, handover penalties, command-hold behavior, or the admission layer. The principal metrics are load variance, maximum cell load, overload ratio, slice-level imbalance, throughput and delay SLA violations, accepted and rejected handovers, ping-pong rate, SINR evolution, and cumulative reward.
+
+\section{Conclusion}
+
+This chapter also specifies the staged-training heuristics, action bounding, TD3 offset quantization, neighbor masking, temporal action holding, hard and soft safety mechanisms, policy architectures, baselines, ablations, and reproducibility requirements.
+
+
+This chapter presented the methodology used to design and evaluate the proposed slice-aware hierarchical load-balancing framework. The simulation environment models multi-gNodeB radio conditions, traffic demand, PRB scheduling, queue evolution, cell and slice load, mobility, A3 handover eligibility, and safe admission. Controlled synthetic scenarios and SUMO-based real-map mobility are used to evaluate the controller under balanced, overloaded, slice-specific, mixed-traffic, and mobility-dependent conditions.
+
+The chapter also defined the hierarchical learning architecture. The upper PPO agent produces global directional slice commands, while one shared lower TD3 policy is instantiated at every gNodeB to translate these commands into local A3 offsets. The lower policy is pretrained with rule-based commands and a coordination heuristic. The upper policy is independently trained with a deterministic lower heuristic and the admission layer. The two pretrained policies are then integrated and adapted through alternating joint training with window-level global rewards and step-level local rewards.
+
+Finally, the chapter specified scenario sampling, episode resets, policy dimensions, command encodings, training phases, hyperparameters, safety constraints, and evaluation baselines. The following chapter presents the experimental results and analyzes the performance of the proposed framework.

@@ -1,0 +1,491 @@
+
+\chapter{Technical Background}
+
+\section{Introduction}
+
+The previous chapter introduced the motivation behind slice-aware load balancing in 5G radio access networks and presented the general objective of this thesis. This chapter provides the technical background needed to understand the approach proposed later in the thesis.
+
+The chapter introduces the main concepts related to 5G radio access networks, Open RAN, network slicing, slice-aware load balancing, handover control, reinforcement learning, reinforcement learning algorithms, and hierarchical reinforcement learning. These concepts form the theoretical foundation on which the proposed system model and safe hierarchical control framework, presented in the next chapter, are built.
+
+The objective of this chapter is to define the technical foundation required before presenting the proposed approach, the system model, and the experimental results in the following chapters.
+
+\section{5G Radio Access Network}
+
+A 5G radio access network connects user equipment to the mobile core network through radio base stations. In 5G, the base station is called a \textbf{gNodeB}. Each gNodeB provides radio coverage to a geographical area called a cell. Users located inside the coverage area of a gNodeB can connect to it and use radio resources to transmit and receive data.
+
+In this thesis, the radio access network is modeled as a set of neighboring gNodeBs serving a set of users. Each user belongs to a specific network slice and generates a certain amount of traffic demand. The gNodeBs have limited radio resources, and the objective of the control system is to manage the distribution of users and traffic between neighboring cells in order to improve the global network state.
+
+\subsection{gNodeB}
+
+A \textbf{gNodeB} is the 5G radio base station responsible for providing wireless access to user equipment. It manages radio resources, schedules transmissions, and supports mobility procedures such as handover. In a multi-cell network, several gNodeBs may be deployed close to each other, which allows users to move from one cell to another.
+
+In the context of this thesis, each gNodeB has a limited amount of available radio resources. If too many users or high-demand services are connected to the same gNodeB, the cell may become overloaded. This can reduce the quality of service and increase the risk of service-level agreement violations.
+
+The total radio resource capacity available across the network can be expressed as the sum of the individual gNodeB capacities:
+
+\begin{equation}
+C_{\text{total}} = \sum_{i=1}^{N} C_i,
+\end{equation}
+
+and the overall network utilization can be written as:
+
+\begin{equation}
+U_{\text{network}} = \frac{\sum_{i=1}^{N} U_i}{C_{\text{total}}}.
+\end{equation}
+
+These network-wide quantities are useful to characterize the global resource pressure on the system, independently of how load is distributed among individual cells.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\linewidth]{img/gnodeb.png}
+    \caption{Illustration of a gNodeB serving user equipment in a 5G radio access network.}
+    \label{fig:gnodeb}
+\end{figure}
+
+\newpage
+
+\subsection{User Equipment}
+
+The term \textbf{User Equipment (UE)} refers to the devices connected to the mobile network. Examples include smartphones, connected vehicles, industrial devices, sensors, and machines. Each UE is attached to one serving gNodeB at a given time. Depending on its position, radio conditions, and handover decision, the UE may move from one gNodeB to another.
+
+In this work, users are associated with different network slices. Therefore, the impact of moving a user is not only related to the total cell load, but also to the slice to which the user belongs.
+
+\subsection{Physical Resource Blocks}
+
+Radio resources in mobile networks are commonly represented using \textbf{Physical Resource Blocks (PRBs)}. A PRB is one of the basic units used by the radio access network to allocate time-frequency resources to users. The number of PRBs required by a user depends on the traffic demand of the user and on the radio conditions between the user and the serving gNodeB.
+
+In general, a user with a high traffic demand requires more PRBs than a user with a low traffic demand. However, the required number of PRBs is also affected by the quality of the radio link. If the user has good radio conditions, the same amount of data can be transmitted using fewer PRBs. If the user has poor radio conditions, more PRBs are required to transmit the same amount of data.
+
+The radio link quality can be represented using indicators such as the \textbf{Signal-to-Interference-plus-Noise Ratio (SINR)}. A higher SINR means that the received signal is strong compared to interference and noise. This usually allows the system to use a higher modulation and coding scheme, which increases the spectral efficiency. As a result, fewer PRBs are needed to serve the same traffic demand. In contrast, a low SINR reduces the spectral efficiency and increases the number of required PRBs.
+
+A simplified relation between the achievable data rate and the radio conditions can be expressed using the Shannon-inspired formula:
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\linewidth]{img/prb.png}
+    \caption{PRB Diagram}
+    \label{fig:placeholder}
+\end{figure}
+\begin{equation}
+R = B \log_2(1 + SINR),
+\end{equation}
+
+where $R$ is the achievable data rate, $B$ is the bandwidth, and $SINR$ represents the signal-to-interference-plus-noise ratio.
+
+Based on this idea, the required number of PRBs for a user can be approximated as:
+
+\begin{equation}
+PRB_u = \left\lceil \frac{D_u}{R_{\text{PRB},u}} \right\rceil,
+\end{equation}
+
+where $PRB_u$ is the number of PRBs required by user $u$, $D_u$ is the traffic demand of the user, and $R_{\text{PRB},u}$ is the achievable data rate per PRB for that user. The value of $R_{\text{PRB},u}$ depends on the radio conditions of the user, especially the SINR.
+
+The achievable rate per PRB itself can be approximated from the Shannon formula by considering the bandwidth of a single PRB, $B_{\text{PRB}}$:
+
+\begin{equation}
+R_{\text{PRB},u} = B_{\text{PRB}} \log_2(1 + SINR_u),
+\end{equation}
+
+which shows explicitly why a user with lower SINR requires more PRBs to satisfy the same demand $D_u$.
+
+Therefore, the PRB demand is not only related to the requested traffic, but also to the radio quality. A user located close to a gNodeB may require fewer PRBs because of better signal quality, while a user located near the cell edge may require more PRBs due to lower SINR.
+
+In this thesis, the load of a gNodeB is related to the amount of PRBs used by the users connected to it. If the required PRBs exceed the available capacity, the gNodeB becomes overloaded. Therefore, PRB demand is an important variable for evaluating the state of the network and for making load balancing decisions.
+
+The load of a gNodeB can be expressed as:
+
+\begin{equation}
+L_i = \frac{U_i}{C_i},
+\end{equation}
+
+where $L_i$ is the load of gNodeB $i$, $U_i$ is the amount of used PRBs, and $C_i$ is the PRB capacity of the gNodeB.
+
+At slice level, the load can be represented as:
+
+\begin{equation}
+L_{i,s} = \frac{U_{i,s}}{C_i},
+\end{equation}
+
+where $L_{i,s}$ is the load contribution of slice $s$ at gNodeB $i$, and $U_{i,s}$ is the amount of PRBs used by slice $s$ in gNodeB $i$. Naturally, the total load of the gNodeB is the sum of its slice-level contributions:
+
+\begin{equation}
+L_i = \sum_{s \in \mathcal{S}} L_{i,s}.
+\end{equation}
+
+This relation is important for handover-based load balancing. Moving a user from one gNodeB to another may change the user's radio conditions. If the target gNodeB provides better SINR, the user may require fewer PRBs after the handover. However, if the target gNodeB provides worse radio conditions, the handover may increase the PRB demand and degrade the network state. For this reason, load balancing decisions must consider both resource availability and radio quality.
+
+\section{Open Radio Access Network}
+
+The \textbf{Open Radio Access Network (O-RAN)} is an architectural approach that aims to make the RAN more open, intelligent, virtualized, and interoperable. In a conventional deployment, radio, baseband, management, and optimization functions may be delivered as tightly integrated vendor-specific systems. O-RAN instead defines functional components and open interfaces that can support equipment and software from different suppliers. The objective is not merely to disaggregate hardware, but also to make RAN control and optimization functions programmable and easier to automate \cite{oranArchitectureResources}.
+
+\subsection{O-RAN Functional Architecture}
+
+The functions of a gNodeB can be separated into the \textbf{O-RAN Central Unit (O-CU)}, \textbf{O-RAN Distributed Unit (O-DU)}, and \textbf{O-RAN Radio Unit (O-RU)}. The O-CU hosts higher-layer protocol functions, the O-DU performs time-sensitive baseband and scheduling functions, and the O-RU handles lower physical-layer processing and radio transmission. O-RAN specifies an open fronthaul interface between the O-DU and O-RU; for the lower-layer 7-2x split, this interface covers control, user, synchronization, and management planes \cite{oranOpenFronthaul}.
+
+Management and intelligent control are organized around the \textbf{Service Management and Orchestration (SMO)} framework and two RAN Intelligent Controllers:
+
+\begin{itemize}
+    \item The \textbf{Non-Real-Time RAN Intelligent Controller (Non-RT RIC)} supports longer-term optimization, policy management, data analytics, and AI/ML workflows. Applications running at this level are commonly called \textbf{rApps}.
+
+    \item The \textbf{Near-Real-Time RAN Intelligent Controller (Near-RT RIC)} executes control and optimization functions on a shorter time scale through modular applications called \textbf{xApps}.
+\end{itemize}
+
+This separation permits long-term policies and learned models to guide faster control applications without placing every decision in one centralized component.
+
+\subsection{Main O-RAN Interfaces}
+
+Several logical interfaces connect the O-RAN components. The \textbf{A1 interface} carries policies, enrichment information, and AI/ML-related guidance from the Non-RT RIC toward the Near-RT RIC. The \textbf{E2 interface} connects the Near-RT RIC to E2 nodes, such as O-CU and O-DU functions, allowing xApps to receive measurements and apply supported control actions. The \textbf{O1 interface} supports management, configuration, performance monitoring, and fault supervision between managed RAN functions and the SMO. The \textbf{O2 interface} supports interaction between the SMO and the O-Cloud infrastructure. Together, these interfaces provide a structured path from network measurements and management data to policy generation and near-real-time control \cite{oranArchitectureResources}.
+
+\subsection{Relevance to Intelligent Load Balancing}
+
+O-RAN is relevant to this thesis because slice-aware load balancing requires both global coordination and local control. A long-term optimization function can analyze cell loads, slice demand, SLA indicators, and historical handover behavior, while a faster controller can adjust handover parameters using current radio and load measurements. Conceptually, the upper-level agent proposed in this work resembles a coordination function that produces network-wide policies, whereas the lower-level agents resemble local control applications that translate those policies into A3 handover offsets.
+
+This correspondence is architectural rather than an implementation claim. The simulator used in this thesis does not implement an SMO, RIC platform, xApp or rApp lifecycle, or the A1, E2, O1, and O2 protocols. Nevertheless, the separation between strategic and local decisions follows the same general motivation: expose network state to intelligent control functions, separate control time scales, and apply decisions through constrained RAN parameters. An O-RAN-compatible prototype is therefore a possible deployment direction for the proposed framework.
+
+\section{Network Slicing}
+
+Network slicing is one of the key concepts of 5G networks. It allows the same physical infrastructure to support multiple logical networks, where each logical network is designed for a specific service type. Each slice can have its own performance requirements, such as high throughput, low latency, high reliability, or massive connectivity.
+
+In this thesis, three main slice categories are considered: Enhanced Mobile Broadband, Ultra-Reliable Low-Latency Communications, and Massive Machine-Type Communications.
+
+The relative weight of a slice within the overall network demand can be expressed as the ratio between the total demand of that slice and the total demand of the network:
+
+\begin{equation}
+\rho_s = \frac{\sum_{i=1}^{N} D_{i,s}}{\sum_{i=1}^{N} D_i}, \qquad \sum_{s \in \mathcal{S}} \rho_s = 1,
+\end{equation}
+
+where $\rho_s$ represents the share of network resources associated with slice $s$.
+
+\subsection{Enhanced Mobile Broadband}
+
+\textbf{Enhanced Mobile Broadband (eMBB)} is associated with services that require high data rates. Examples include video streaming, cloud gaming, large file downloads, virtual reality, and broadband internet access.
+
+The main requirement of eMBB is usually high throughput. Therefore, eMBB users may consume a large number of radio resources. From a load balancing perspective, eMBB users can significantly affect the PRB usage of a gNodeB.
+
+\subsection{Ultra-Reliable Low-Latency Communications}
+
+\textbf{Ultra-Reliable Low-Latency Communications (URLLC)} is designed for critical applications that require very low delay and high reliability. Examples include industrial automation, autonomous systems, remote control, and critical communication services.
+
+URLLC users are sensitive to latency and reliability degradation. Therefore, handover decisions involving URLLC users must be handled carefully. Moving a URLLC user only to improve load balancing may not be acceptable if it increases the risk of service degradation.
+
+\subsection{Massive Machine-Type Communications}
+
+\textbf{Massive Machine-Type Communications (mMTC)} is designed to support a large number of connected devices, usually with low individual data rates. Examples include Internet of Things sensors, smart meters, and monitoring devices.
+
+Although each mMTC user may have a small demand, the large number of devices can create significant signaling and resource management challenges. In a sliced network, mMTC must be considered separately from eMBB and URLLC because its traffic behavior and service requirements are different.
+
+\section{Slice-Aware Load Balancing}
+
+Load balancing aims to improve the distribution of traffic and resource usage between neighboring cells. In a traditional cellular network, load balancing often focuses on the total load of each cell. If one cell is overloaded and another neighboring cell is underloaded, some users may be moved from the overloaded cell to the underloaded one.
+
+However, in a sliced 5G network, load balancing must be more precise. A gNodeB may be overloaded for one slice while still having available capacity for another slice. For example, a gNodeB may have many eMBB users consuming large throughput resources, while its URLLC load remains low. In this case, a global cell-level load indicator may not be sufficient to understand the real state of the network.
+
+For this reason, the load balancing problem considered in this thesis is \textbf{slice-aware}. The controller must consider both the gNodeB-level load and the slice-level load. The objective is not only to balance the total resource usage between gNodeBs, but also to avoid harming slice-specific service requirements.
+
+A simplified objective of load balancing can be written as minimizing the difference between gNodeB loads:
+
+\begin{equation}
+J_{\text{balance}} = \sum_{i=1}^{N} \left(L_i - \bar{L}\right)^2,
+\end{equation}
+
+where $N$ is the number of gNodeBs, $L_i$ is the load of gNodeB $i$, and $\bar{L}$ is the average load of the network:
+
+\begin{equation}
+\bar{L} = \frac{1}{N}\sum_{i=1}^{N} L_i.
+\end{equation}
+
+For a sliced network, this objective can be extended to the slice level:
+
+\begin{equation}
+J_{\text{slice}} = \sum_{i=1}^{N}\sum_{s=1}^{S} \left(L_{i,s} - \bar{L}_{s}\right)^2,
+\end{equation}
+
+where $S$ is the number of slices and $\bar{L}_{s}$ is the average load of slice $s$ across all gNodeBs.
+
+Since both the global and the slice-level imbalance matter, a combined imbalance measure can be defined as a weighted sum of the two objectives:
+
+\begin{equation}
+J_{\text{total}} = \omega_1 J_{\text{balance}} + \omega_2 J_{\text{slice}},
+\end{equation}
+
+where $\omega_1$ and $\omega_2$ are weighting coefficients that determine the relative importance of cell-level and slice-level balancing.
+
+\section{Handover Control in 5G Networks}
+
+A \textbf{handover} occurs when a user changes its serving gNodeB. Handovers are essential for mobility management because they allow users to remain connected while moving between cells. In the context of load balancing, handovers can also be used to redistribute users between neighboring gNodeBs.
+
+If a gNodeB becomes overloaded, the network may encourage some users to move to a neighboring gNodeB with more available capacity. This can reduce congestion in the overloaded cell and improve global resource utilization. However, if handovers are applied aggressively, they can create instability, unnecessary signaling, or new overload in the target gNodeB.
+
+\subsection{Handover Bias and Offset}
+
+Handover decisions can be influenced using bias or offset values. A bias modifies the attractiveness of a neighboring gNodeB during the handover decision process. By increasing or decreasing the bias, the controller can encourage or discourage users from moving to a specific neighboring cell.
+
+In this thesis, handover-related actions are used as a control mechanism for load balancing. The controller does not directly move users without restrictions. Instead, it produces handover-related control decisions, which are then checked by a safety mechanism before being applied.
+
+A simplified handover decision from gNodeB $i$ to gNodeB $j$ can be represented as:
+
+\begin{equation}
+RSRP_j + b_{i,j,s} > RSRP_i + H,
+\end{equation}
+
+where $RSRP_i$ and $RSRP_j$ are the received signal strengths from the serving and target gNodeBs, $b_{i,j,s}$ is the handover bias from gNodeB $i$ to gNodeB $j$ for slice $s$, and $H$ is a handover threshold or hysteresis margin.
+
+The bias $b_{i,j,s}$ allows the controller to influence the handover behavior in a slice-aware way. This means that the controller can apply different decisions depending on the slice of the user.
+
+In practice, the handover condition is often required to hold continuously over a short time window, known as the time-to-trigger (TTT), before the handover is actually executed:
+
+\begin{equation}
+\forall t' \in [t, t+TTT], \quad RSRP_j(t') + b_{i,j,s} > RSRP_i(t') + H.
+\end{equation}
+
+This additional condition avoids triggering a handover due to a momentary radio fluctuation and reduces the occurrence of ping-pong handovers between neighboring cells.
+
+\section{Reinforcement Learning Background}
+
+Reinforcement learning is a learning paradigm in which an agent learns how to make decisions through interaction with an environment. At each step, the agent observes the state of the environment, selects an action, receives a reward, and moves to a new state. Over time, the agent aims to learn a policy that maximizes the expected cumulative reward.
+
+A reinforcement learning problem is commonly defined by the following elements:
+
+\begin{itemize}
+    \item \textbf{State:} the information observed by the agent about the environment.
+    
+    \item \textbf{Action:} the decision selected by the agent.
+    
+    \item \textbf{Reward:} the feedback signal used to evaluate the quality of the action.
+    
+    \item \textbf{Policy:} the decision-making function that maps states to actions.
+    
+    \item \textbf{Episode:} a sequence of interactions between the agent and the environment.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\linewidth]{img/RL.png}
+    \caption{General reinforcement learning interaction loop.}
+    \label{fig:rl_loop}
+\end{figure}
+
+At time step $t$, the agent observes a state $s_t$, selects an action $a_t$, receives a reward $r_t$, and observes the next state $s_{t+1}$. The objective is to learn a policy $\pi$ that maximizes the expected return:
+
+\begin{equation}
+G_t = \sum_{k=0}^{T-t} \gamma^k r_{t+k},
+\end{equation}
+
+where $\gamma$ is the discount factor and $T$ is the episode length.
+
+The quality of a state under a given policy $\pi$ is captured by the state-value function, which satisfies the Bellman expectation equation:
+
+\begin{equation}
+V^{\pi}(s) = \mathbb{E}_{\pi}\left[r_t + \gamma V^{\pi}(s_{t+1}) \mid s_t = s\right].
+\end{equation}
+
+Similarly, the value of taking a specific action $a$ in state $s$ and then following policy $\pi$ is given by the action-value function:
+
+\begin{equation}
+Q^{\pi}(s,a) = \mathbb{E}_{\pi}\left[r_t + \gamma Q^{\pi}(s_{t+1}, a_{t+1}) \mid s_t = s, a_t = a\right].
+\end{equation}
+
+The optimal policy $\pi^*$ selects, in each state, the action that maximizes the optimal action-value function:
+
+\begin{equation}
+\pi^*(s) = \arg\max_{a} Q^*(s,a).
+\end{equation}
+
+Reinforcement learning is suitable for network control because the controller can learn from interaction with the network environment. However, applying reinforcement learning to radio access networks is challenging because the state space can be large, the action space can be complex, and unsafe actions may degrade the quality of service.
+\subsection{Markov Decision Process}
+
+A reinforcement learning problem is commonly formulated as a Markov Decision Process (MDP). An MDP provides a mathematical framework for modeling sequential decision-making problems where the outcome of an action depends on the current state of the system.
+
+An MDP is defined by the tuple:
+
+\begin{equation}
+\mathcal{M} = (\mathcal{S}, \mathcal{A}, P, R, \gamma),
+\end{equation}
+
+where $\mathcal{S}$ is the state space, $\mathcal{A}$ is the action space, $P(s_{t+1}|s_t,a_t)$ is the transition probability, $R(s_t,a_t)$ is the reward function, and $\gamma$ is the discount factor.
+
+The Markov property assumes that the next state depends only on the current state and action, and not on the full history of previous states and actions:
+
+\begin{equation}
+P(s_{t+1}|s_t,a_t,s_{t-1},a_{t-1},...) = P(s_{t+1}|s_t,a_t).
+\end{equation}
+
+This formulation is important because it provides the foundation for value functions, policy optimization, and actor-critic algorithms.
+\section{Reinforcement Learning Algorithms}
+
+Several reinforcement learning algorithms can be used to solve sequential decision-making problems. The choice of algorithm depends mainly on the type of action space, the stability requirements, and the complexity of the control problem. In this thesis, two important deep reinforcement learning algorithms are considered: Proximal Policy Optimization (PPO) and Twin Delayed Deep Deterministic Policy Gradient (TD3).
+
+\subsection{Proximal Policy Optimization}
+
+Proximal Policy Optimization (PPO) is a policy-gradient reinforcement learning algorithm designed to train stochastic policies in a stable and efficient way. It belongs to the family of actor-critic methods, where two neural networks are commonly used: an actor and a critic.
+
+The \textbf{actor} represents the policy and is responsible for selecting actions based on the current state. The \textbf{critic} estimates the value of the current state and helps evaluate how good the selected actions are. The policy is updated using experience collected from interaction with the environment.
+
+A key idea of PPO is to avoid very large policy updates. Large updates can make the learning process unstable because the new policy may become too different from the previous one. To solve this problem, PPO introduces a clipped objective function that limits how much the policy can change during one update.
+
+The probability ratio between the new policy and the old policy is defined as:
+
+\begin{equation}
+r_t(\theta) =
+\frac{\pi_{\theta}(a_t \mid s_t)}
+{\pi_{\theta_{\text{old}}}(a_t \mid s_t)},
+\end{equation}
+
+where $\pi_{\theta}$ is the current policy, $\pi_{\theta_{\text{old}}}$ is the policy before the update, $s_t$ is the state, and $a_t$ is the selected action.
+
+The clipped PPO objective is written as:
+
+\begin{equation}
+L^{\text{CLIP}}(\theta) =
+\mathbb{E}_t
+\left[
+\min
+\left(
+r_t(\theta) A_t,
+\text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon) A_t
+\right)
+\right],
+\end{equation}
+
+where $A_t$ is the advantage function and $\epsilon$ is a small clipping parameter. The advantage function measures whether an action is better or worse than expected in a given state.
+
+The clipping mechanism prevents the policy from changing too aggressively. If the probability ratio becomes too large or too small, the objective is clipped, which improves training stability. PPO is widely used because it provides a good balance between performance, simplicity, and stability. It can be applied to both discrete and continuous action spaces, making it suitable for many control problems.
+\subsection{Deep Deterministic Policy Gradient}
+
+Deep Deterministic Policy Gradient (DDPG) is an off-policy actor-critic algorithm designed for continuous action spaces. It combines ideas from deterministic policy gradients and deep Q-learning. DDPG uses an actor network to produce continuous actions and a critic network to estimate the action-value function.
+
+The actor defines a deterministic policy:
+
+\begin{equation}
+a_t = \mu_{\phi}(s_t),
+\end{equation}
+
+where $\mu_{\phi}$ is the actor network parameterized by $\phi$.
+
+The critic estimates the value of taking action $a_t$ in state $s_t$:
+
+\begin{equation}
+Q_{\theta}(s_t,a_t).
+\end{equation}
+
+DDPG also uses a replay buffer and target networks to improve training stability. However, one of its main limitations is that it may overestimate action values, which can lead to unstable learning. TD3 was proposed to address these limitations by using two critic networks, delayed policy updates, and target policy smoothing.
+\subsection{Twin Delayed Deep Deterministic Policy Gradient}
+
+Twin Delayed Deep Deterministic Policy Gradient (TD3) is an off-policy actor-critic algorithm designed for continuous control problems. It is an improvement over Deep Deterministic Policy Gradient (DDPG), which can suffer from overestimation of action values and unstable learning.
+
+TD3 uses a deterministic actor that directly outputs a continuous action for a given state. It also uses two critic networks instead of one. These two critics estimate the action-value function $Q(s,a)$. During training, TD3 uses the smaller of the two value estimates in order to reduce overestimation bias.
+
+The target value used to train the critics can be written as:
+
+\begin{equation}
+y =
+r + \gamma
+\min_{i=1,2}
+Q_{\theta_i'}
+\left(
+s',
+\pi_{\phi'}(s') + \epsilon
+\right),
+\end{equation}
+
+where $r$ is the reward, $\gamma$ is the discount factor, $s'$ is the next state, $Q_{\theta_i'}$ are the target critic networks, $\pi_{\phi'}$ is the target actor network, and $\epsilon$ is a small noise term added to the target action.
+
+TD3 introduces three main improvements:
+
+\begin{itemize}
+    \item \textbf{Clipped double Q-learning:} two critic networks are used, and the minimum value is selected to reduce overestimation.
+    
+    \item \textbf{Delayed policy updates:} the actor network is updated less frequently than the critic networks, which improves stability.
+    
+    \item \textbf{Target policy smoothing:} noise is added to the target action to make the critic less sensitive to small errors in the action-value estimation.
+\end{itemize}
+
+The critic networks are trained by minimizing the mean squared error between the predicted value and the target value:
+
+\begin{equation}
+L(\theta_i) =
+\mathbb{E}
+\left[
+\left(
+Q_{\theta_i}(s,a) - y
+\right)^2
+\right],
+\end{equation}
+
+where $Q_{\theta_i}(s,a)$ is the value predicted by critic $i$.
+
+TD3 is especially suitable for problems where the action space is continuous. Since the actor outputs real-valued actions directly, TD3 can learn fine-grained control decisions without requiring the action space to be discretized.
+
+\subsection{Comparison Between PPO and TD3}
+
+PPO and TD3 are both actor-critic algorithms, but they are designed for different learning settings. PPO is an on-policy algorithm, meaning that it updates the policy using data collected from the current version of the policy. TD3 is an off-policy algorithm, meaning that it can reuse past experiences stored in a replay buffer.
+
+PPO is generally known for its robustness and stable training behavior. It is often preferred when the action space may be discrete or when policy stability is important. TD3, on the other hand, is mainly used for continuous control problems, where actions are real-valued and require precise adjustment.
+
+The main differences between PPO and TD3 can be summarized as follows:
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|p{4cm}|p{5cm}|p{5cm}|}
+\hline
+\textbf{Criterion} & \textbf{PPO} & \textbf{TD3} \\
+\hline
+Learning type & On-policy & Off-policy \\
+\hline
+Policy type & Stochastic policy & Deterministic policy \\
+\hline
+Action space & Discrete or continuous & Mainly continuous \\
+\hline
+Main objective & Stable policy improvement using clipping & Accurate continuous control using double critics \\
+\hline
+Memory usage & Uses recently collected trajectories & Uses replay buffer \\
+\hline
+Main advantage & Stable and simple to tune & Efficient for continuous control \\
+\hline
+\end{tabular}
+\caption{Comparison between PPO and TD3.}
+\label{tab:ppo_td3_comparison}
+\end{table}
+
+In general, PPO is useful when stable high-level decision-making is required, while TD3 is effective when the agent must produce continuous low-level control actions. Therefore, both algorithms can be useful in hierarchical reinforcement learning architectures where different levels of control may require different types of actions.
+
+\section{Hierarchical Reinforcement Learning}
+
+Hierarchical Reinforcement Learning (HRL) is an extension of reinforcement learning that aims to solve complex decision-making problems by decomposing them into several levels of abstraction. Instead of relying on a single agent to directly learn all actions in a large and complex environment, HRL separates the decision process into high-level and low-level policies.
+
+In a typical HRL architecture, the high-level policy is responsible for making abstract decisions or selecting sub-goals. These sub-goals guide the behavior of the lower-level policy, which is responsible for executing concrete actions in the environment. This structure allows the agent to reason at different time scales: the high-level policy focuses on long-term objectives, while the low-level policy focuses on short-term actions.
+
+The general hierarchical structure can be described as follows:
+
+\begin{itemize}
+    \item \textbf{High-level policy:} selects abstract actions, sub-goals, or strategies based on the current state of the environment.
+    
+    \item \textbf{Low-level policy:} receives the high-level decision and transforms it into primitive actions that directly interact with the environment.
+\end{itemize}
+
+This decomposition is useful for problems where direct learning is difficult due to a large state space, a large action space, or long-term dependencies between decisions. By dividing the task into smaller sub-problems, HRL can improve learning efficiency and make the decision-making process more structured and interpretable.
+
+Formally, the hierarchical policy can be represented as the combination of a high-level policy $\pi_{\text{high}}$ and a low-level policy $\pi_{\text{low}}$. At time step $t$, the high-level policy selects a sub-goal or abstract decision $z_t$ based on the current state $s_t$. Then, the low-level policy selects a primitive action $a_t$ conditioned on both the state $s_t$ and the high-level decision $z_t$:
+
+\begin{equation}
+\pi(a_t \mid s_t) = \pi_{\text{low}}(a_t \mid z_t, s_t)\, \pi_{\text{high}}(z_t \mid s_t).
+\end{equation}
+
+The main advantages of HRL include reducing the complexity of the learning problem, improving scalability, and increasing interpretability. Since each level has a specific role, the resulting control architecture becomes easier to analyze and adapt. Moreover, HRL can be combined with safety mechanisms or constraints to ensure that the final actions applied in the environment remain feasible and reliable.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\linewidth]{img/HRL.png}
+    \caption{General hierarchical reinforcement learning architecture.}
+    \label{fig:hrl_general}
+\end{figure}
+
+
+\section{Conclusion}
+
+This chapter presented the technical background required for the rest of this thesis. The main concepts of 5G radio access networks were introduced, including the role of the gNodeB, user equipment, and physical resource blocks, together with the relation between radio conditions and PRB demand.
+
+Network slicing was then described, with a focus on the three main slice categories considered in this work: eMBB, URLLC, and mMTC. Building on this, the notion of slice-aware load balancing was introduced, highlighting why cell-level load indicators alone are insufficient in a sliced network and motivating a joint cell-level and slice-level balancing objective.
+
+The chapter also covered handover control in 5G networks, including handover bias, offset, and the time-to-trigger mechanism used to avoid unstable handover behavior. The fundamentals of reinforcement learning were then presented, including the state, action, reward, policy, return, and value-function concepts. In addition, the PPO and TD3 algorithms were introduced as important actor-critic methods for learning control policies.
+
+Finally, hierarchical reinforcement learning was presented as a way to decompose complex decision-making problems into high-level and low-level policies. Together, these concepts provide the theoretical foundation required to present the proposed system model and the safe hierarchical control framework, which are described in the next chapter.

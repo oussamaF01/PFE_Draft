@@ -1,0 +1,53 @@
+\babel@toc {english}{}\relax 
+\babel@toc {arabic}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {arabic}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {english}{}\relax 
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {\if@rl \I {1.1}\else \textLR {1.1}\fi }{\ignorespaces Logo of the Deggendorf Institute of Technology (DIT).}}{\if@rlmain \I {3}\else \textLR {3}\fi }{figure.caption.10}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {\if@rl \I {1.2}\else \textLR {2.1}\fi }{\ignorespaces Illustration of a gNodeB serving user equipment in a 5G radio access network.}}{\if@rlmain \I {6}\else \textLR {6}\fi }{figure.caption.11}%
+\contentsline {figure}{\numberline {\if@rl \I {2.2}\else \textLR {2.2}\fi }{\ignorespaces PRB Diagram}}{\if@rlmain \I {7}\else \textLR {7}\fi }{figure.caption.12}%
+\contentsline {figure}{\numberline {\if@rl \I {3.2}\else \textLR {2.3}\fi }{\ignorespaces General reinforcement learning interaction loop.}}{\if@rlmain \I {11}\else \textLR {11}\fi }{figure.caption.13}%
+\contentsline {figure}{\numberline {\if@rl \I {4.2}\else \textLR {2.4}\fi }{\ignorespaces General hierarchical reinforcement learning architecture.}}{\if@rlmain \I {14}\else \textLR {14}\fi }{figure.caption.15}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {\if@rl \I {1.3}\else \textLR {3.1}\fi }{\ignorespaces SUMO-based mobility and radio-quality evaluation.}}{\if@rlmain \I {19}\else \textLR {19}\fi }{figure.caption.17}%
+\contentsline {figure}{\numberline {\if@rl \I {2.3}\else \textLR {3.2}\fi }{\ignorespaces Examples of real-map mobility scenarios.}}{\if@rlmain \I {20}\else \textLR {20}\fi }{figure.caption.18}%
+\contentsline {figure}{\numberline {\if@rl \I {3.3}\else \textLR {3.3}\fi }{\ignorespaces Effect of applying a negative A3 offset from gNB 1 to gNB 0 for the eMBB slice. The offset makes gNB 0 more attractive and shifts the handover acceptance region toward gNB 1.}}{\if@rlmain \I {23}\else \textLR {23}\fi }{figure.caption.20}%
+\contentsline {figure}{\numberline {\if@rl \I {4.3}\else \textLR {3.4}\fi }{\ignorespaces Topology examples used for scenario construction and handover-based load balancing.}}{\if@rlmain \I {26}\else \textLR {26}\fi }{figure.caption.21}%
+\contentsline {figure}{\numberline {\if@rl \I {5.3}\else \textLR {3.5}\fi }{\ignorespaces Interference and overlap analysis for three neighboring cells.}}{\if@rlmain \I {26}\else \textLR {26}\fi }{figure.caption.22}%
+\contentsline {figure}{\numberline {\if@rl \I {6.3}\else \textLR {3.6}\fi }{\ignorespaces Handover-risk map based on the power gap between neighboring gNodeBs.}}{\if@rlmain \I {27}\else \textLR {27}\fi }{figure.caption.23}%
+\contentsline {figure}{\numberline {\if@rl \I {7.3}\else \textLR {3.7}\fi }{\ignorespaces Example of multiple UE trajectories, SINR evolution, and serving-cell changes.}}{\if@rlmain \I {28}\else \textLR {28}\fi }{figure.caption.24}%
+\contentsline {figure}{\numberline {\if@rl \I {8.3}\else \textLR {3.8}\fi }{\ignorespaces Example of SINR, throughput, delay, and served bits for one UE with handover markers.}}{\if@rlmain \I {28}\else \textLR {28}\fi }{figure.caption.25}%
+\contentsline {figure}{\numberline {\if@rl \I {9.3}\else \textLR {3.9}\fi }{\ignorespaces Example of SINR, gNodeB load, and UE queue evolution around a handover event.}}{\if@rlmain \I {29}\else \textLR {29}\fi }{figure.caption.26}%
+\contentsline {figure}{\numberline {\if@rl \I {10.3}\else \textLR {3.10}\fi }{\ignorespaces Example of safe load redistribution from an overloaded gNodeB to neighboring gNodeBs.}}{\if@rlmain \I {29}\else \textLR {29}\fi }{figure.caption.27}%
+\contentsline {figure}{\numberline {\if@rl \I {11.3}\else \textLR {3.11}\fi }{\ignorespaces General architecture of the proposed hierarchical reinforcement learning framework.}}{\if@rlmain \I {33}\else \textLR {33}\fi }{figure.caption.29}%
+\contentsline {figure}{\numberline {\if@rl \I {12.3}\else \textLR {3.12}\fi }{\ignorespaces Independent upper-level PPO training with a deterministic lower heuristic and the admission layer.}}{\if@rlmain \I {36}\else \textLR {36}\fi }{figure.caption.39}%
+\contentsline {figure}{\numberline {\if@rl \I {13.3}\else \textLR {3.13}\fi }{\ignorespaces Pretraining of one shared lower-level TD3 policy using rule-based coordination commands.}}{\if@rlmain \I {39}\else \textLR {39}\fi }{figure.caption.50}%
+\contentsline {figure}{\numberline {\if@rl \I {14.3}\else \textLR {3.14}\fi }{\ignorespaces Joint training initialized from the separately pretrained upper and lower policies.}}{\if@rlmain \I {42}\else \textLR {42}\fi }{figure.caption.57}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {\if@rl \I {1.4}\else \textLR {4.1}\fi }{\ignorespaces Overall comparison of the evaluated control strategies in terms of load variance, maximum cell load, overload ratio, SLA violations, and handover stability. Error bars represent the standard deviation across independent evaluation runs.}}{\if@rlmain \I {47}\else \textLR {47}\fi }{figure.caption.61}%
+\contentsline {figure}{\numberline {\if@rl \I {2.4}\else \textLR {4.2}\fi }{\ignorespaces Evolution of the normalized gNodeB loads under the baseline and proposed controllers in a representative overloaded scenario. The horizontal dashed line indicates the overload threshold.}}{\if@rlmain \I {48}\else \textLR {48}\fi }{figure.caption.62}%
+\contentsline {figure}{\numberline {\if@rl \I {3.4}\else \textLR {4.3}\fi }{\ignorespaces Mean load variance and maximum cell load across the evaluation scenarios. Lower values indicate better performance.}}{\if@rlmain \I {48}\else \textLR {48}\fi }{figure.caption.63}%
+\contentsline {figure}{\numberline {\if@rl \I {4.4}\else \textLR {4.4}\fi }{\ignorespaces Fraction of evaluation steps with at least one overloaded gNodeB.}}{\if@rlmain \I {49}\else \textLR {49}\fi }{figure.caption.64}%
+\contentsline {figure}{\numberline {\if@rl \I {5.4}\else \textLR {4.5}\fi }{\ignorespaces Slice-level load distribution across the gNodeBs for the baseline and proposed controllers.}}{\if@rlmain \I {49}\else \textLR {49}\fi }{figure.caption.65}%
+\contentsline {figure}{\numberline {\if@rl \I {6.4}\else \textLR {4.6}\fi }{\ignorespaces Throughput SLA satisfaction ratio for eMBB, URLLC, and mMTC traffic.}}{\if@rlmain \I {50}\else \textLR {50}\fi }{figure.caption.66}%
+\contentsline {figure}{\numberline {\if@rl \I {7.4}\else \textLR {4.7}\fi }{\ignorespaces Mean packet delay and delay-SLA violation ratio for the evaluated slices.}}{\if@rlmain \I {50}\else \textLR {50}\fi }{figure.caption.67}%
+\contentsline {figure}{\numberline {\if@rl \I {8.4}\else \textLR {4.8}\fi }{\ignorespaces Packet-loss or packet-failure ratio for each network slice.}}{\if@rlmain \I {51}\else \textLR {51}\fi }{figure.caption.68}%
+\contentsline {figure}{\numberline {\if@rl \I {9.4}\else \textLR {4.9}\fi }{\ignorespaces Distribution of handover rejection reasons produced by the safe admission layer.}}{\if@rlmain \I {52}\else \textLR {52}\fi }{figure.caption.70}%
+\contentsline {figure}{\numberline {\if@rl \I {10.4}\else \textLR {4.10}\fi }{\ignorespaces Total handovers and ping-pong handovers for the evaluated control strategies.}}{\if@rlmain \I {52}\else \textLR {52}\fi }{figure.caption.71}%
+\contentsline {figure}{\numberline {\if@rl \I {11.4}\else \textLR {4.11}\fi }{\ignorespaces SINR distribution immediately before and after accepted handovers.}}{\if@rlmain \I {53}\else \textLR {53}\fi }{figure.caption.72}%
+\contentsline {figure}{\numberline {\if@rl \I {12.4}\else \textLR {4.12}\fi }{\ignorespaces Upper-level PPO episode reward during training. The solid line represents the moving average and the shaded region represents variability across training runs.}}{\if@rlmain \I {53}\else \textLR {53}\fi }{figure.caption.73}%
+\contentsline {figure}{\numberline {\if@rl \I {13.4}\else \textLR {4.13}\fi }{\ignorespaces PPO training diagnostics, including policy loss, value loss, entropy, approximate KL divergence, and clipping fraction.}}{\if@rlmain \I {54}\else \textLR {54}\fi }{figure.caption.74}%
+\contentsline {figure}{\numberline {\if@rl \I {14.4}\else \textLR {4.14}\fi }{\ignorespaces Step-level reward of the shared lower-level policy during pretraining.}}{\if@rlmain \I {54}\else \textLR {54}\fi }{figure.caption.75}%
+\contentsline {figure}{\numberline {\if@rl \I {15.4}\else \textLR {4.15}\fi }{\ignorespaces Upper-level global reward during joint training. The thin curve shows the mean training reward, the thick curve is its 5,000-step moving average, and the shaded region represents variability across independent runs.}}{\if@rlmain \I {55}\else \textLR {55}\fi }{figure.caption.76}%
+\contentsline {figure}{\numberline {\if@rl \I {16.4}\else \textLR {4.16}\fi }{\ignorespaces Lower-level rewards during joint training for the three gNodeB agents. Each panel reports the mean reward, its 5,000-step moving average, and across-run variability.}}{\if@rlmain \I {55}\else \textLR {55}\fi }{figure.caption.77}%
+\contentsline {figure}{\numberline {\if@rl \I {17.4}\else \textLR {4.17}\fi }{\ignorespaces Load, handover, SINR, and SLA results under SUMO-based UE mobility.}}{\if@rlmain \I {56}\else \textLR {56}\fi }{figure.caption.78}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {\if@rl \I {1.5}\else \textLR {5.1}\fi }{\ignorespaces Difference between the controlled geometry used for simulation and the irregular geometry encountered in operational cellular deployments.}}{\if@rlmain \I {61}\else \textLR {61}\fi }{figure.caption.81}%
+\contentsline {figure}{\numberline {\if@rl \I {2.5}\else \textLR {5.2}\fi }{\ignorespaces Illustrative SINR, spectral-efficiency, and PRB-demand relationships used to explain why radio degradation can reduce the benefit of load-balancing handovers.}}{\if@rlmain \I {62}\else \textLR {62}\fi }{figure.caption.82}%
+\contentsline {figure}{\numberline {\if@rl \I {3.5}\else \textLR {5.3}\fi }{\ignorespaces Illustrative KPI impact of a handover to a less loaded cell with lower SINR.}}{\if@rlmain \I {62}\else \textLR {62}\fi }{figure.caption.83}%
+\contentsline {figure}{\numberline {\if@rl \I {4.5}\else \textLR {5.4}\fi }{\ignorespaces Sources of complexity and non-stationarity in the joint training of the upper PPO agent and shared lower TD3 policy.}}{\if@rlmain \I {64}\else \textLR {64}\fi }{figure.caption.84}%
+\addvspace {10\p@ }

@@ -1,0 +1,50 @@
+\chapter{General Conclusion}
+\label{chap:general_conclusion}
+
+\section{Overview}
+
+This thesis addressed the problem of slice-aware load balancing in a multi-gNodeB 5G radio access network. The central challenge was to redistribute traffic between neighboring cells without treating all users and services in the same way. A useful load-balancing decision must account for cell capacity, radio conditions, slice-specific service requirements, and the operational cost and instability that can result from unnecessary handovers.
+
+To address this challenge, the thesis proposed a safe hierarchical reinforcement-learning framework that separates network-wide coordination from local handover execution. A centralized upper-level PPO agent observes the global network state and produces continuous directional commands for each source--target--slice combination. A shared lower-level TD3 policy is instantiated at each gNodeB and converts the relevant upper commands and local observations into quantized A3 handover offsets. A safe admission controller then filters candidate handovers according to radio feasibility, target capacity, directional budgets, time-to-trigger, cooldown, and per-user constraints.
+
+The framework was studied in a system-level simulation environment representing three neighboring gNodeBs and the eMBB, URLLC, and mMTC slices. The environment connects traffic generation, radio propagation, SINR, MCS selection, PRB scheduling, queue evolution, SLA indicators, mobility, and handover decisions. This structure makes it possible to evaluate not only whether cell loads become more balanced, but also whether the resulting actions preserve service quality and avoid excessive or unstable mobility.
+
+\section{Main Contributions}
+
+The first contribution of this work is a slice-aware formulation of the load-balancing problem. The controller observes both total cell conditions and per-slice indicators, allowing it to distinguish, for example, an eMBB congestion problem from a URLLC service violation. Its actions are also directional and slice-specific, so coordination can target the source cell, neighboring target, and affected service category instead of applying one uniform bias to the complete network.
+
+The second contribution is the hierarchical decomposition of the controller. The upper PPO agent is responsible for strategic coordination from a global network view, while the shared lower TD3 policy performs local execution using radio and load information. This decomposition separates two decisions that operate at different spatial and temporal scales. Sharing the lower policy across gNodeBs also reduces the number of independently trained models and provides a common local-control behavior.
+
+The third contribution is the explicit separation between learned objectives and hard operational constraints. Reward terms encourage load balance, SLA satisfaction, directional consistency, and handover stability, but rewards alone cannot guarantee that every selected action is feasible. The admission layer therefore remains outside the learned policies and rejects actions that violate modeled safety conditions. This hybrid design preserves the adaptability of reinforcement learning while retaining deterministic control over critical restrictions.
+
+The fourth contribution is a staged training procedure. The lower policy and upper policy are pretrained separately against controlled counterparts before being integrated. An evaluation-only warm-up measures the mismatch between the independently trained components, after which alternating joint updates adapt one level while holding the other fixed. This procedure provides a structured way to address the non-stationarity that arises when two interacting policies change simultaneously.
+
+Finally, the work defines a reproducible evaluation methodology based on balanced, overloaded, slice-specific, mixed-traffic, and mobility-dependent scenarios. The proposed metrics cover cell and slice imbalance, maximum load, overload frequency, throughput and delay SLA violations, accepted and rejected handovers, ping-pong behavior, SINR evolution, and cumulative reward. Together, these indicators prevent the evaluation from reducing the complete problem to a single average-load measure.
+
+\section{Answer to the Research Question}
+
+The research question asked how a safe hierarchical reinforcement-learning framework could be designed to improve slice-aware load balancing while preserving service constraints and avoiding harmful handovers. The proposed design answers this question through three complementary mechanisms.
+
+First, global and local decisions are separated. The upper level coordinates traffic redistribution using an aggregated view of all cells and slices, whereas the lower level translates this intent into radio-aware handover parameters. Second, slice loads, UE populations, radio quality, SLA severity, and recent handover activity are incorporated into the decision process so that balancing decisions reflect both resource pressure and service impact. Third, every candidate transfer passes through hard admission rules before execution. Consequently, a learned preference cannot directly override the modeled capacity, radio, stability, or budget constraints.
+
+The main conclusion is therefore that safe slice-aware load balancing should not be formulated as an unconstrained policy that directly moves users. It is better represented as a coordinated control process in which learning proposes bounded handover parameters and a deterministic safety layer controls their operational effect. The hierarchy provides a clear division of responsibility: the upper agent determines where and for which slice redistribution is desirable, the lower policy determines how that intention should influence local A3 behavior, and the admission controller determines whether an individual handover is currently acceptable.
+
+\section{Limitations}
+
+The conclusions of this thesis remain bounded by the adopted simulation model and experimental coverage. The simulator abstracts several aspects of an operational 5G network, including detailed physical-layer behavior, retransmissions, signaling delays, measurement uncertainty, and handover interruption. The three-cell topology and selected traffic and mobility scenarios cannot represent every deployment condition. In addition, hierarchical training is sensitive to reward weights, hyperparameters, random seeds, and the compatibility of the independently pretrained policies.
+
+The admission mechanism provides safety only with respect to the constraints and measurements represented in the simulator. It is not a formal guarantee against all failures that may arise in a real network. Scalability, controller latency, signaling overhead, and interoperability with operational RAN functions were also outside the experimental scope. These limitations require the quantitative results to be interpreted as comparative evidence under common simulation assumptions rather than direct predictions of commercial-network performance.
+
+\section{Future Perspectives}
+
+Several extensions can build on the proposed framework. The simulation model can be strengthened using more detailed propagation, interference, retransmission, scheduling, and handover-interruption mechanisms. Evaluation can be expanded to larger and irregular topologies, additional traffic profiles, unseen mobility traces, and measurements affected by delay or noise. Multiple independent training seeds and confidence intervals should be used to quantify robustness.
+
+At the learning level, future work can investigate constrained or risk-sensitive reinforcement learning, graph-based policies for variable network topologies, automated reward-weight selection, and online adaptation to changing traffic conditions. Centralized and decentralized coordination strategies can also be compared to determine how the global benefit of coordination trades off against signaling and computational cost.
+
+A further direction is implementation in a higher-fidelity simulator, testbed, or O-RAN-compatible prototype. The upper-level coordination logic could be studied as a non-real-time optimization function, while near-real-time applications could obtain RAN measurements and apply supported mobility-control actions through standardized interfaces. Such a prototype would make it possible to measure inference latency, interface overhead, model deployment, conflict mitigation, rollback, and coexistence with vendor-specific mobility functions.
+
+\section{Final Remarks}
+
+Slice-aware load balancing is a multi-objective control problem in which an improvement in one indicator can degrade another. Moving a user may reduce source-cell congestion while increasing target load, lowering SINR, consuming additional PRBs, or creating avoidable signaling. For this reason, successful control requires more than minimizing load variance.
+
+The framework developed in this thesis provides a structured basis for addressing these interacting objectives. Hierarchical learning supplies global coordination and local adaptability, while deterministic admission rules preserve explicit operational boundaries. Although further experimental and deployment validation is necessary, this combination offers a promising direction for intelligent, service-aware, and safety-conscious radio access network control.

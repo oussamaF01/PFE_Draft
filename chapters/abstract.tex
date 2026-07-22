@@ -1,0 +1,33 @@
+\chapter*{Abstract}
+\thispagestyle{specialpage}
+\addcontentsline{toc}{chapter}{Abstract}
+
+\vspace{0.8cm}
+
+\noindent
+Fifth-generation mobile networks are designed to support different types of services on the same physical infrastructure. These services include high-data-rate applications, low-latency communications, and massive machine-type connections. Network slicing makes this possible by assigning dedicated logical resources to each service type. However, keeping the network balanced while respecting the requirements of each slice remains a challenging task.
+
+\vspace{0.5cm}
+
+\noindent
+This thesis focuses on slice-aware load balancing in 5G radio access networks. The main objective is to improve the distribution of users and radio resources between neighboring gNodeBs without degrading the quality of service of the different slices. To address this problem, a safe hierarchical reinforcement learning framework is proposed.
+
+\vspace{0.5cm}
+
+\noindent
+The proposed approach separates the control process into two levels. The upper-level agent observes the global network state and selects slice-aware control decisions. These decisions are then translated by a lower-level controller into handover-related actions. In addition, a safe admission mechanism is used to verify whether a handover decision is acceptable before it is applied. This safety layer helps avoid harmful user transfers that could overload a target cell or violate service constraints.
+
+\vspace{0.5cm}
+
+\noindent
+The framework is evaluated in a simulated multi-gNodeB environment with several network slices and traffic scenarios. The results are analyzed using load distribution, resource usage, SLA satisfaction, handover behavior, and reward evolution. The experiments show that slice-aware coordination can help improve load distribution, while also revealing the trade-off between balancing the network and limiting unnecessary handovers.
+
+\vspace{0.5cm}
+
+\noindent
+Overall, this work shows that safe hierarchical reinforcement learning is a promising approach for intelligent load balancing in 5G network slicing. It also highlights the importance of safety mechanisms and reward design when reinforcement learning is applied to radio access network control.
+
+\vspace{0.8cm}
+
+\noindent
+\textbf{Keywords:} 5G, network slicing, load balancing, hierarchical reinforcement learning, safe reinforcement learning, handover control, radio access networks.

@@ -1,0 +1,168 @@
+\chapter{Research Background and Motivation}
+
+\section{Introduction}
+
+Modern mobile networks are no longer designed to support only voice calls and basic mobile internet access. They are expected to serve a wide range of applications with different performance requirements. Some services require very high data rates, such as video streaming, online gaming, and immersive multimedia applications. Other services require very low latency and high reliability, such as industrial automation, connected vehicles, remote control systems, and critical communications. At the same time, the network must also support a massive number of connected devices, especially in Internet of Things scenarios.
+
+To address these heterogeneous requirements, fifth-generation mobile networks introduce the concept of \textbf{network slicing}. Network slicing allows multiple logical networks to operate on top of the same physical infrastructure. Each slice is configured to serve a specific type of service and to satisfy particular requirements in terms of throughput, latency, reliability, and resource usage.
+
+In this thesis, three main slice categories are considered:
+
+\begin{itemize}
+    \item \textbf{Enhanced Mobile Broadband (eMBB):} this slice is mainly associated with high-throughput services, such as video streaming, large file transfers, and broadband internet access.
+    
+    \item \textbf{Ultra-Reliable Low-Latency Communications (URLLC):} this slice targets applications that require very low delay and high reliability, such as industrial control, autonomous systems, and critical communications.
+    
+    \item \textbf{Massive Machine-Type Communications (mMTC):} this slice is designed to support a large number of connected devices, usually with low individual data rates, as in sensor networks and Internet of Things applications.
+\end{itemize}
+
+The coexistence of these slices in the same radio access network creates new resource management challenges. Since the available radio resources are limited, the network must decide how to allocate resources between cells, slices, and users. If one gNodeB becomes overloaded while neighboring gNodeBs remain underutilized, the overall network performance may degrade. This can lead to poor quality of service, inefficient resource utilization, and possible violations of slice-specific service requirements.
+
+A common way to reduce congestion in cellular networks is \textbf{load balancing}. In the radio access network, load balancing can be achieved by influencing handover decisions between neighboring cells. A handover occurs when a user equipment changes its serving gNodeB. By encouraging some users to move from an overloaded cell to a less loaded neighboring cell, the network can improve its global resource distribution.
+
+However, handover-based load balancing must be applied carefully. Moving users only to reduce the load of one cell can create new congestion in another cell. Moreover, in a sliced network, not all users have the same requirements. A handover that is beneficial for one slice may be harmful for another. For example, moving a latency-sensitive URLLC user may increase the risk of service degradation, while moving an eMBB user may mainly affect throughput.
+
+For this reason, the load balancing problem studied in this thesis is \textbf{slice-aware}. The objective is not only to balance the global load between gNodeBs, but also to consider the state and requirements of each slice separately. This requires a control mechanism that can observe the network state, understand the slice-level demand, and select actions that improve the network without violating service constraints.
+
+The considered network is composed of multiple neighboring gNodeBs serving users from different network slices. Each gNodeB has limited radio resources, and each slice generates a specific demand depending on its service type. The controller aims to influence handover decisions between neighboring gNodeBs in order to improve load distribution while preserving the quality of service of each slice. A more detailed description of the network model, including the considered gNodeBs, slices, users, state variables, and control actions, is presented in the next chapter.
+
+\section{Context of the Internship}
+
+This thesis was developed as part of a research internship focused on intelligent control for next-generation mobile networks. The work investigates how reinforcement learning can be used to support decision-making in a simulated 5G radio access network, with a particular focus on slice-aware load balancing and safe handover control.
+
+The internship provided the opportunity to study a realistic research problem related to radio access network optimization. The main objective was to design and evaluate a learning-based control framework capable of improving network behavior under different traffic and load conditions. The work combines concepts from 5G networks, network slicing, handover control, reinforcement learning, and safety mechanisms.
+
+\section{Motivation}
+
+The motivation behind this work comes from the need for more intelligent and adaptive radio resource management in 5G networks. Traditional load balancing methods are often based on predefined rules, fixed thresholds, or simple cell-level indicators. Although these methods can be effective in some situations, they may not be sufficient when the network includes multiple slices with different requirements and dynamic traffic conditions.
+
+In a sliced 5G radio access network, the controller must take several factors into account at the same time. It must consider the load of each gNodeB, the demand of each slice, the quality of service experienced by users, and the possible consequences of handover decisions. A decision that improves the average network load may still be unacceptable if it causes service degradation for a critical slice.
+
+Although existing load balancing approaches can reduce congestion at the cell level, many of them do not explicitly consider slice-specific requirements. In a sliced 5G network, this limitation is important because improving the load of one cell may still degrade the performance of a critical slice. Therefore, there is a need for a control approach that considers both global load distribution and slice-level service constraints.
+
+This makes the problem suitable for learning-based control. Reinforcement learning is a promising approach because it allows an agent to learn from interaction with the environment. Instead of relying only on fixed rules, the agent can observe the network state, take actions, receive feedback through a reward function, and gradually improve its decision-making policy.
+
+However, applying reinforcement learning directly to radio access network control is not straightforward. The action space can be large, the network state can be complex, and unsafe actions may degrade the quality of service. For example, an aggressive handover policy can move too many users at once, create instability, or overload the target cell. Therefore, learning-based control must be combined with safety mechanisms.
+
+This thesis investigates a \textbf{safe hierarchical reinforcement learning} approach for slice-aware load balancing. The hierarchical structure separates the control problem into two levels. The upper-level controller makes global slice-aware decisions, while the lower-level controller translates these decisions into handover-related actions. In addition, a safe admission mechanism is used to verify the feasibility of handovers before applying them to the environment.
+
+A hierarchical structure is adopted because the load balancing problem involves decisions at different levels. The upper-level controller can reason about the global state of the network and decide which slices or cells require intervention. The lower-level controller can then apply these decisions locally through handover-related actions. This separation reduces the complexity of the control problem and makes the decision process more interpretable.
+
+\section{Host Organization}
+
+This work was carried out at the \textbf{Deggendorf Institute of Technology (DIT)}, also known as \textbf{Technische Hochschule Deggendorf (THD)}, a university of applied sciences located in Bavaria, Germany. DIT is recognized for its applied research orientation, international environment, and close connection with industrial and research partners.
+
+The thesis was conducted within the \textbf{Laboratory for Intelligent Networks and Systems}, which is part of the Faculty of Applied Computer Science at Deggendorf Institute of Technology. The laboratory is headed by \textbf{Prof. Dr. Andreas Kassler} and focuses on intelligent communication networks and modern networking technologies. Its research activities include topics related to communication networks, internet technologies, programmable networks, reinforcement learning, and next-generation networked systems.
+
+This research environment provided a suitable framework for studying learning-based approaches for radio access network control. In particular, the laboratory context was closely aligned with the objective of this thesis, which is to investigate safe hierarchical reinforcement learning for slice-aware load balancing in 5G networks.
+
+\vspace{0.5cm}
+
+\begin{figure}[h!]
+\centering
+    \includegraphics[width=0.55\textwidth]{img/thd.png}
+    \caption{Logo of the Deggendorf Institute of Technology (DIT).}
+    \label{fig:thd_logo}
+\end{figure}
+
+\section{Research Problem}
+
+The main research problem addressed in this thesis is the design of an intelligent and safe control mechanism for slice-aware load balancing in a multi-gNodeB 5G radio access network.
+
+The problem can be summarized as follows. Given a network composed of several neighboring gNodeBs, multiple users, and different network slices, the controller must decide how to influence user mobility in order to improve load distribution. At the same time, it must preserve the quality of service of each slice and avoid harmful handover decisions.
+
+This problem is challenging for several reasons. First, the network state changes over time due to user mobility and traffic demand. Second, the load is not only cell-dependent but also slice-dependent. A gNodeB can be overloaded for one slice while still having available resources for another slice. Third, handover decisions have delayed and indirect effects. Moving a user may improve the serving cell load but may also increase the load of the target cell. Finally, unrestricted learning-based actions may generate unsafe behavior if no control mechanism is used.
+
+Therefore, the objective is not simply to maximize the number of handovers or to minimize the load of one specific cell. The objective is to find a balanced and safe behavior that improves the global network state while respecting the constraints of the different slices.
+
+The central research question can be formulated as follows:
+
+\begin{quote}
+How can a safe hierarchical reinforcement learning framework be designed to improve slice-aware load balancing in a multi-gNodeB 5G radio access network while preserving service-level constraints and avoiding harmful handover decisions?
+\end{quote}
+
+From this main question, the following sub-questions arise:
+
+\begin{itemize}
+    \item How can the state of a sliced multi-gNodeB network be represented for reinforcement learning?
+    
+    \item How can handover-related control actions be selected in a way that improves load distribution?
+    
+    \item How can slice-specific requirements be considered during the learning process?
+    
+    \item How can unsafe or harmful handover decisions be filtered before they affect the network?
+    
+    \item How can the behavior of the proposed framework be evaluated under different load and traffic scenarios?
+\end{itemize}
+
+\section{Proposed Direction}
+
+To address this problem, this thesis proposes a hierarchical control framework based on reinforcement learning and safety filtering.
+
+The proposed framework is composed of three main elements:
+
+\begin{itemize}
+    \item \textbf{An upper-level reinforcement learning agent:} this agent observes the global network state and selects slice-aware control decisions. Its role is to guide the load balancing process at the network level.
+    
+    \item \textbf{A lower-level handover controller:} this controller translates the upper-level decisions into handover-related actions. It acts closer to the radio access network and applies the control decisions locally.
+    
+    \item \textbf{A safe admission mechanism:} this mechanism checks whether proposed handovers are acceptable before they are executed. It prevents harmful decisions that could overload a target gNodeB, violate capacity constraints, or create unnecessary instability.
+\end{itemize}
+
+This structure allows the system to combine the adaptability of reinforcement learning with the reliability of rule-based safety checks. The upper-level agent can learn high-level strategies from experience, while the safe admission mechanism ensures that dangerous decisions are filtered before they affect the network.
+
+The proposed direction does not aim to replace the entire radio access network control procedure. Instead, it focuses on the learning-based decision-making part of slice-aware load balancing. The framework studies how reinforcement learning can support the selection of control actions, while safety filtering ensures that the final applied actions remain acceptable from a network stability perspective.
+
+\section{Objectives of the Thesis}
+
+The main objective of this thesis is to study and evaluate a safe hierarchical reinforcement learning framework for slice-aware load balancing in 5G radio access networks.
+
+More specifically, the objectives are:
+
+\begin{itemize}
+    \item to study the problem of load balancing in sliced 5G radio access networks;
+    
+    \item to analyze the interaction between user mobility, handover control, resource utilization, and slice-specific requirements;
+    
+    \item to design a hierarchical control architecture composed of an upper-level reinforcement learning agent and a lower-level handover controller;
+    
+    \item to define suitable state representations, action spaces, and reward functions for the upper-level agent;
+    
+    \item to integrate a safe admission mechanism that filters harmful handover decisions;
+    
+    \item to evaluate the proposed approach in a simulated multi-gNodeB environment;
+    
+    \item to analyze the results using load distribution, slice-level resource utilization, SLA satisfaction, handover behavior, and reward evolution.
+\end{itemize}
+
+\section{Main Contributions}
+
+The main contributions of this work can be summarized as follows:
+
+\begin{itemize}
+    \item A slice-aware load balancing framework is developed for a multi-gNodeB 5G radio access network.
+    
+    \item A hierarchical control architecture is proposed to separate global decision-making from local handover execution.
+    
+    \item An upper-level reinforcement learning agent is used to learn slice-aware control decisions from network observations.
+    
+    \item A lower-level handover controller is used to translate global decisions into local handover-related actions.
+    
+    \item A safe admission mechanism is introduced to prevent harmful handovers and preserve network stability.
+    
+    \item Several traffic and load scenarios are used to evaluate the behavior of the proposed framework.
+    
+    \item The impact of the proposed approach is analyzed in terms of load balancing, service-level agreement satisfaction, handover behavior, and reward evolution.
+\end{itemize}
+\begin{comment}
+    
+
+\section{Thesis Organization}
+
+The remainder of this thesis is organized as follows.
+
+Chapter~2 presents the technical background and the proposed approach. It introduces the main concepts related to 5G radio access networks, network slicing, handover control, reinforcement learning, hierarchical reinforcement learning, and safe admission control. It also describes the system model and the proposed control architecture, including the considered gNodeBs, slices, users, state variables, action space, reward design, and safety mechanism.
+
+Chapter~3 presents the experimental setup, results, and discussion. It describes the simulation environment, the considered scenarios, the evaluation metrics, and the obtained results. The behavior of the proposed framework is analyzed through load distribution, SLA satisfaction, handover decisions, and reward evolution.
+
+Chapter~4 concludes the thesis by summarizing the main findings and discussing possible future research directions.\end{comment}

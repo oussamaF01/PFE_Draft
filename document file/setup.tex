@@ -1,0 +1,239 @@
+% =====================================================
+% setup.tex - Packages and Formatting Configurations
+% =====================================================
+
+% -------------------------------
+% Essential Packages
+% -------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[arabic,french,main=english]{babel}
+\usepackage[a4paper,width=175mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{multirow, multicol}
+\usepackage[table]{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{thmtools}
+\usepackage{xparse}
+\usepackage{natbib}      
+\usepackage{ragged2e}
+\usepackage{subcaption}
+\usepackage{comment}
+% Bibliography package
+\usepackage{tcolorbox}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\tcbuselibrary{listings,skins,breakable}
+
+% -------------------------------
+% Title Formatting
+% -------------------------------
+\titleformat{\chapter}[hang]
+ {\Huge\bfseries}
+ {\Huge\thechapter}
+ {0.5em}{| }[\vspace{0.8cm}]
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+
+% -------------------------------
+% Python Code Styles
+% -------------------------------
+\usepackage{listings}
+\definecolor{jupytergreen}{rgb}{0.13, 0.55, 0.13}
+\definecolor{jupyterblue}{rgb}{0,0,1}
+\definecolor{jupyterpurple}{rgb}{0.5,0,0.5}
+\definecolor{jupytergray}{rgb}{0.95,0.95,0.95}
+\definecolor{jupyterframe}{rgb}{0.8,0.8,0.8}
+\definecolor{linenumcolor}{rgb}{0.5,0.5,0.5}
+
+\lstdefinestyle{jupyter}{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{jupyterblue}\bfseries,
+    commentstyle=\color{jupytergreen},
+    stringstyle=\color{jupyterpurple},
+    numberstyle=\tiny\color{linenumcolor},
+    numbers=left,
+    numbersep=8pt,
+    breaklines=true,
+    tabsize=4,
+    keepspaces=true,
+    backgroundcolor=\color{jupytergray},
+    frame=single,
+    rulecolor=\color{jupyterframe},
+}
+
+\newtcblisting{pythoncode}[1][]{
+    listing only,
+    listing options={style=jupyter},
+    colback=jupytergray,
+    colframe=jupyterframe,
+    boxrule=1pt,
+    arc=2pt,
+    left=8pt, right=8pt, top=8pt, bottom=8pt,
+    breakable,
+    #1
+}
+
+% -------------------------------
+% Header / Footer
+% -------------------------------
+\def\HeaderStyle{1}
+\pagestyle{fancy}
+\fancyhf{}
+\if\HeaderStyle1
+    \fancyhead[L]{\textbf{\leftmark}}
+    \fancyfoot[L]{\textbf{EPT}}
+    \fancyfoot[R]{\textbf{\thepage}}
+    \renewcommand{\headrulewidth}{1pt}
+    \renewcommand{\footrulewidth}{1pt}
+\fi
+
+\fancypagestyle{cover}{
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+\fancypagestyle{tableofcontents}{
+  \fancyhf{}
+  \fancyhead[L]{\textbf{Table of Contents}}
+  \fancyfoot[L]{\textbf{EPT}}
+  \fancyfoot[R]{\textbf{\thepage}}
+  \renewcommand{\headrulewidth}{1pt}
+  \renewcommand{\footrulewidth}{1pt}
+}
+\fancypagestyle{listpages}{
+  \fancyhf{}
+  \fancyhead[L]{\textbf{\leftmark}}
+  \fancyfoot[L]{\textbf{EPT}}
+  \fancyfoot[R]{\textbf{\thepage}}
+  \renewcommand{\headrulewidth}{1pt}
+  \renewcommand{\footrulewidth}{1pt}
+}
+\fancypagestyle{specialpage}{
+  \fancyhf{}
+  \fancyfoot[L]{\textbf{EPT}}
+  \fancyfoot[R]{\textbf{\thepage}}
+  \renewcommand{\headrulewidth}{1pt}
+  \renewcommand{\footrulewidth}{1pt}
+}
+
+% =====================================================
+% Professional Color Definitions
+% =====================================================
+\definecolor{profblue}{RGB}{25,118,210}
+\definecolor{profbluelight}{RGB}{227,242,253}
+\definecolor{profgreen}{RGB}{56,142,60}
+\definecolor{profgreenlight}{RGB}{232,245,233}
+\definecolor{proforange}{RGB}{245,124,0}
+\definecolor{proforangelight}{RGB}{255,243,224}
+\definecolor{profgray}{RGB}{97,97,97}
+\definecolor{profgraylight}{RGB}{250,250,250}
+\definecolor{profred}{RGB}{211,47,47}
+\definecolor{profredlight}{RGB}{255,235,238}
+
+% =====================================================
+% tcolorbox Styles
+% =====================================================
+\tcbset{
+    professionalbox/.style={
+        enhanced,
+        breakable,
+        arc=3pt,
+        boxrule=1.5pt,
+        left=6pt, right=6pt, top=6pt, bottom=6pt,
+        fonttitle=\bfseries,
+        colback=#1!20, colframe=#1, coltitle=#1
+    },
+    info/.style={professionalbox=profblue},
+    success/.style={professionalbox=profgreen},
+    warning/.style={professionalbox=profred},
+    idea/.style={professionalbox=proforange}
+}
+
+% Info Boxes
+\newtcolorbox{infobox}[1][]{info, title=Information, #1}
+\newtcolorbox{successbox}[1][]{success, title=Success, #1}
+\newtcolorbox{warningbox}[1][]{warning, title=Warning, #1}
+\newtcolorbox{ideabox}[1][]{idea, title=Idea, #1}
+
+% =====================================================
+% Math Boxes
+% =====================================================
+\NewDocumentCommand{\keyequation}{o m}{%
+  \begin{tcolorbox}[info, title={\IfValueT{#1}{#1}}]
+    \begin{equation}
+      #2
+    \end{equation}
+  \end{tcolorbox}
+}
+
+\NewDocumentCommand{\importantformula}{o m}{%
+  \begin{tcolorbox}[warning, title={\IfValueT{#1}{#1}}]
+    \[
+      #2
+    \]
+  \end{tcolorbox}
+}
+
+% =====================================================
+% Proof Box (fixed syntax)
+% =====================================================
+\RenewDocumentEnvironment{proof}{o}{%
+  \begin{tcolorbox}[info, title={Proof\IfValueT{#1}{: #1}}, boxrule=1pt, arc=2pt]
+}{%
+  \end{tcolorbox}
+}
+
+% =====================================================
+% Theorem Styles (optional, using mdframed)
+% =====================================================
+\declaretheoremstyle[
+    headfont=\bfseries\color{profblue},
+    bodyfont=\normalfont,
+    mdframed={
+        backgroundcolor=profbluelight,
+        linecolor=profblue,
+        linewidth=2pt,
+        topline=false, bottomline=false, rightline=false,
+        leftmargin=10pt, rightmargin=10pt,
+        innerleftmargin=10pt, innerrightmargin=10pt,
+        innertopmargin=10pt, innerbottommargin=10pt
+    }
+]{defstyle}
+
+\declaretheoremstyle[
+    headfont=\bfseries\color{profgreen},
+    bodyfont=\normalfont,
+    mdframed={
+        backgroundcolor=profgreenlight,
+        linecolor=profgreen,
+        linewidth=2pt,
+        topline=false, bottomline=false, rightline=false,
+        leftmargin=10pt, rightmargin=10pt,
+        innerleftmargin=10pt, innerrightmargin=10pt,
+        innertopmargin=10pt, innerbottommargin=10pt
+    }
+]{thmstyle}
+
+\declaretheoremstyle[
+    headfont=\bfseries\color{proforange},
+    bodyfont=\normalfont,
+    mdframed={
+        backgroundcolor=proforangelight,
+        linecolor=proforange,
+        linewidth=2pt,
+        topline=false, bottomline=false, rightline=false,
+        leftmargin=10pt, rightmargin=10pt,
+        innerleftmargin=10pt, innerrightmargin=10pt,
+        innertopmargin=10pt, innerbottommargin=10pt
+    }
+]{exastyle}

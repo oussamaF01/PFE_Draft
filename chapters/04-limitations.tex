@@ -1,0 +1,163 @@
+\chapter{Limitations and Future Research Directions}
+\label{chap:limitations}
+
+\section{Introduction}
+
+The proposed framework provides a structured approach to slice-aware load balancing by combining hierarchical reinforcement learning, handover control, and a safety admission mechanism. Nevertheless, the obtained conclusions must be interpreted within the scope of the adopted simulation models, training procedure, and evaluation scenarios. This chapter discusses the main limitations of the work and identifies directions through which the framework could be extended and validated more comprehensively.
+
+\section{Simulation Fidelity}
+
+The framework is evaluated in a system-level simulator rather than a complete operational 5G network. The simulator captures the principal relationships among user mobility, radio quality, PRB demand, cell load, queue evolution, slicing, and handover decisions. However, it does not reproduce the complete 5G NR protocol stack or all interactions between the radio access and core networks.
+
+In particular, propagation, interference, SINR-to-rate conversion, PRB scheduling, traffic generation, signaling delay, and handover interruption are represented using simplified models. Effects such as fast fading, detailed beam management, retransmissions, protocol overhead, measurement errors, backhaul limitations, and failures are either abstracted or omitted. Therefore, the numerical results should be understood as comparative evidence under common simulation assumptions rather than exact predictions of performance in a commercial deployment.
+
+\section{Scenario and Mobility Coverage}
+
+The evaluation is limited to the topologies, traffic distributions, slice mixes, and mobility patterns included in the scenario set. Synthetic scenarios make it possible to isolate specific conditions, while SUMO-based mobility introduces more realistic movement. Nevertheless, these scenarios cannot cover the full diversity of real networks, including dense urban deployments, indoor environments, highways, large public events, irregular cell layouts, and sudden traffic anomalies.
+
+The considered slice categories---eMBB, URLLC, and mMTC---are represented through simplified demand and SLA models. Real network slices may contain heterogeneous applications with time-varying requirements and more complex admission, priority, and isolation policies. Consequently, good performance on the selected scenarios does not by itself guarantee generalization to unseen deployment conditions.
+
+\subsection{Network Geometry Limitations}
+
+The simulated network geometry represents gNodeBs using predefined positions, coverage regions, and neighborhood relations. Such a controlled geometry is useful for analyzing directional load transfers and for reproducing experiments, but it simplifies the irregular structure of real cellular deployments. Operational networks contain nonuniform inter-site distances, sectorized antennas, different antenna heights and orientations, overlapping coverage layers, obstacles, shadowing regions, and coverage holes. Buildings and terrain can also make two geographically close cells poor handover candidates, while a more distant cell may provide a better radio link.
+
+The fixed geometry and neighbor graph may therefore make candidate-cell selection more predictable than it would be in practice. Results obtained for the considered topology cannot be assumed to scale directly to denser or more irregular deployments. Additional evaluations with randomized layouts, sectorized cells, heterogeneous cell sizes, and map-based propagation would be required to determine how strongly the learned policy depends on the training geometry.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.96\linewidth]{img/limitation_network_geometry.png}
+    \caption{Difference between the controlled geometry used for simulation and the irregular geometry encountered in operational cellular deployments.}
+    \label{fig:limitation_network_geometry}
+\end{figure}
+
+\subsection{SINR Degradation During Load Balancing}
+
+Load balancing and radio-link optimization do not always lead to the same decision. A user is normally served by a cell offering a strong radio signal, whereas an offloading controller may encourage that user to connect to a less loaded cell with a weaker link. Although the target cell may have more available PRBs, the handover can reduce the user's SINR because of greater distance, obstruction, or stronger interference. The lower spectral efficiency can then increase the number of PRBs required to serve the same traffic demand, partially canceling the expected load reduction.
+
+This trade-off is especially important near cell edges and in interference-dominated overlap regions. A temporary SINR drop may reduce throughput, increase queueing delay, or create an SLA violation even when the target cell passes the minimum admission threshold. The current safety mechanism prevents handovers below the modeled SINR limit, but it does not guarantee that every accepted handover improves the user's radio quality or end-to-end performance. Future evaluation should therefore report the SINR change before and after each handover, the duration of post-handover degradation, and the relationship among SINR loss, PRB demand, and achieved load reduction.
+
+Figure~\ref{fig:limitation_sinr_prb_relationships} illustrates the modeled relationships behind this limitation. As SINR decreases, spectral efficiency and throughput per PRB decrease, while the PRB allocation required for a fixed traffic demand increases. These curves illustrate the assumed radio-resource relationship and should not be interpreted as measurements from a commercial network.
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/limitation_sinr_vs_required_prbs.png}
+        \caption{Required PRBs as SINR decreases.}
+        \label{fig:limitation_sinr_required_prbs}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/limitation_sinr_vs_spectral_efficiency.png}
+        \caption{Spectral efficiency as a function of SINR.}
+        \label{fig:limitation_sinr_spectral_efficiency}
+    \end{subfigure}
+
+    \vspace{0.4cm}
+
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/limitation_spectral_efficiency_vs_prbs.png}
+        \caption{PRB demand versus spectral efficiency.}
+        \label{fig:limitation_efficiency_required_prbs}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/limitation_sinr_vs_throughput_per_prb.png}
+        \caption{Normalized throughput per PRB versus SINR.}
+        \label{fig:limitation_sinr_throughput_prb}
+    \end{subfigure}
+    \caption{Illustrative SINR, spectral-efficiency, and PRB-demand relationships used to explain why radio degradation can reduce the benefit of load-balancing handovers.}
+    \label{fig:limitation_sinr_prb_relationships}
+\end{figure}
+
+Figure~\ref{fig:limitation_handover_kpis} provides an illustrative before-and-after example. In this example, handing the user over to a lower-SINR cell reduces spectral efficiency and throughput while increasing PRB demand and delay. The values demonstrate the direction and possible magnitude of the trade-off; they are not reported as experimental results of the proposed controller.
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/limitation_before_after_handover_kpis.png}
+        \caption{Absolute KPI values before and after handover.}
+        \label{fig:limitation_handover_absolute_kpis}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/limitation_normalized_kpi_change.png}
+        \caption{KPI changes normalized to the pre-handover values.}
+        \label{fig:limitation_handover_normalized_kpis}
+    \end{subfigure}
+    \caption{Illustrative KPI impact of a handover to a less loaded cell with lower SINR.}
+    \label{fig:limitation_handover_kpis}
+\end{figure}
+
+\section{State Information and Control Assumptions}
+
+The upper-level controller relies on an aggregated global view of the network, while the lower-level policy receives structured local information. This design assumes that the required load, slice, radio, and mobility indicators are available with sufficient accuracy and within the appropriate decision interval. In a real deployment, measurements may be delayed, noisy, incomplete, or exchanged through interfaces with limited capacity.
+
+The framework also assumes synchronized control intervals and consistent identifiers for neighboring cells and slices. The communication cost of collecting global observations and distributing upper-level commands is not modeled explicitly. These assumptions may make the simulated decision process more favorable than a distributed implementation operating with stale observations and signaling constraints.
+
+\section{Reinforcement Learning and Training Limitations}
+
+The hierarchical decomposition reduces the complexity of the complete control problem, but it introduces dependencies between the upper PPO agent and the shared lower TD3 policy. A policy trained against a deterministic lower-level heuristic may experience a distribution shift when it is combined with the learned lower policy. Alternating joint training reduces this mismatch but does not guarantee convergence to a globally optimal solution.
+
+Training performance can also be sensitive to reward weights, observation normalization, action bounds, exploration noise, random seeds, and hyperparameters. The reward functions combine several objectives, including load balance, SLA satisfaction, command consistency, overload prevention, and handover reduction. Their relative weights encode design preferences, and a different weighting may produce different behavior. Moreover, reinforcement-learning training requires substantially more computation and data than a fixed rule-based controller.
+
+The use of one shared lower-level policy improves parameter efficiency and supports deployment across several gNodeBs. However, parameter sharing can limit specialization when cells have strongly different coverage, traffic, or interference characteristics. Conversely, separate policies would increase training cost and might reduce transferability.
+
+\subsection{Complexity of Joint Training}
+
+Joint training is considerably more complex than training either controller independently. The upper PPO agent acts at a slower time scale and receives a global reward aggregated over several lower-level steps, whereas the TD3 policy acts more frequently and learns from local transitions stored in a replay buffer. As a result, the two agents observe different reward timings, data distributions, and optimization objectives. An update to one policy changes the environment experienced by the other policy, making the learning problem non-stationary.
+
+The alternating freeze-and-update procedure reduces simultaneous policy changes, but it increases the number of training phases, evaluations, checkpoints, and rollback decisions. It also requires careful synchronization of upper decision windows, lower transitions, action-hold periods, and reward attribution. Errors in this synchronization can assign an observed network improvement or degradation to the wrong action. Moreover, the final behavior depends on the quality and compatibility of both pretrained policies; poor initialization at either level can destabilize the complete hierarchy.
+
+This procedure has substantial computational and memory costs because it combines PPO rollouts, TD3 replay-buffer storage, twin-critic updates, repeated multi-step simulations, and periodic evaluation on fixed scenarios. Selecting learning rates, update frequencies, reward weights, and stopping criteria for both levels creates a larger hyperparameter search space than in a single-agent approach. Consequently, the additional performance of joint training must be assessed against its training time, memory consumption, implementation complexity, and sensitivity to random seeds.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.96\linewidth]{img/limitation_joint_training.png}
+    \caption{Sources of complexity and non-stationarity in the joint training of the upper PPO agent and shared lower TD3 policy.}
+    \label{fig:limitation_joint_training}
+\end{figure}
+
+\section{Safety Guarantees}
+
+The safe admission layer rejects actions that violate explicitly modeled conditions such as target-cell capacity, minimum radio feasibility, directional budgets, time-to-trigger, and cooldown restrictions. These checks provide operational protection inside the simulator, but they do not constitute a formal guarantee for every real-world failure mode.
+
+Safety remains dependent on the correctness of the measurements, thresholds, traffic estimates, and transition model used by the admission mechanism. An accepted handover may still become undesirable if radio conditions or demand change immediately after admission. In addition, reward penalties are soft objectives and must not be interpreted as strict constraints. Formal verification, uncertainty-aware admission, and robust or constrained reinforcement-learning methods would be required to provide stronger guarantees.
+
+\section{Scalability and Deployment}
+
+The upper-level state and action spaces grow with the number of cells, neighbors, and slices. Padding and masking support a fixed representation, but very large or rapidly changing topologies may lead to high-dimensional observations and inefficient learning. The centralized upper-level controller may also become a signaling or computation bottleneck.
+
+The present work does not evaluate inference latency, controller placement, interface compatibility, online model updates, rollback procedures, or coexistence with vendor-specific mobility optimization functions. These aspects are essential before the approach can be integrated into an operational RAN or an O-RAN control architecture.
+
+\section{Reproducibility and Experimental Evidence}
+
+The strength of the conclusions depends on reporting the complete software configuration, hyperparameters, training duration, checkpoints, and random seeds. Results obtained from a limited number of runs may be influenced by stochastic variation. Evaluation should therefore include several independent seeds, confidence intervals, fixed unseen test scenarios, and identical conditions for all baselines.
+
+Furthermore, comparisons are limited to the implemented baselines and ablations. They cannot establish superiority over every optimization-based, multi-agent, or industrial load-balancing solution. Broader comparisons using common datasets and independently implemented reference methods would provide stronger experimental evidence.
+
+\section{Future Research Directions}
+
+The limitations above motivate several extensions:
+
+\begin{itemize}
+    \item integrate a more detailed 5G NR model, including fading, retransmissions, signaling overhead, and handover interruption;
+    \item evaluate larger and irregular topologies with additional mobility traces and time-varying traffic patterns;
+    \item study robustness to noisy, delayed, missing, or partially observable network measurements;
+    \item investigate graph neural networks or attention-based policies that can operate on variable network topologies;
+    \item compare centralized, decentralized, and multi-agent coordination strategies;
+    \item apply constrained or risk-sensitive reinforcement learning and formally verify critical admission rules;
+    \item automate reward-weight and hyperparameter selection through systematic sensitivity analysis;
+    \item evaluate transfer learning and online adaptation when traffic or propagation conditions change;
+    \item validate the framework using a higher-fidelity network simulator, a testbed, or an O-RAN-compatible prototype;
+    \item measure controller latency, signaling overhead, energy consumption, and computational cost in addition to network performance.
+\end{itemize}
+
+\section{Conclusion}
+
+This work demonstrates the potential of safe hierarchical reinforcement learning for slice-aware load balancing, but its conclusions remain bounded by the assumptions of the simulator and the coverage of the experiments. The principal limitations concern model fidelity, scenario diversity, information availability, training stability, scalability, and the scope of the safety guarantees. Addressing these limitations through broader statistical evaluation, robust learning, higher-fidelity simulation, and testbed validation is necessary before the proposed framework can be considered for operational deployment.

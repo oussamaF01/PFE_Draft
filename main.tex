@@ -1,0 +1,122 @@
+\documentclass{report}
+
+% =========================================
+% Template edited by Oussama Farhani
+% engineering student in SISY
+% Email: oussama.farhani@ept.ucar.tn
+% Linkedin : https://www.linkedin.com/in/oussama-farhani-23ba13306/
+% Date: August 2025
+% =========================================
+
+\input{document file/setup}
+
+% Expandable Roman page formatter that is not redefined by babel-arabic.
+\ExplSyntaxOn
+\NewExpandableDocumentCommand{\frontmatterroman}{}
+  {\int_to_roman:n {\value{page}}}
+\ExplSyntaxOff
+
+\begin{document}
+
+% =================================================
+% Cover page
+% =================================================
+\thispagestyle{cover}
+\input{chapters/cover_page}
+
+\clearpage
+
+% =================================================
+% Front matter: Roman numeration
+% =================================================
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% Abstract
+\clearpage
+\input{chapters/abstract}
+
+% Dedication
+\clearpage
+\input{chapters/dedication}
+
+% Acknowledgements
+\clearpage
+\input{chapters/acknowledgements}
+
+% Glossary
+\clearpage
+\input{chapters/glossary}
+% --- Reset in case babel-arabic altered page-number formatting ---
+\clearpage
+\pagenumbering{roman}
+% Keep Roman front-matter numbers independent of babel-arabic.
+\renewcommand{\thepage}{\frontmatterroman}
+\setcounter{page}{5}   % adjust to continue correctly after iv
+% -------------------------------------------------------------------
+
+% Table of Contents
+\clearpage
+\thispagestyle{tableofcontents}
+\begingroup
+\color{profblue}
+\tableofcontents
+\endgroup
+
+% List of Figures
+\clearpage
+% babel-arabic may change \thepage while the TOC is being read.
+% Restore Roman front-matter numbering before writing this TOC entry.
+\selectlanguage{english}
+\phantomsection
+\begingroup
+\color{profblue}
+\listoffigures
+\endgroup
+% \listoffigures invokes the plain style; restore Roman numbering after it.
+\renewcommand{\thepage}{\frontmatterroman}
+\makeatletter
+\edef\frontmattertocpage{\romannumeral\c@page}
+\addtocontents{toc}{\protect\contentsline{chapter}{List of Figures}%
+  {\frontmattertocpage}{\@currentHref}}
+\makeatother
+\thispagestyle{specialpage}
+
+% List of Tables
+\clearpage
+\selectlanguage{english}
+\phantomsection
+\begingroup
+\color{profblue}
+\listoftables
+\endgroup
+% \listoftables invokes the plain style; restore Roman numbering after it.
+\renewcommand{\thepage}{\frontmatterroman}
+\makeatletter
+\edef\frontmattertocpage{\romannumeral\c@page}
+\addtocontents{toc}{\protect\contentsline{chapter}{List of Tables}%
+  {\frontmattertocpage}{\@currentHref}}
+\makeatother
+\thispagestyle{specialpage}
+
+% =================================================
+% Main matter: Arabic numeration
+% =================================================
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{chapters/01-introduction}
+\input{chapters/02-content}
+\input{chapters/System}
+\input{chapters/03-results}
+\input{chapters/04-limitations}
+\input{chapters/04-conclusion}
+
+% =================================================
+% Bibliography
+% =================================================
+\clearpage
+\bibliographystyle{plain}
+\bibliography{references,related_work_load_balancing}
+\end{document}

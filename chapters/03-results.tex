@@ -1,0 +1,809 @@
+\chapter{Experimental Results and Discussion}
+\label{chap:results}
+
+% Display a labeled placeholder until a result figure has been generated.
+% Once the referenced file exists, it is included automatically.
+\newcommand{\resultfigure}[2]{%
+    \IfFileExists{#2}{%
+        \includegraphics[width=#1]{#2}%
+    }{%
+        \fbox{%
+            \parbox[c][0.20\textheight][c]{\dimexpr#1-2\fboxsep-2\fboxrule\relax}{%
+                \centering
+                \textbf{Figure placeholder}\\[0.75em]
+                \texttt{\detokenize{#2}}\\[0.75em]
+                \small Replace this placeholder by adding the generated figure at the path shown above.
+            }%
+        }%
+    }%
+}
+
+\section{Introduction}
+\label{sec:results_introduction}
+
+This chapter presents and discusses the experimental results obtained from the proposed slice-aware hierarchical load-balancing framework. The objective of the evaluation is to determine whether the proposed controller can improve the distribution of radio load across neighboring gNodeBs while preserving the service requirements of the eMBB, URLLC, and mMTC slices.
+
+The evaluation considers both network-level and slice-level performance. At the network level, the analysis focuses on cell-load distribution, maximum cell load, load variance, overload duration, and handover stability. At the slice level, the analysis examines resource utilization, throughput satisfaction, packet delay, packet loss, and service-level agreement (SLA) violations.
+
+The proposed hierarchical controller is compared with the following configurations:
+
+\begin{itemize}
+    \item standard A3 handover without load-balancing control;
+    \item rule-based upper-level coordination with deterministic lower-level control;
+    \item rule-based upper-level coordination with learned lower-level agents;
+    \item PPO-based upper-level coordination with a deterministic lower-level heuristic;
+    \item PPO-based upper-level coordination with learned lower-level agents;
+    \item jointly trained upper- and lower-level agents with safe admission control.
+\end{itemize}
+
+Unless otherwise stated, the reported results are obtained from evaluation episodes conducted without policy updates. The same scenario definitions and fixed random seeds are used for all compared methods to ensure a fair comparison. Results are reported using the mean and standard deviation across multiple independent evaluation runs.
+
+\section{Evaluation Metrics}
+\label{sec:evaluation_metrics_results}
+
+The performance of the evaluated controllers is analyzed using the following groups of metrics.
+
+\subsection{Cell-Load Distribution}
+
+The cell-load analysis measures how effectively traffic demand is distributed among the available gNodeBs. Let $L_i(t)$ denote the normalized load of gNodeB $i$ at time step $t$. The mean cell load is given by
+
+\begin{equation}
+    \bar{L}(t)
+    =
+    \frac{1}{N_{\mathrm{gNB}}}
+    \sum_{i=1}^{N_{\mathrm{gNB}}} L_i(t),
+\end{equation}
+
+where $N_{\mathrm{gNB}}$ is the number of gNodeBs.
+
+The instantaneous load variance is computed as
+
+\begin{equation}
+    \sigma_L^2(t)
+    =
+    \frac{1}{N_{\mathrm{gNB}}}
+    \sum_{i=1}^{N_{\mathrm{gNB}}}
+    \left(L_i(t)-\bar{L}(t)\right)^2.
+\end{equation}
+
+A smaller load variance indicates a more balanced distribution of traffic. The maximum cell load,
+
+\begin{equation}
+    L_{\max}(t)
+    =
+    \max_i L_i(t),
+\end{equation}
+
+is also reported because reducing the average imbalance is not sufficient if one gNodeB remains persistently overloaded.
+
+\subsection{Overload Ratio}
+
+The overload ratio represents the fraction of evaluation steps during which at least one gNodeB exceeds the defined load threshold $L_{\mathrm{th}}$:
+
+\begin{equation}
+    R_{\mathrm{overload}}
+    =
+    \frac{1}{T}
+    \sum_{t=1}^{T}
+    \mathbb{I}
+    \left[
+        L_{\max}(t) > L_{\mathrm{th}}
+    \right],
+\end{equation}
+
+where $T$ is the number of evaluation steps and $\mathbb{I}[\cdot]$ is the indicator function.
+
+A lower overload ratio indicates that the controller is more effective in preventing sustained congestion.
+
+\subsection{Slice-Level SLA Satisfaction}
+
+For each slice, the evaluation measures whether the delivered service satisfies its corresponding throughput, delay, and packet-loss requirements. The SLA violation ratio for slice $s$ is calculated as
+
+\begin{equation}
+    R_{\mathrm{SLA}}^{(s)}
+    =
+    \frac{N_{\mathrm{violation}}^{(s)}}
+         {N_{\mathrm{active}}^{(s)}},
+\end{equation}
+
+where $N_{\mathrm{violation}}^{(s)}$ is the number of active slice observations that violate at least one service requirement and $N_{\mathrm{active}}^{(s)}$ is the total number of active observations for that slice.
+
+The analysis is performed separately for eMBB, URLLC, and mMTC because the slices have different traffic characteristics and performance priorities.
+
+\subsection{Handover Performance}
+
+The handover analysis includes:
+
+\begin{itemize}
+    \item the number of handover-eligible UEs;
+    \item the number of accepted handovers;
+    \item the number of rejected handovers;
+    \item the handover acceptance ratio;
+    \item the ping-pong handover ratio;
+    \item the distribution of handovers between source and target gNodeBs.
+\end{itemize}
+
+The handover acceptance ratio is defined as
+
+\begin{equation}
+    R_{\mathrm{HO,accept}}
+    =
+    \frac{N_{\mathrm{accepted}}}
+         {N_{\mathrm{eligible}}},
+\end{equation}
+
+where $N_{\mathrm{eligible}}$ is the number of handover candidates and $N_{\mathrm{accepted}}$ is the number admitted by the safety layer.
+
+A successful controller should accept handovers that reduce harmful load imbalance while rejecting movements that would overload the target cell, cause SLA degradation, or produce unstable ping-pong behavior.
+
+\subsection{Reward Evolution}
+
+The upper-level PPO reward and the lower-level agent rewards are analyzed to assess training convergence and policy stability. Because the reward contains load-balancing, SLA, safety, and handover-related terms, an increase in reward should be interpreted together with the individual network metrics. A high reward alone is not considered sufficient evidence of improved performance unless it is accompanied by lower imbalance, fewer SLA violations, and stable handover behavior.
+
+\section{Overall Comparison of Control Strategies}
+\label{sec:overall_results}
+
+Table~\ref{tab:overall_results} summarizes the overall performance of the evaluated configurations. The values should be calculated over all test scenarios and independent evaluation seeds.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Overall comparison of the evaluated control strategies.}
+    \label{tab:overall_results}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lcccccc}
+        \hline
+        \textbf{Method}
+        & \textbf{Load variance}
+        & \textbf{Maximum load}
+        & \textbf{Overload ratio}
+        & \textbf{SLA violation}
+        & \textbf{Ping-pong ratio}
+        & \textbf{Mean reward} \\
+        \hline
+        Standard A3
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]} \\
+
+        Rule-based + heuristic
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]} \\
+
+        Rule-based + learned lower level
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]} \\
+
+        PPO + heuristic
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]} \\
+
+        PPO + learned lower level
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]} \\
+
+        Joint training + safe admission
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]} \\
+        \hline
+    \end{tabular}%
+    }
+\end{table}
+
+The standard A3 configuration serves as the baseline because it performs handovers primarily according to radio-quality conditions and does not explicitly optimize the global distribution of load. Consequently, when several UEs initially attach to the same gNodeB while neighboring gNodeBs remain underutilized, the baseline may maintain the existing associations as long as the radio conditions remain acceptable.
+
+The rule-based controller introduces explicit load-awareness and is therefore expected to improve the load distribution compared with standard A3. However, its actions are determined by manually defined thresholds and fixed decision logic. It may consequently respond less effectively to interactions between mobility, slice demand, target-cell capacity, and radio conditions.
+
+The PPO-based upper-level controller has access to the global network state and can learn which slices and traffic directions should be prioritized. The learned lower-level controller then translates these global commands into local A3 offset adjustments. The jointly trained configuration is expected to provide the strongest coordination because the upper and lower levels are optimized together while the safe admission layer filters actions that could harm the network.
+
+According to Table~\ref{tab:overall_results}, the best-performing configuration achieved a mean load variance of \textbf{[value]}, compared with \textbf{[value]} for standard A3. This corresponds to a relative reduction of
+
+\begin{equation}
+    \Delta_{\mathrm{variance}}
+    =
+    \frac{
+        \sigma^2_{\mathrm{baseline}}
+        -
+        \sigma^2_{\mathrm{proposed}}
+    }{
+        \sigma^2_{\mathrm{baseline}}
+    }
+    \times 100
+    =
+    \textbf{[percentage]}\%.
+\end{equation}
+
+The maximum cell load was reduced from \textbf{[value]} to \textbf{[value]}, while the overload ratio decreased from \textbf{[value]}\% to \textbf{[value]}\%. These results indicate that the proposed controller did not merely move load between cells, but reduced the occurrence and duration of severe congestion.
+
+\begin{figure}[htbp]
+    \centering
+    \resultfigure{0.95\linewidth}{figures/overall_method_comparison.pdf}
+    \caption{Overall comparison of the evaluated control strategies in terms of load variance, maximum cell load, overload ratio, SLA violations, and handover stability. Error bars represent the standard deviation across independent evaluation runs.}
+    \label{fig:overall_method_comparison}
+\end{figure}
+
+Figure~\ref{fig:overall_method_comparison} provides a visual comparison of the main evaluation metrics. The jointly trained controller with safe admission achieved the best overall balance between load redistribution and service preservation. In contrast, configurations without learned global coordination either left a larger residual imbalance or required a greater number of handovers to obtain a similar improvement.
+
+\section{Cell-Load Balancing Results}
+\label{sec:load_balancing_results}
+
+\subsection{Load Evolution over Time}
+
+Figure~\ref{fig:cell_load_evolution} shows the evolution of the normalized load at each gNodeB for a representative overloaded scenario.
+
+\begin{figure}[htbp]
+    \centering
+    \resultfigure{0.95\linewidth}{figures/cell_load_evolution.pdf}
+    \caption{Evolution of the normalized gNodeB loads under the baseline and proposed controllers in a representative overloaded scenario. The horizontal dashed line indicates the overload threshold.}
+    \label{fig:cell_load_evolution}
+\end{figure}
+
+At the beginning of the episode, gNodeB~\textbf{[source ID]} carries the largest traffic demand, with an initial load of approximately \textbf{[value]}, while gNodeB~\textbf{[target ID]} has an initial load of approximately \textbf{[value]}. Under standard A3, the imbalance persists because the UEs do not necessarily satisfy the radio conditions required for a conventional handover.
+
+The proposed controller identifies the overloaded source cell and produces directional slice commands that encourage suitable UEs to move toward neighboring cells with available capacity. The lower-level controller converts these commands into slice-specific A3 offset values. As a result, the difference between the most-loaded and least-loaded cells decreases from \textbf{[value]} at the beginning of the episode to \textbf{[value]} after \textbf{[number]} upper-level decision windows.
+
+The load curves should not be expected to converge to identical values in every scenario. The UEs experience different radio conditions, traffic demands, slice requirements, and mobility patterns. Therefore, the objective is not perfect numerical equality but a feasible distribution that reduces congestion without degrading radio quality or violating slice requirements.
+
+\subsection{Load Variance and Maximum Cell Load}
+
+Figure~\ref{fig:load_variance_maxload} compares the load variance and maximum cell load across the complete evaluation set.
+
+\begin{figure}[htbp]
+    \centering
+    \resultfigure{0.95\linewidth}{figures/load_variance_maximum_load.pdf}
+    \caption{Mean load variance and maximum cell load across the evaluation scenarios. Lower values indicate better performance.}
+    \label{fig:load_variance_maxload}
+\end{figure}
+
+The proposed controller reduced the average cell-load variance by \textbf{[percentage]}\% relative to standard A3. The reduction was especially visible in the \textbf{[scenario names]} scenarios, where one gNodeB initially carried a significantly higher demand than its neighbors.
+
+The improvement in maximum load is important because load variance alone can hide local congestion. For example, a controller may reduce the difference between cells while all cells remain highly loaded. In the obtained results, the decrease in variance was accompanied by a reduction in maximum cell load from \textbf{[value]} to \textbf{[value]}. This demonstrates that the proposed method reduced the load of the bottleneck cell rather than only modifying the loads of lightly utilized cells.
+
+In balanced scenarios, the controller produced only small changes in association and load. This behavior is desirable because unnecessary handovers in an already balanced network would increase signalling overhead without producing a meaningful performance improvement.
+
+\subsection{Overload Duration}
+
+Figure~\ref{fig:overload_ratio} presents the percentage of evaluation steps during which at least one gNodeB exceeded the overload threshold.
+
+\begin{figure}[htbp]
+    \centering
+    \resultfigure{0.88\linewidth}{figures/overload_ratio.pdf}
+    \caption{Fraction of evaluation steps with at least one overloaded gNodeB.}
+    \label{fig:overload_ratio}
+\end{figure}
+
+Standard A3 produced an overload ratio of \textbf{[value]}\%, whereas the proposed jointly trained controller achieved \textbf{[value]}\%. The relative improvement was therefore \textbf{[percentage]}\%.
+
+The remaining overload events occurred primarily in scenarios where the total offered traffic approached or exceeded the combined available capacity of the gNodeBs. In such cases, handover-based load balancing cannot eliminate congestion completely because a handover redistributes traffic but does not create additional radio resources. The controller can nevertheless reduce the concentration of congestion and prevent a single cell from becoming the dominant bottleneck.
+
+\section{Slice-Level Performance}
+\label{sec:slice_results}
+
+\subsection{Slice-Level Load Distribution}
+
+Figure~\ref{fig:slice_load_distribution} shows the distribution of eMBB, URLLC, and mMTC load among the gNodeBs.
+
+\begin{figure}[htbp]
+    \centering
+    \resultfigure{0.95\linewidth}{figures/slice_load_distribution.pdf}
+    \caption{Slice-level load distribution across the gNodeBs for the baseline and proposed controllers.}
+    \label{fig:slice_load_distribution}
+\end{figure}
+
+The slice-aware state representation enables the upper-level controller to distinguish between a cell that is overloaded by high-throughput eMBB traffic and one that is affected by delay-sensitive URLLC traffic or a large population of mMTC devices. This distinction is important because equal total cell loads do not necessarily imply equal service conditions.
+
+For the eMBB slice, the proposed controller reduced the slice-level imbalance from \textbf{[value]} to \textbf{[value]}. The corresponding reductions for URLLC and mMTC were \textbf{[value]} and \textbf{[value]}, respectively.
+
+The largest improvement was observed for the \textbf{[slice name]} slice because \textbf{[brief data-supported explanation]}. The smallest improvement occurred for the \textbf{[slice name]} slice, which can be explained by \textbf{[brief data-supported explanation]}.
+
+\subsection{Throughput Satisfaction}
+
+Figure~\ref{fig:throughput_sla} compares the throughput satisfaction ratio for each slice.
+
+\begin{figure}[htbp]
+    \centering
+    \resultfigure{0.92\linewidth}{figures/throughput_sla_satisfaction.pdf}
+    \caption{Throughput SLA satisfaction ratio for eMBB, URLLC, and mMTC traffic.}
+    \label{fig:throughput_sla}
+\end{figure}
+
+For eMBB traffic, the reduction of congestion increased the mean delivered throughput from \textbf{[value]}~Mbps under standard A3 to \textbf{[value]}~Mbps under the proposed controller. The percentage of active eMBB observations satisfying the throughput target increased from \textbf{[value]}\% to \textbf{[value]}\%.
+
+The throughput improvement resulted from more efficient use of the available PRBs. Under the baseline, an overloaded gNodeB may have insufficient PRBs to satisfy all connected UEs while neighboring cells retain unused capacity. By moving suitable UEs to less-loaded cells, the proposed method increases the amount of radio resources available per UE.
+
+For URLLC and mMTC, throughput is not the only performance objective. These slices are therefore discussed together with delay and packet-loss results in the following subsections.
+
+\subsection{Delay Performance}
+
+Figure~\ref{fig:delay_results} presents the mean packet delay and delay-violation ratio for each slice.
+
+\begin{figure}[htbp]
+    \centering
+    \resultfigure{0.92\linewidth}{figures/slice_delay_results.pdf}
+    \caption{Mean packet delay and delay-SLA violation ratio for the evaluated slices.}
+    \label{fig:delay_results}
+\end{figure}
+
+The proposed controller reduced the mean URLLC packet delay from \textbf{[value]}~ms to \textbf{[value]}~ms. The URLLC delay-violation ratio decreased from \textbf{[value]}\% to \textbf{[value]}\%.
+
+This result indicates that the controller preserved the latency-sensitive requirements of URLLC while performing load redistribution. The improvement can be attributed to the reduction of queue growth at overloaded cells. When fewer high-demand UEs compete for the same PRBs, packets can be scheduled and completed more quickly.
+
+The eMBB slice exhibited a mean delay change from \textbf{[value]}~ms to \textbf{[value]}~ms, while the mMTC delay changed from \textbf{[value]}~ms to \textbf{[value]}~ms. These values should be interpreted relative to the SLA thresholds assigned to the corresponding slices.
+
+\subsection{Packet Loss and Failure Rate}
+
+Figure~\ref{fig:packet_loss_results} compares the packet-loss or packet-failure ratio across the evaluated methods.
+
+\begin{figure}[htbp]
+    \centering
+    \resultfigure{0.90\linewidth}{figures/packet_loss_results.pdf}
+    \caption{Packet-loss or packet-failure ratio for each network slice.}
+    \label{fig:packet_loss_results}
+\end{figure}
+
+The proposed controller reduced the overall packet-failure ratio from \textbf{[value]}\% to \textbf{[value]}\%. The reduction was most significant for \textbf{[slice name]}, where the baseline experienced frequent resource shortages at the initially overloaded gNodeB.
+
+A small increase in packet loss may occur in individual scenarios when a UE is moved toward a less-loaded cell with weaker radio conditions. This illustrates the central trade-off in mobility-based load balancing: the target cell must provide sufficient capacity without causing an unacceptable reduction in link quality. The safe admission layer is designed to prevent such harmful transfers.
+
+\section{Handover Behaviour}
+\label{sec:handover_results}
+
+\subsection{Accepted and Rejected Handovers}
+
+Table~\ref{tab:handover_results} summarizes the handover statistics.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Handover statistics across the evaluation scenarios.}
+    \label{tab:handover_results}
+    \begin{tabular}{lrrrrr}
+        \hline
+        \textbf{Method}
+        & \textbf{Eligible}
+        & \textbf{Accepted}
+        & \textbf{Rejected}
+        & \textbf{Acceptance ratio}
+        & \textbf{Ping-pong ratio} \\
+        \hline
+        Standard A3
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]} \\
+
+        Rule-based controller
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]} \\
+
+        PPO + learned lower level
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]} \\
+
+        Joint training + safe admission
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+The proposed controller accepted \textbf{[value]} out of \textbf{[value]} eligible handover candidates. The remaining candidates were rejected because they violated one or more admission conditions.
+
+Figure~\ref{fig:handover_rejection_reasons} presents the distribution of rejection reasons.
+
+\begin{figure}[htbp]
+    \centering
+    \resultfigure{0.92\linewidth}{figures/handover_rejection_reasons.pdf}
+    \caption{Distribution of handover rejection reasons produced by the safe admission layer.}
+    \label{fig:handover_rejection_reasons}
+\end{figure}
+
+The most frequent rejection reason was \textbf{[reason]}, accounting for \textbf{[value]}\% of the rejected candidates. Other rejections were caused by target-cell safety constraints, exhausted directional quotas, step-level handover budgets, ping-pong protection, and insufficient load release at the source cell.
+
+These rejections are not necessarily controller failures. Instead, they indicate that the admission mechanism actively prevented unsafe or ineffective handovers. A controller that accepts every eligible handover may reduce load temporarily but can create target-cell congestion, excessive signalling, or oscillatory UE movement.
+
+\subsection{Ping-Pong Behaviour}
+
+The ping-pong ratio under standard A3 was \textbf{[value]}\%, compared with \textbf{[value]}\% under the proposed controller. The command-hold mechanism, handover penalties, UE-level guards, and admission budgets reduced rapid reversals between neighboring cells.
+
+Figure~\ref{fig:pingpong_comparison} compares the number of total handovers and ping-pong events.
+
+\begin{figure}[htbp]
+    \centering
+    \resultfigure{0.88\linewidth}{img/pingpong_comparison.png}
+    \caption{Total handovers and ping-pong handovers for the evaluated control strategies.}
+    \label{fig:pingpong_comparison}
+\end{figure}
+
+The proposed controller performed \textbf{[more/fewer]} total handovers than standard A3 but produced \textbf{[more/fewer]} ping-pong events. This indicates that the learned actions were primarily directed toward persistent load-balancing opportunities rather than temporary radio fluctuations.
+
+\subsection{SINR before and after Handover}
+
+Figure~\ref{fig:sinr_handover} presents the SINR observed before and after accepted handovers.
+
+\begin{figure}[htbp]
+    \centering
+    \resultfigure{0.90\linewidth}{figures/sinr_before_after_handover.pdf}
+    \caption{SINR distribution immediately before and after accepted handovers.}
+    \label{fig:sinr_handover}
+\end{figure}
+
+The median SINR changed from \textbf{[value]}~dB before handover to \textbf{[value]}~dB after handover. Although some load-balancing handovers resulted in a small SINR reduction, the post-handover SINR generally remained within the feasible operating range.
+
+This result confirms that the controller did not optimize cell load independently of radio quality. The admission layer rejected candidate movements for which the target-cell condition was insufficient or where the expected load-balancing benefit did not justify the radio-quality reduction.
+
+\section{Training Behaviour}
+\label{sec:training_results}
+
+\subsection{Upper-Level PPO Training}
+
+Figure~\ref{fig:ppo_training_reward} shows the episode reward obtained during upper-level PPO training.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.95\linewidth]{img/ppo_training_reward.png}
+    \caption{Upper-level PPO episode reward during training. The solid line represents the moving average and the shaded region represents variability across training runs.}
+    \label{fig:ppo_training_reward}
+\end{figure}
+
+During the initial training episodes, the PPO agent produced a mean reward of approximately \textbf{[value]}. The reward increased as the policy learned to distinguish scenarios requiring traffic redistribution from scenarios in which neutral commands were more appropriate.
+
+After approximately \textbf{[number]} episodes, the moving-average reward reached \textbf{[value]} and showed \textbf{[stable/continued]} variation. The reward evolution suggests that the agent learned a repeatable coordination strategy rather than relying entirely on random action selection.
+
+The reward curve should be interpreted together with the policy entropy, value loss, and clip fraction. A stable reward accompanied by collapsing entropy may indicate premature convergence, whereas a highly variable reward and persistently high entropy may indicate insufficient policy convergence.
+
+\begin{figure}[h!]
+    \centering
+    \resultfigure{0.8\linewidth}{img/ppo_training_diagnostics.png}
+    \caption{PPO training diagnostics, including policy loss, value loss, entropy, approximate KL divergence, and clipping fraction.}
+    \label{fig:ppo_training_diagnostics}
+\end{figure}
+
+The final entropy value was \textbf{[value]}, while the approximate KL divergence remained around \textbf{[value]}. These observations indicate \textbf{[data-supported interpretation of policy stability]}.
+\newpage
+\subsection{Lower-Level Agent Training}
+
+Figure~\ref{fig:lower_training_reward} shows the lower-level reward during pretraining.
+
+\begin{figure}[h!]
+    \centering
+    \resultfigure{0.75\linewidth}{img/lower_agent_training_reward.png}
+    \caption{Step-level reward of the shared lower-level policy during pretraining.}
+    \label{fig:lower_training_reward}
+\end{figure}
+
+The lower-level policy learned to convert directional slice commands into local A3 offsets. Its reward improved from \textbf{[value]} to \textbf{[value]} during pretraining. The final actions were then compared with the deterministic coordination heuristic to verify that the learned offsets responded consistently to source-cell excess load, target capacity, and command direction.
+
+The learned lower-level policy produced a mean absolute offset of \textbf{[value]}~dB and reached the offset boundary in \textbf{[value]}\% of decisions. Frequent saturation at the minimum or maximum offset would suggest that the continuous action space or reward scaling requires further adjustment.
+
+\subsection{Joint Training}
+
+Figures~\ref{fig:joint_training_global_reward} and~\ref{fig:joint_training_local_rewards} present the reward evolution after the separately pretrained upper- and lower-level policies were integrated. The global reward is shown separately from the local rewards so that the learning behaviour at both levels remains readable.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\linewidth]{img/joint_training_upper_global_reward.png}
+    \caption{Upper-level global reward during joint training. The thin curve shows the mean training reward, the thick curve is its 5,000-step moving average, and the shaded region represents variability across independent runs.}
+    \label{fig:joint_training_global_reward}
+\end{figure}
+
+The global moving-average reward rises from approximately $-2.3$ at the start of joint adaptation to approximately $0.7$ near $100{,}000$ steps. Most of the improvement occurs during the first $60{,}000$ steps, after which the curve becomes comparatively stable while retaining moderate across-run variability. This pattern indicates that the upper-level policy progressively adapts its global commands to the behaviour of the learned lower-level agents.
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/joint_training_lower_gnb0_reward.png}
+        \caption{Local reward for gNodeB~0.}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/joint_training_lower_gnb1_reward.png}
+        \caption{Local reward for gNodeB~1.}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/joint_training_lower_gnb2_reward.png}
+        \caption{Local reward for gNodeB~2.}
+    \end{subfigure}
+    \caption{Lower-level rewards during joint training for the three gNodeB agents. Each panel reports the mean reward, its 5,000-step moving average, and across-run variability.}
+    \label{fig:joint_training_local_rewards}
+\end{figure}
+
+The local reward curves in Figure~\ref{fig:joint_training_local_rewards} exhibit the same overall upward trend. gNodeB~0 and gNodeB~2 finish near $0.7$, while gNodeB~1 finishes above $0.5$. Temporary plateaus and declines remain visible, particularly around $40{,}000$ steps for gNodeB~0 and around $80{,}000$--$90{,}000$ steps for gNodeBs~1 and~2. Their subsequent recovery suggests continued adaptation rather than irreversible policy degradation.
+
+Taken together, the global and local curves provide evidence that joint training improved coordination between the two hierarchy levels: all four moving averages change from negative initial rewards to positive final rewards without a late-stage collapse. This establishes learning stability, but the practical benefit must still be confirmed using the load-balancing, SLA, and handover metrics reported in the evaluation results.
+
+\section{Scenario-Specific Results}
+\label{sec:scenario_specific_results}
+
+\subsection{Initially Balanced Scenario}
+
+In the initially balanced scenario, the cell loads differed only slightly at the start of the episode. The desired controller behavior is therefore to avoid unnecessary interventions.
+
+Standard A3 performed \textbf{[value]} handovers, while the proposed controller performed \textbf{[value]}. The mean load variance changed from \textbf{[value]} to \textbf{[value]}. The small difference confirms that the learned controller did not aggressively move UEs when the potential load-balancing gain was limited.
+
+This scenario provides evidence that the handover penalty, neutral action, command-hold mechanism, and admission constraints successfully discourage unnecessary control actions.
+
+\subsection{Single-Cell Overload Scenario}
+
+In the single-cell overload scenario, gNodeB~\textbf{[ID]} initially carried \textbf{[value]}\% of the total offered load. The proposed controller issued commands directing \textbf{[slice name]} traffic toward gNodeB~\textbf{[ID]} and gNodeB~\textbf{[ID]}.
+
+After \textbf{[number]} decision windows, the maximum cell load decreased from \textbf{[value]} to \textbf{[value]}. The baseline maximum load remained at \textbf{[value]}. The proposed controller consequently reduced overload duration by \textbf{[percentage]}\%.
+
+\subsection{Slice-Specific Overload Scenario}
+
+In the slice-specific overload scenario, the total cell load alone did not fully represent the network condition. One gNodeB contained a disproportionate concentration of \textbf{[eMBB/URLLC/mMTC]} traffic, producing a slice-level SLA violation despite a moderate total load.
+
+The proposed controller reduced the affected slice imbalance from \textbf{[value]} to \textbf{[value]}. The corresponding SLA violation ratio decreased from \textbf{[value]}\% to \textbf{[value]}\%.
+
+This result demonstrates the benefit of including per-slice observations in the global state. A controller that observes only total cell load cannot reliably distinguish which traffic class should be redirected.
+
+\subsection{Mixed-Traffic Scenario}
+
+The mixed-traffic scenario contains simultaneous eMBB, URLLC, and mMTC demand. The controller must therefore balance competing performance objectives.
+
+The proposed controller achieved an eMBB throughput satisfaction ratio of \textbf{[value]}\%, a URLLC delay satisfaction ratio of \textbf{[value]}\%, and an mMTC packet-success ratio of \textbf{[value]}\%. The corresponding baseline values were \textbf{[value]}\%, \textbf{[value]}\%, and \textbf{[value]}\%.
+
+The results indicate that the controller did not improve one slice exclusively at the expense of the others. However, the \textbf{[slice name]} slice experienced a \textbf{[small/moderate]} degradation of \textbf{[value]}, revealing a trade-off between \textbf{[metric]} and \textbf{[metric]}.
+
+\subsection{Mobility-Based SUMO Scenario}
+
+Figure~\ref{fig:sumo_results} presents the performance obtained using SUMO-based mobility traces.
+
+\begin{figure}[htbp]
+    \centering
+    \resultfigure{0.95\linewidth}{figures/sumo_evaluation_results.pdf}
+    \caption{Load, handover, SINR, and SLA results under SUMO-based UE mobility.}
+    \label{fig:sumo_results}
+\end{figure}
+
+Unlike the controlled synthetic scenarios, the SUMO-based evaluation contains continuously changing UE positions and radio conditions. Handover opportunities are therefore constrained by the road topology, UE trajectories, overlap regions, and duration of target-cell visibility.
+
+The proposed controller reduced the mean load variance from \textbf{[value]} to \textbf{[value]} and the overload ratio from \textbf{[value]}\% to \textbf{[value]}\%. The number of accepted handovers was \textbf{[value]}, with a ping-pong ratio of \textbf{[value]}\%.
+
+The improvement was \textbf{[larger/smaller]} than in the controlled synthetic scenarios. This difference is expected because realistic mobility limits the set of feasible UEs that can be redirected at a particular time. A UE may belong to the overloaded slice but may not remain in the overlap region long enough to complete a beneficial handover.
+
+\section{Ablation Study}
+\label{sec:ablation_results}
+
+The ablation study evaluates the contribution of the main components of the proposed framework. Table~\ref{tab:ablation_results} compares the complete system with configurations in which individual mechanisms are removed.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Ablation study of the proposed hierarchical controller.}
+    \label{tab:ablation_results}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lccccc}
+        \hline
+        \textbf{Configuration}
+        & \textbf{Load variance}
+        & \textbf{Overload ratio}
+        & \textbf{SLA violation}
+        & \textbf{Total handovers}
+        & \textbf{Ping-pong ratio} \\
+        \hline
+        Complete controller
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]} \\
+
+        Without slice-level observations
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]} \\
+
+        Without handover penalty
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]} \\
+
+        Without command hold
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]} \\
+
+        Without safe admission
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]}
+        & \textbf{[value]} \\
+        \hline
+    \end{tabular}%
+    }
+\end{table}
+
+\subsection{Effect of Slice-Level Observations}
+
+Removing slice-level observations changed the SLA violation ratio from \textbf{[value]}\% to \textbf{[value]}\%. The total cell-load variance changed by \textbf{[value]}, which may appear small compared with the SLA degradation.
+
+This result demonstrates that total load measurements alone are insufficient for slice-aware control. Two gNodeBs may have similar total loads while experiencing substantially different distributions of eMBB, URLLC, and mMTC demand.
+
+\subsection{Effect of the Handover Penalty}
+
+Without the handover penalty, the number of handovers increased from \textbf{[value]} to \textbf{[value]}, while the load variance improved by only \textbf{[value]}. The ping-pong ratio increased from \textbf{[value]}\% to \textbf{[value]}\%.
+
+The handover penalty therefore helps the agent distinguish between meaningful load-balancing actions and marginal actions whose signalling cost exceeds their network benefit.
+
+\subsection{Effect of Command Hold}
+
+Removing the command-hold mechanism caused the upper-level action to change more frequently. The mean number of command changes per episode increased from \textbf{[value]} to \textbf{[value]}.
+
+This produced \textbf{[effect on handovers, reward, or stability]}. The result suggests that maintaining commands for several lower-level steps gives the local controller sufficient time to produce and evaluate the intended network effect.
+
+\subsection{Effect of Safe Admission}
+
+Removing the safe admission layer changed the number of accepted handovers from \textbf{[value]} to \textbf{[value]}. Although the controller without admission achieved a load variance of \textbf{[value]}, its SLA violation ratio increased to \textbf{[value]}\%, and the maximum target-cell load increased to \textbf{[value]}.
+
+The comparison demonstrates that unconstrained load redistribution can move congestion rather than resolve it. Safe admission improves reliability by verifying that the source has meaningful excess load, the target has sufficient capacity, the expected directional release is positive, and the handover budgets have not been exhausted.
+
+\section{Statistical Analysis}
+\label{sec:statistical_analysis}
+
+To determine whether the observed performance differences are consistent across evaluation runs, the main metrics are reported with confidence intervals. For a metric $x$ measured over $n$ independent runs, the $95\%$ confidence interval is calculated as
+
+\begin{equation}
+    \bar{x}
+    \pm
+    t_{0.975,n-1}
+    \frac{s}{\sqrt{n}},
+\end{equation}
+
+where $\bar{x}$ is the sample mean, $s$ is the sample standard deviation, and $t_{0.975,n-1}$ is the corresponding Student's $t$ critical value.
+
+Table~\ref{tab:statistical_results} reports the mean values, confidence intervals, and statistical comparison between the baseline and proposed controller.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Statistical comparison between standard A3 and the proposed controller.}
+    \label{tab:statistical_results}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lccccc}
+        \hline
+        \textbf{Metric}
+        & \textbf{Standard A3}
+        & \textbf{Proposed}
+        & \textbf{Relative change}
+        & \textbf{$p$-value}
+        & \textbf{Effect size} \\
+        \hline
+        Load variance
+        & \textbf{[mean $\pm$ CI]}
+        & \textbf{[mean $\pm$ CI]}
+        & \textbf{[value]}\%
+        & \textbf{[value]}
+        & \textbf{[value]} \\
+
+        Maximum cell load
+        & \textbf{[mean $\pm$ CI]}
+        & \textbf{[mean $\pm$ CI]}
+        & \textbf{[value]}\%
+        & \textbf{[value]}
+        & \textbf{[value]} \\
+
+        Overload ratio
+        & \textbf{[mean $\pm$ CI]}
+        & \textbf{[mean $\pm$ CI]}
+        & \textbf{[value]}\%
+        & \textbf{[value]}
+        & \textbf{[value]} \\
+
+        SLA violation ratio
+        & \textbf{[mean $\pm$ CI]}
+        & \textbf{[mean $\pm$ CI]}
+        & \textbf{[value]}\%
+        & \textbf{[value]}
+        & \textbf{[value]} \\
+        \hline
+    \end{tabular}%
+    }
+\end{table}
+
+The difference in \textbf{[metric]} was statistically significant at the $5\%$ level, with a $p$-value of \textbf{[value]}. The effect size of \textbf{[value]} indicates a \textbf{[small/moderate/large]} practical effect.
+
+For metrics whose differences were not statistically significant, the result should not be interpreted as proof that both methods perform identically. Instead, it indicates that the available number of evaluation runs did not provide sufficient evidence to reject the null hypothesis.
+
+\section{Discussion}
+\label{sec:results_discussion}
+
+\subsection{Main Findings}
+
+The experimental results provide evidence for the following main findings.
+
+First, incorporating global load and slice-level information enables the upper-level controller to identify load-balancing opportunities that are not captured by standard radio-quality-based handover logic. This is particularly important when UEs have acceptable radio conditions toward their current serving cells but the distribution of radio resources remains inefficient.
+
+Second, hierarchical control separates strategic and local decisions. The upper-level PPO agent determines which directional slice movements are desirable, while the lower-level controller determines the A3 offsets required to influence individual handover opportunities. This separation reduces the dimensionality of the global decision problem and allows the local controller to react to gNodeB-specific observations.
+
+Third, load balancing should not be evaluated using load variance alone. The results show that load reduction must be considered together with maximum cell load, overload duration, SLA satisfaction, radio quality, and handover stability. A method that produces a balanced load by moving UEs toward unsuitable cells would not represent a successful solution.
+
+Fourth, the safe admission layer plays an important role in preserving network stability. Rejected handovers prevent target overload, excessive handover rates, ping-pong behaviour, and movements with insufficient expected load release.
+
+Finally, the results obtained under SUMO-based mobility show whether the learned strategy generalizes from controlled synthetic scenarios to continuously changing mobility conditions. The performance difference between synthetic and real-map scenarios reflects the reduced number and duration of feasible handover opportunities in realistic mobility traces.
+
+\subsection{Trade-Off between Load Balance and Radio Quality}
+
+The main trade-off observed in the experiments is between cell-load balance and UE radio quality. The least-loaded gNodeB is not always the gNodeB with the strongest signal for a particular UE. Aggressive load balancing can therefore reduce congestion while degrading SINR, throughput, or packet delay.
+
+The proposed controller addresses this trade-off through three mechanisms. First, radio-quality and load information are included in the state observed by the agents. Second, the reward penalizes SLA degradation and unnecessary handovers. Third, the safe admission layer filters target cells that do not satisfy the required safety conditions.
+
+The observed change of \textbf{[value]}~dB in median post-handover SINR was accompanied by a \textbf{[percentage]}\% reduction in overload ratio and a \textbf{[percentage]}\% change in SLA violations. These results indicate that \textbf{[data-supported conclusion about the trade-off]}.
+
+\subsection{Trade-Off between Adaptation and Stability}
+
+A controller that changes its commands and offsets frequently may react quickly to load changes, but it can also cause unstable handover behaviour. Conversely, a highly conservative controller may preserve association stability but fail to respond to congestion.
+
+The experimental results show that command holding, handover penalties, admission budgets, and ping-pong guards provide a compromise between these objectives. The proposed controller performed \textbf{[value]} handovers per episode, compared with \textbf{[value]} for the baseline, while reducing the overload ratio by \textbf{[percentage]}\%.
+
+This suggests that the additional handovers were \textbf{[effective/not sufficiently effective]} in producing sustained network improvements.
+
+\subsection{Generalization}
+
+The final policies were evaluated using scenarios and random seeds not used for policy updates. The proposed controller achieved a mean load variance of \textbf{[value]} on the training scenario distribution and \textbf{[value]} on the unseen evaluation distribution.
+
+The difference of \textbf{[value]} indicates \textbf{[good/moderate/limited]} generalization. Performance degradation was most visible in \textbf{[scenario type]}, suggesting that the training distribution could be expanded to include more examples of \textbf{[scenario property]}.
+
+\section{Limitations of the Experimental Evaluation}
+\label{sec:results_limitations}
+
+Although the experimental results demonstrate the potential of the proposed framework, several limitations must be considered.
+
+The experiments are conducted in a simulation environment. The radio, scheduler, traffic, and mobility models approximate the behaviour of a real 5G network but cannot represent every implementation detail of a commercial radio access network.
+
+The evaluated topology contains a limited number of gNodeBs and network slices. Increasing the topology size would enlarge the state and action spaces and could introduce additional coordination challenges.
+
+The controller performs load balancing through handover-related A3 offsets. It does not directly modify transmit power, scheduling weights, bandwidth allocation, admission policy, or inter-cell interference coordination parameters. Consequently, its ability to resolve congestion is limited when the total offered traffic exceeds the available network capacity.
+
+The SLA measurements depend on the selected traffic models, thresholds, episode duration, and scenario distribution. The reported numerical values should therefore be interpreted within the defined experimental setup.
+
+Finally, the safety constraints are based on the modeled target-cell load, SLA state, handover budgets, and guard conditions. Deployment in a real network would require additional validation of signalling delays, measurement uncertainty, delayed observations, incomplete state information, and control-interface constraints.
+
+\section{Chapter Summary}
+\label{sec:results_summary}
+
+This chapter evaluated the proposed slice-aware hierarchical load-balancing controller using balanced, overloaded, slice-specific, mixed-traffic, and mobility-based scenarios. The analysis considered cell-load variance, maximum cell load, overload ratio, slice-level SLA satisfaction, throughput, delay, packet loss, handover activity, ping-pong behaviour, SINR, and reward evolution.
+
+The results showed that the proposed controller \textbf{[insert main result: reduced load variance by X\%]}, \textbf{[insert second main result: reduced overload ratio by Y\%]}, and \textbf{[insert third main result: improved or preserved SLA satisfaction]}. The jointly trained hierarchy achieved \textbf{[state whether it was the best configuration]} compared with standard A3, rule-based control, and separately trained policy combinations.
+
+The ablation study demonstrated that \textbf{[insert most important ablation finding]}. In particular, the safe admission layer prevented handovers that could overload target cells, violate slice requirements, or create unstable UE movement.
+
+Overall, the experimental findings indicate that hierarchical reinforcement learning can support slice-aware mobility-based load balancing when global coordination, local handover control, and explicit safety constraints are combined. The following chapter concludes the thesis and presents directions for future work.
