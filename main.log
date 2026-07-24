@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.7.11)  22 JUL 2026 13:32
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.7.11)  23 JUL 2026 13:37
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1110,12 +1110,12 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 14.
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-<img/EPT_log.png, id=630, 322.95656pt x 306.39468pt>
+<img/EPT_log.png, id=642, 322.95656pt x 306.39468pt>
 File: img/EPT_log.png Graphic file (type png)
 <use img/EPT_log.png>
 Package pdftex.def Info: img/EPT_log.png  used on input line 18.
 (pdftex.def)             Requested size: 79.6678pt x 75.57928pt.
-<img/thd.png, id=632, 2551.5325pt x 554.07pt>
+<img/thd.png, id=644, 2551.5325pt x 554.07pt>
 File: img/thd.png Graphic file (type png)
 <use img/thd.png>
 Package pdftex.def Info: img/thd.png  used on input line 75.
@@ -1250,35 +1250,35 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 [7] (./main.lof
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\beginL' on input line 46.
+(hyperref)                removing `\beginL' on input line 44.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 46.
+(hyperref)                removing `\<def>-command' on input line 44.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\encodingdefault' on input line 46.
+(hyperref)                removing `\encodingdefault' on input line 44.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\endL' on input line 46.
+(hyperref)                removing `\endL' on input line 44.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\beginL' on input line 46.
+(hyperref)                removing `\beginL' on input line 44.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\<def>-command' on input line 46.
+(hyperref)                removing `\<def>-command' on input line 44.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\encodingdefault' on input line 46.
+(hyperref)                removing `\encodingdefault' on input line 44.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\endL' on input line 46.
+(hyperref)                removing `\endL' on input line 44.
 
 [8
 
@@ -1477,7 +1477,7 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\endL' on input line 2.
 
-<img/gnodeb.png, id=1011, 1541.76pt x 1027.84pt>
+<img/gnodeb.png, id=1025, 1541.76pt x 1027.84pt>
 File: img/gnodeb.png Graphic file (type png)
 <use img/gnodeb.png>
 Package pdftex.def Info: img/gnodeb.png  used on input line 40.
@@ -1525,7 +1525,7 @@ l.45 \newpage
               [5
 
 ]
-<img/prb.png, id=1023, 1541.76pt x 1027.84pt>
+<img/prb.png, id=1037, 1541.76pt x 1027.84pt>
 File: img/prb.png Graphic file (type png)
 <use img/prb.png>
 Package pdftex.def Info: img/prb.png  used on input line 64.
@@ -1688,7 +1688,7 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `\endL' on input line 215.
 
 [9]
-<img/RL.png, id=1057, 1413.28pt x 770.88pt>
+<img/RL.png, id=1071, 1413.28pt x 770.88pt>
 File: img/RL.png Graphic file (type png)
 <use img/RL.png>
 Package pdftex.def Info: img/RL.png  used on input line 262.
@@ -1829,7 +1829,7 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `\endL' on input line 468.
 
 [13]
-<img/HRL.png, id=1093, 1407.2575pt x 1126.2075pt>
+<img/HRL.png, id=1108, 1407.2575pt x 1126.2075pt>
 File: img/HRL.png Graphic file (type png)
 <use img/HRL.png>
 Package pdftex.def Info: img/HRL.png  used on input line 477.
@@ -2066,22 +2066,22 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `\endL' on input line 153.
 
 [18]
-<img/sumo_mobility_paths_handover.png, id=1123, 1193.45876pt x 968.61874pt>
+<img/sumo_mobility_paths_handover.png, id=1137, 1193.45876pt x 968.61874pt>
 File: img/sumo_mobility_paths_handover.png Graphic file (type png)
 <use img/sumo_mobility_paths_handover.png>
 Package pdftex.def Info: img/sumo_mobility_paths_handover.png  used on input line 199.
 (pdftex.def)             Requested size: 239.001pt x 193.97157pt.
-<img/sumo_spatial_sinr_map.png, id=1124, 1181.41376pt x 948.54375pt>
+<img/sumo_spatial_sinr_map.png, id=1138, 1181.41376pt x 948.54375pt>
 File: img/sumo_spatial_sinr_map.png Graphic file (type png)
 <use img/sumo_spatial_sinr_map.png>
 Package pdftex.def Info: img/sumo_spatial_sinr_map.png  used on input line 206.
 (pdftex.def)             Requested size: 239.001pt x 191.8909pt.
-<img/sumo_city_map_example_1.png, id=1125, 1720.4275pt x 995.72pt>
+<img/sumo_city_map_example_1.png, id=1139, 1720.4275pt x 995.72pt>
 File: img/sumo_city_map_example_1.png Graphic file (type png)
 <use img/sumo_city_map_example_1.png>
 Package pdftex.def Info: img/sumo_city_map_example_1.png  used on input line 218.
 (pdftex.def)             Requested size: 239.001pt x 138.3211pt.
-<img/sumo_city_map_example_2.png, id=1126, 1569.865pt x 996.72375pt>
+<img/sumo_city_map_example_2.png, id=1140, 1569.865pt x 996.72375pt>
 File: img/sumo_city_map_example_2.png Graphic file (type png)
 <use img/sumo_city_map_example_2.png>
 Package pdftex.def Info: img/sumo_city_map_example_2.png  used on input line 225.
@@ -2251,7 +2251,7 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `\endL' on input line 463.
 
 [22]
-<img/a3_offset_interpretation.png, id=1184, 1522.68875pt x 851.18pt>
+<img/a3_offset_interpretation.png, id=1198, 1522.68875pt x 851.18pt>
 File: img/a3_offset_interpretation.png Graphic file (type png)
 <use img/a3_offset_interpretation.png>
 Package pdftex.def Info: img/a3_offset_interpretation.png  used on input line 487.
@@ -2356,22 +2356,22 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `\endL' on input line 643.
 
 [25]
-<img/paper_style_topology.png, id=1214, 1093.08376pt x 348.30125pt>
+<img/paper_style_topology.png, id=1228, 1093.08376pt x 348.30125pt>
 File: img/paper_style_topology.png Graphic file (type png)
 <use img/paper_style_topology.png>
 Package pdftex.def Info: img/paper_style_topology.png  used on input line 652.
 (pdftex.def)             Requested size: 239.001pt x 76.1535pt.
-<img/jain_balance_topology.png, id=1215, 1696.3375pt x 643.40375pt>
+<img/jain_balance_topology.png, id=1229, 1696.3375pt x 643.40375pt>
 File: img/jain_balance_topology.png Graphic file (type png)
 <use img/jain_balance_topology.png>
 Package pdftex.def Info: img/jain_balance_topology.png  used on input line 659.
 (pdftex.def)             Requested size: 239.001pt x 90.64532pt.
-<img/interference_zone.png, id=1216, 786.94pt x 680.5425pt>
+<img/interference_zone.png, id=1230, 786.94pt x 680.5425pt>
 File: img/interference_zone.png Graphic file (type png)
 <use img/interference_zone.png>
 Package pdftex.def Info: img/interference_zone.png  used on input line 680.
 (pdftex.def)             Requested size: 248.96161pt x 215.29622pt.
-<img/interference_heatmap.png, id=1217, 663.47874pt x 649.42625pt>
+<img/interference_heatmap.png, id=1231, 663.47874pt x 649.42625pt>
 File: img/interference_heatmap.png Graphic file (type png)
 <use img/interference_heatmap.png>
 Package pdftex.def Info: img/interference_heatmap.png  used on input line 687.
@@ -2410,12 +2410,12 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `\endL' on input line 701.
 
 [26 <./img/paper_style_topology.png (PNG copy)> <./img/jain_balance_topology.png> <./img/interference_zone.png> <./img/interference_heatmap.png>]
-<img/handover_risk_map.png, id=1226, 792.9625pt x 671.50874pt>
+<img/handover_risk_map.png, id=1240, 792.9625pt x 671.50874pt>
 File: img/handover_risk_map.png Graphic file (type png)
 <use img/handover_risk_map.png>
 Package pdftex.def Info: img/handover_risk_map.png  used on input line 704.
 (pdftex.def)             Requested size: 248.96161pt x 210.82962pt.
-<img/ue_mobility_handover.png, id=1228, 1775.63374pt x 944.52875pt>
+<img/ue_mobility_handover.png, id=1242, 1775.63374pt x 944.52875pt>
 File: img/ue_mobility_handover.png Graphic file (type png)
 <use img/ue_mobility_handover.png>
 Package pdftex.def Info: img/ue_mobility_handover.png  used on input line 719.
@@ -2424,7 +2424,7 @@ Package pdftex.def Info: img/ue_mobility_handover.png  used on input line 719.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-<img/ue_sinr_throughput_delay.png, id=1230, 1224.575pt x 1007.765pt>
+<img/ue_sinr_throughput_delay.png, id=1244, 1224.575pt x 1007.765pt>
 File: img/ue_sinr_throughput_delay.png Graphic file (type png)
 <use img/ue_sinr_throughput_delay.png>
 Package pdftex.def Info: img/ue_sinr_throughput_delay.png  used on input line 734.
@@ -2432,7 +2432,7 @@ Package pdftex.def Info: img/ue_sinr_throughput_delay.png  used on input line 73
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-<img/sinr_load_queue_handover.png, id=1232, 1648.1575pt x 495.8525pt>
+<img/sinr_load_queue_handover.png, id=1246, 1648.1575pt x 495.8525pt>
 File: img/sinr_load_queue_handover.png Graphic file (type png)
 <use img/sinr_load_queue_handover.png>
 Package pdftex.def Info: img/sinr_load_queue_handover.png  used on input line 745.
@@ -2473,7 +2473,7 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `\endL' on input line 755.
 
 [27 <./img/handover_risk_map.png>]
-<img/safe_load_redistribution.png, id=1239, 1698.345pt x 1132.23pt>
+<img/safe_load_redistribution.png, id=1253, 1698.345pt x 1132.23pt>
 File: img/safe_load_redistribution.png Graphic file (type png)
 <use img/safe_load_redistribution.png>
 Package pdftex.def Info: img/safe_load_redistribution.png  used on input line 758.
@@ -2959,7 +2959,7 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `\endL' on input line 918.
 
 [32]
-<img/archi.png, id=1292, 703.72913pt x 448.52568pt>
+<img/archi.png, id=1306, 703.72913pt x 448.52568pt>
 File: img/archi.png Graphic file (type png)
 <use img/archi.png>
 Package pdftex.def Info: img/archi.png  used on input line 921.
@@ -3039,7 +3039,7 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 
 [34]
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on input line 1131.
-<img/upper_train_setup.png, id=1322, 1527.7075pt x 647.41875pt>
+<img/upper_train_setup.png, id=1336, 1527.7075pt x 647.41875pt>
 File: img/upper_train_setup.png Graphic file (type png)
 <use img/upper_train_setup.png>
 Package pdftex.def Info: img/upper_train_setup.png  used on input line 1170.
@@ -3147,7 +3147,7 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `\endL' on input line 1405.
 
 [37]
-<img/lower_train_setup.png, id=1365, 1236.62pt x 1326.9575pt>
+<img/lower_train_setup.png, id=1379, 1236.62pt x 1326.9575pt>
 File: img/lower_train_setup.png Graphic file (type png)
 <use img/lower_train_setup.png>
 Package pdftex.def Info: img/lower_train_setup.png  used on input line 1416.
@@ -3514,652 +3514,856 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 ]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\beginL' on input line 213.
+(hyperref)                removing `\beginL' on input line 147.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 213.
+(hyperref)                removing `\<def>-command' on input line 147.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\encodingdefault' on input line 213.
+(hyperref)                removing `\encodingdefault' on input line 147.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\endL' on input line 213.
+(hyperref)                removing `\endL' on input line 147.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\beginL' on input line 213.
+(hyperref)                removing `\beginL' on input line 147.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\<def>-command' on input line 213.
+(hyperref)                removing `\<def>-command' on input line 147.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\encodingdefault' on input line 213.
+(hyperref)                removing `\encodingdefault' on input line 147.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\endL' on input line 213.
+(hyperref)                removing `\endL' on input line 147.
 
 [46]
-
-LaTeX Font Warning: Font shape `T1/artimes/b/n' undefined
-(Font)              using `T1/artimes/m/n' instead on input line 235.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\beginL' on input line 261.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 261.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\encodingdefault' on input line 261.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\endL' on input line 261.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\beginL' on input line 261.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\<def>-command' on input line 261.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\encodingdefault' on input line 261.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\endL' on input line 261.
-
-[47]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\beginL' on input line 283.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 283.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\encodingdefault' on input line 283.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\endL' on input line 283.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\beginL' on input line 283.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\<def>-command' on input line 283.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\encodingdefault' on input line 283.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\endL' on input line 283.
-
-[48]
-<img/output(6).png, id=1442, 925.056pt x 848.4498pt>
-File: img/output(6).png Graphic file (type png)
-<use img/output(6).png>
-Package pdftex.def Info: img/output(6).png  used on input line 310.
-(pdftex.def)             Requested size: 497.92778pt x 456.69313pt.
-<img/output(4).png, id=1446, 729.2043pt x 426.393pt>
-File: img/output(4).png Graphic file (type png)
-<use img/output(4).png>
-Package pdftex.def Info: img/output(4).png  used on input line 326.
-(pdftex.def)             Requested size: 468.04903pt x 273.69084pt.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\beginL' on input line 332.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 332.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\encodingdefault' on input line 332.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\endL' on input line 332.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\beginL' on input line 332.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\<def>-command' on input line 332.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\encodingdefault' on input line 332.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\endL' on input line 332.
-
-[49]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\beginL' on input line 332.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 332.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\encodingdefault' on input line 332.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\endL' on input line 332.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\beginL' on input line 332.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\<def>-command' on input line 332.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\encodingdefault' on input line 332.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\endL' on input line 332.
-
-[50 <./img/output(6).png>]
-<img/upper_agent_bias_varied_neutral_values.png, id=1459, 831.105pt x 491.436pt>
-File: img/upper_agent_bias_varied_neutral_values.png Graphic file (type png)
-<use img/upper_agent_bias_varied_neutral_values.png>
-Package pdftex.def Info: img/upper_agent_bias_varied_neutral_values.png  used on input line 335.
-(pdftex.def)             Requested size: 497.91862pt x 294.42145pt.
-<img/lower_agent_offsets_final_clean.png, id=1460, 831.105pt x 491.436pt>
-File: img/lower_agent_offsets_final_clean.png Graphic file (type png)
-<use img/lower_agent_offsets_final_clean.png>
-Package pdftex.def Info: img/lower_agent_offsets_final_clean.png  used on input line 342.
-(pdftex.def)             Requested size: 497.91862pt x 294.42145pt.
+<img/overall_method_comparison.png, id=1442, 639.8304pt x 337.26pt>
+File: img/overall_method_comparison.png Graphic file (type png)
+<use img/overall_method_comparison.png>
+Package pdftex.def Info: img/overall_method_comparison.png  used on input line 176.
+(pdftex.def)             Requested size: 348.54472pt x 183.72328pt.
+<img/conserved_load_evolution_gnb1_overloaded.png, id=1444, 824.42003pt x 356.83313pt>
+File: img/conserved_load_evolution_gnb1_overloaded.png Graphic file (type png)
+<use img/conserved_load_evolution_gnb1_overloaded.png>
+Package pdftex.def Info: img/conserved_load_evolution_gnb1_overloaded.png  used on input line 196.
+(pdftex.def)             Requested size: 246.46956pt x 106.68051pt.
+<img/conserved_load_evolution_two_gnodebs_overloaded.png, id=1445, 824.42003pt x 356.83313pt>
+File: img/conserved_load_evolution_two_gnodebs_overloaded.png Graphic file (type png)
+<use img/conserved_load_evolution_two_gnodebs_overloaded.png>
+Package pdftex.def Info: img/conserved_load_evolution_two_gnodebs_overloaded.png  used on input line 202.
+(pdftex.def)             Requested size: 246.46956pt x 106.68051pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\beginL' on input line 348.
+(hyperref)                removing `\beginL' on input line 211.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 348.
+(hyperref)                removing `\<def>-command' on input line 211.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\encodingdefault' on input line 348.
+(hyperref)                removing `\encodingdefault' on input line 211.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\endL' on input line 348.
+(hyperref)                removing `\endL' on input line 211.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\beginL' on input line 348.
+(hyperref)                removing `\beginL' on input line 211.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\<def>-command' on input line 348.
+(hyperref)                removing `\<def>-command' on input line 211.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\encodingdefault' on input line 348.
+(hyperref)                removing `\encodingdefault' on input line 211.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\endL' on input line 348.
+(hyperref)                removing `\endL' on input line 211.
+
+[47 <./img/overall_method_comparison.png>]
+<img/output(6).png, id=1455, 925.056pt x 848.4498pt>
+File: img/output(6).png Graphic file (type png)
+<use img/output(6).png>
+Package pdftex.def Info: img/output(6).png  used on input line 242.
+(pdftex.def)             Requested size: 497.92778pt x 456.69313pt.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\beginL' on input line 245.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<def>-command' on input line 245.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\encodingdefault' on input line 245.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\endL' on input line 245.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\beginL' on input line 245.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\<def>-command' on input line 245.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\encodingdefault' on input line 245.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\endL' on input line 245.
+
+[48 <./img/conserved_load_evolution_gnb1_overloaded.png> <./img/conserved_load_evolution_two_gnodebs_overloaded.png>]
+<img/output(4).png, id=1467, 729.2043pt x 426.393pt>
+File: img/output(4).png Graphic file (type png)
+<use img/output(4).png>
+Package pdftex.def Info: img/output(4).png  used on input line 258.
+(pdftex.def)             Requested size: 468.04903pt x 273.69084pt.
+<img/upper_agent_bias_varied_neutral_values.png, id=1470, 831.105pt x 491.436pt>
+File: img/upper_agent_bias_varied_neutral_values.png Graphic file (type png)
+<use img/upper_agent_bias_varied_neutral_values.png>
+Package pdftex.def Info: img/upper_agent_bias_varied_neutral_values.png  used on input line 267.
+(pdftex.def)             Requested size: 497.91862pt x 294.42145pt.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+<img/lower_agent_offsets_final_clean.png, id=1471, 831.105pt x 491.436pt>
+File: img/lower_agent_offsets_final_clean.png Graphic file (type png)
+<use img/lower_agent_offsets_final_clean.png>
+Package pdftex.def Info: img/lower_agent_offsets_final_clean.png  used on input line 274.
+(pdftex.def)             Requested size: 497.91862pt x 294.42145pt.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+<figures/packet_loss_results.pdf, id=1475, 458.0603pt x 198.2326pt>
+File: figures/packet_loss_results.pdf Graphic file (type pdf)
+<use figures/packet_loss_results.pdf>
+Package pdftex.def Info: figures/packet_loss_results.pdf  used on input line 321.
+(pdftex.def)             Requested size: 448.12785pt x 193.946pt.
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\beginL' on input line 324.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<def>-command' on input line 324.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\encodingdefault' on input line 324.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\endL' on input line 324.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\beginL' on input line 324.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\<def>-command' on input line 324.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\encodingdefault' on input line 324.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\endL' on input line 324.
+
+[49]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\beginL' on input line 324.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<def>-command' on input line 324.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\encodingdefault' on input line 324.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\endL' on input line 324.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\beginL' on input line 324.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\<def>-command' on input line 324.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\encodingdefault' on input line 324.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\endL' on input line 324.
+
+[50 <./img/output(6).png>]
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\beginL' on input line 327.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<def>-command' on input line 327.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\encodingdefault' on input line 327.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\endL' on input line 327.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\beginL' on input line 327.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\<def>-command' on input line 327.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\encodingdefault' on input line 327.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\endL' on input line 327.
 
 [51 <./img/output(4).png> <./img/upper_agent_bias_varied_neutral_values.png>]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\beginL' on input line 363.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 363.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\encodingdefault' on input line 363.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\endL' on input line 363.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\beginL' on input line 363.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\<def>-command' on input line 363.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\encodingdefault' on input line 363.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\endL' on input line 363.
-
-[52 <./img/lower_agent_offsets_final_clean.png>]
-Overfull \hbox (2.89568pt too wide) in paragraph at lines 409--447
+Overfull \hbox (2.89568pt too wide) in paragraph at lines 341--379
  [][] 
  []
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\beginL' on input line 447.
+(hyperref)                removing `\beginL' on input line 390.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 447.
+(hyperref)                removing `\<def>-command' on input line 390.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\encodingdefault' on input line 447.
+(hyperref)                removing `\encodingdefault' on input line 390.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\endL' on input line 447.
+(hyperref)                removing `\endL' on input line 390.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\beginL' on input line 447.
+(hyperref)                removing `\beginL' on input line 390.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\<def>-command' on input line 447.
+(hyperref)                removing `\<def>-command' on input line 390.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\encodingdefault' on input line 447.
+(hyperref)                removing `\encodingdefault' on input line 390.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\endL' on input line 447.
+(hyperref)                removing `\endL' on input line 390.
 
-[53]
-<img/pingpong_comparison.png, id=1482, 1613.02625pt x 982.67125pt>
+[52 <./img/lower_agent_offsets_final_clean.png>]
+<img/pingpong_comparison.png, id=1501, 1613.02625pt x 982.67125pt>
 File: img/pingpong_comparison.png Graphic file (type png)
 <use img/pingpong_comparison.png>
-Package pdftex.def Info: img/pingpong_comparison.png  used on input line 472.
+Package pdftex.def Info: img/pingpong_comparison.png  used on input line 404.
 (pdftex.def)             Requested size: 438.17485pt x 266.92917pt.
 
-Overfull \hbox (5.02707pt too wide) in paragraph at lines 477--478
-[]\T1/artimes/b/n/10 The pro-posed con-troller per-formed \T1/cmr/bx/n/10 [more/fewer] \T1/artimes/b/n/10 to-tal han-dovers than stan-dard A3 but pro-duced \T1/cmr/bx/n/10 [more/fewer]
+Overfull \hbox (5.02707pt too wide) in paragraph at lines 409--410
+[]\T1/artimes/m/n/10 The pro-posed con-troller per-formed \T1/cmr/bx/n/10 [more/fewer] \T1/artimes/m/n/10 to-tal han-dovers than stan-dard A3 but pro-duced \T1/cmr/bx/n/10 [more/fewer]
  []
 
-<img/ppo_training_reward.png, id=1485, 860.013pt x 439.6425pt>
+<figures/sinr_before_after_handover.pdf, id=1503, 350.83875pt x 202.72838pt>
+File: figures/sinr_before_after_handover.pdf Graphic file (type pdf)
+<use figures/sinr_before_after_handover.pdf>
+Package pdftex.def Info: figures/sinr_before_after_handover.pdf  used on input line 417.
+(pdftex.def)             Requested size: 448.12785pt x 258.96246pt.
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\beginL' on input line 420.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<def>-command' on input line 420.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\encodingdefault' on input line 420.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\endL' on input line 420.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\beginL' on input line 420.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\<def>-command' on input line 420.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\encodingdefault' on input line 420.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\endL' on input line 420.
+
+[53 <./figures/packet_loss_results.pdf>]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\beginL' on input line 420.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<def>-command' on input line 420.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\encodingdefault' on input line 420.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\endL' on input line 420.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\beginL' on input line 420.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\<def>-command' on input line 420.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\encodingdefault' on input line 420.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\endL' on input line 420.
+
+[54 <./img/pingpong_comparison.png (PNG copy)>]
+<img/ppo_training_reward.png, id=1539, 860.013pt x 439.6425pt>
 File: img/ppo_training_reward.png Graphic file (type png)
 <use img/ppo_training_reward.png>
-Package pdftex.def Info: img/ppo_training_reward.png  used on input line 503.
+Package pdftex.def Info: img/ppo_training_reward.png  used on input line 435.
 (pdftex.def)             Requested size: 473.02553pt x 241.81082pt.
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\beginL' on input line 506.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 506.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\encodingdefault' on input line 506.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\endL' on input line 506.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\beginL' on input line 506.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\<def>-command' on input line 506.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\encodingdefault' on input line 506.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\endL' on input line 506.
-
-[54]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\beginL' on input line 506.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 506.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\encodingdefault' on input line 506.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\endL' on input line 506.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\beginL' on input line 506.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\<def>-command' on input line 506.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\encodingdefault' on input line 506.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\endL' on input line 506.
-
-[55 <./img/pingpong_comparison.png (PNG copy)>]
-Overfull \hbox (24.7667pt too wide) in paragraph at lines 510--511
-[]\T1/artimes/b/n/10 After ap-prox-i-mately \T1/cmr/bx/n/10 [num-ber] \T1/artimes/b/n/10 episodes, the moving-average re-ward reached \T1/cmr/bx/n/10 [value] \T1/artimes/b/n/10 and showed \T1/cmr/bx/n/10 [sta-ble/continued]
+Overfull \hbox (24.7667pt too wide) in paragraph at lines 442--443
+[]\T1/artimes/m/n/10 After ap-prox-i-mately \T1/cmr/bx/n/10 [num-ber] \T1/artimes/m/n/10 episodes, the moving-average re-ward reached \T1/cmr/bx/n/10 [value] \T1/artimes/m/n/10 and showed \T1/cmr/bx/n/10 [sta-ble/continued]
  []
 
-<img/ppo_training_diagnostics.png, id=1494, 715.473pt x 569.9694pt>
+<img/ppo_training_diagnostics.png, id=1540, 715.473pt x 569.9694pt>
 File: img/ppo_training_diagnostics.png Graphic file (type png)
 <use img/ppo_training_diagnostics.png>
-Package pdftex.def Info: img/ppo_training_diagnostics.png  used on input line 516.
+Package pdftex.def Info: img/ppo_training_diagnostics.png  used on input line 448.
 (pdftex.def)             Requested size: 398.34009pt x 317.32823pt.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\beginL' on input line 522.
+(hyperref)                removing `\beginL' on input line 454.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 522.
+(hyperref)                removing `\<def>-command' on input line 454.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\encodingdefault' on input line 522.
+(hyperref)                removing `\encodingdefault' on input line 454.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\endL' on input line 522.
+(hyperref)                removing `\endL' on input line 454.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\beginL' on input line 522.
+(hyperref)                removing `\beginL' on input line 454.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\<def>-command' on input line 522.
+(hyperref)                removing `\<def>-command' on input line 454.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\encodingdefault' on input line 522.
+(hyperref)                removing `\encodingdefault' on input line 454.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\endL' on input line 522.
+(hyperref)                removing `\endL' on input line 454.
 
-[56 <./img/ppo_training_reward.png>]
-<img/lower_agent_training_reward.png, id=1503, 860.013pt x 439.6425pt>
+[55 <./figures/sinr_before_after_handover.pdf>]
+<img/lower_agent_training_reward.png, id=1555, 860.013pt x 439.6425pt>
 File: img/lower_agent_training_reward.png Graphic file (type png)
 <use img/lower_agent_training_reward.png>
-Package pdftex.def Info: img/lower_agent_training_reward.png  used on input line 529.
+Package pdftex.def Info: img/lower_agent_training_reward.png  used on input line 461.
 (pdftex.def)             Requested size: 373.44241pt x 190.90752pt.
 
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\beginL' on input line 541.
+LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 541.
+(hyperref)                removing `\beginL' on input line 468.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\encodingdefault' on input line 541.
+(hyperref)                removing `\<def>-command' on input line 468.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\endL' on input line 541.
+(hyperref)                removing `\encodingdefault' on input line 468.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\endL' on input line 468.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\beginL' on input line 541.
+(hyperref)                removing `\beginL' on input line 468.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\<def>-command' on input line 541.
+(hyperref)                removing `\<def>-command' on input line 468.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\encodingdefault' on input line 541.
+(hyperref)                removing `\encodingdefault' on input line 468.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\endL' on input line 541.
+(hyperref)                removing `\endL' on input line 468.
 
-[57 <./img/ppo_training_diagnostics.png> <./img/lower_agent_training_reward.png>]
-<img/joint_training_upper_global_reward.png, id=1512, 823.878pt x 425.1885pt>
+[56 <./img/ppo_training_reward.png> <./img/ppo_training_diagnostics.png>]
+<img/joint_training_upper_global_reward.png, id=1565, 823.878pt x 425.1885pt>
 File: img/joint_training_upper_global_reward.png Graphic file (type png)
 <use img/joint_training_upper_global_reward.png>
-Package pdftex.def Info: img/joint_training_upper_global_reward.png  used on input line 544.
+Package pdftex.def Info: img/joint_training_upper_global_reward.png  used on input line 476.
 (pdftex.def)             Requested size: 458.08844pt x 236.4106pt.
-<img/joint_training_lower_gnb0_reward.png, id=1513, 823.878pt x 425.1885pt>
+<img/joint_training_lower_gnb0_reward.png, id=1566, 823.878pt x 425.1885pt>
 File: img/joint_training_lower_gnb0_reward.png Graphic file (type png)
 <use img/joint_training_lower_gnb0_reward.png>
-Package pdftex.def Info: img/joint_training_lower_gnb0_reward.png  used on input line 555.
+Package pdftex.def Info: img/joint_training_lower_gnb0_reward.png  used on input line 487.
 (pdftex.def)             Requested size: 159.33907pt x 82.22694pt.
-<img/joint_training_lower_gnb1_reward.png, id=1514, 823.878pt x 425.1885pt>
+<img/joint_training_lower_gnb1_reward.png, id=1567, 823.878pt x 425.1885pt>
 File: img/joint_training_lower_gnb1_reward.png Graphic file (type png)
 <use img/joint_training_lower_gnb1_reward.png>
-Package pdftex.def Info: img/joint_training_lower_gnb1_reward.png  used on input line 560.
+Package pdftex.def Info: img/joint_training_lower_gnb1_reward.png  used on input line 492.
 (pdftex.def)             Requested size: 159.33907pt x 82.22694pt.
-<img/joint_training_lower_gnb2_reward.png, id=1515, 823.878pt x 425.1885pt>
+<img/joint_training_lower_gnb2_reward.png, id=1568, 823.878pt x 425.1885pt>
 File: img/joint_training_lower_gnb2_reward.png Graphic file (type png)
 <use img/joint_training_lower_gnb2_reward.png>
-Package pdftex.def Info: img/joint_training_lower_gnb2_reward.png  used on input line 565.
+Package pdftex.def Info: img/joint_training_lower_gnb2_reward.png  used on input line 497.
 (pdftex.def)             Requested size: 159.33907pt x 82.22694pt.
 
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\beginL' on input line 584.
+LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 584.
+(hyperref)                removing `\beginL' on input line 506.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\encodingdefault' on input line 584.
+(hyperref)                removing `\<def>-command' on input line 506.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\endL' on input line 584.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\beginL' on input line 584.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\<def>-command' on input line 584.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\encodingdefault' on input line 584.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\endL' on input line 584.
-
-[58 <./img/joint_training_upper_global_reward.png> <./img/joint_training_lower_gnb0_reward.png> <./img/joint_training_lower_gnb1_reward.png> <./img/joint_training_lower_gnb2_reward.png>]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\beginL' on input line 625.
+(hyperref)                removing `\encodingdefault' on input line 506.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 625.
+(hyperref)                removing `\endL' on input line 506.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\beginL' on input line 506.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\<def>-command' on input line 506.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\encodingdefault' on input line 506.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\endL' on input line 506.
+
+[57 <./img/lower_agent_training_reward.png> <./img/joint_training_upper_global_reward.png>]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\beginL' on input line 545.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\encodingdefault' on input line 625.
+(hyperref)                removing `\<def>-command' on input line 545.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\endL' on input line 625.
+(hyperref)                removing `\encodingdefault' on input line 545.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\endL' on input line 545.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\beginL' on input line 625.
+(hyperref)                removing `\beginL' on input line 545.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\<def>-command' on input line 625.
+(hyperref)                removing `\<def>-command' on input line 545.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\encodingdefault' on input line 625.
+(hyperref)                removing `\encodingdefault' on input line 545.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\endL' on input line 625.
+(hyperref)                removing `\endL' on input line 545.
+
+[58 <./img/joint_training_lower_gnb0_reward.png> <./img/joint_training_lower_gnb1_reward.png> <./img/joint_training_lower_gnb2_reward.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 555--556
+[]|\T1/cmr/bx/n/10 Expected fail-ure
+ []
+
+
+Underfull \hbox (badness 4254) in paragraph at lines 557--558
+[]|\T1/artimes/m/n/10 Reference con-fig-u-ra-
+ []
+
+
+Underfull \hbox (badness 2027) in paragraph at lines 559--559
+[]|\T1/artimes/m/n/10 Awareness of per-slice
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 559--560
+[]|\T1/artimes/m/n/10 Similar to-tal load
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 561--561
+[]|\T1/artimes/m/n/10 Without han-dover
+ []
+
+
+Underfull \hbox (badness 2538) in paragraph at lines 561--561
+[]|\T1/artimes/m/n/10 Soft cost as-signed to
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 561--561
+[]|\T1/artimes/m/n/10 Accepted han-dovers,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 561--561
+\T1/artimes/m/n/10 ping-pong ra-tio, and
+ []
+
+
+Underfull \hbox (badness 2512) in paragraph at lines 561--562
+[]|\T1/artimes/m/n/10 More han-dovers for
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 563--563
+[]|\T1/artimes/m/n/10 Without com-mand
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 563--563
+[]|\T1/artimes/m/n/10 Temporal con-sis-tency
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 563--563
+\T1/artimes/m/n/10 be-tween up-per com-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 563--563
+\T1/artimes/m/n/10 mands and lower
+ []
+
+
+Underfull \hbox (badness 1430) in paragraph at lines 563--564
+\T1/artimes/m/n/10 turely re-versed con-
+ []
+
+
+Underfull \hbox (badness 3219) in paragraph at lines 565--565
+[]|\T1/artimes/m/n/10 Without safe ad-mis-
+ []
+
+
+Underfull \hbox (badness 5231) in paragraph at lines 565--565
+\T1/artimes/m/n/10 TTT, cooldown, and
+ []
+
+
+Underfull \hbox (badness 4229) in paragraph at lines 565--565
+[]|\T1/artimes/m/n/10 Target over-load, post-
+ []
+
+
+Underfull \hbox (badness 5490) in paragraph at lines 565--565
+\T1/artimes/m/n/10 o-la-tion, and han-dover
+ []
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\beginL' on input line 581.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<def>-command' on input line 581.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\encodingdefault' on input line 581.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\endL' on input line 581.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\beginL' on input line 581.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\<def>-command' on input line 581.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\encodingdefault' on input line 581.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\endL' on input line 581.
 
 [59]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\beginL' on input line 771.
+(hyperref)                removing `\beginL' on input line 606.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 771.
+(hyperref)                removing `\<def>-command' on input line 606.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\encodingdefault' on input line 771.
+(hyperref)                removing `\encodingdefault' on input line 606.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\endL' on input line 771.
+(hyperref)                removing `\endL' on input line 606.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\beginL' on input line 771.
+(hyperref)                removing `\beginL' on input line 606.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\<def>-command' on input line 771.
+(hyperref)                removing `\<def>-command' on input line 606.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\encodingdefault' on input line 771.
+(hyperref)                removing `\encodingdefault' on input line 606.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\endL' on input line 771.
+(hyperref)                removing `\endL' on input line 606.
 
 [60]
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\beginL' on input line 804.
+Package caption Warning: \label without proper reference on input line 668.
+See the caption package documentation for explanation.
+
+
+LaTeX Warning: Reference `tab:statistical_results' on page \if@rlmain\I{61}\else\textLR{61}\fi undefined on input line 664.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 804.
+(hyperref)                removing `\beginL' on input line 665.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\encodingdefault' on input line 804.
+(hyperref)                removing `\<def>-command' on input line 665.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\endL' on input line 804.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\beginL' on input line 804.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\<def>-command' on input line 804.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\encodingdefault' on input line 804.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\endL' on input line 804.
-
-[61]) (./chapters/04-limitations.tex
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\beginL' on input line 1.
+(hyperref)                removing `\encodingdefault' on input line 665.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 1.
+(hyperref)                removing `\endL' on input line 665.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\beginL' on input line 665.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\<def>-command' on input line 665.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\encodingdefault' on input line 665.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\endL' on input line 665.
+
+[61]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\beginL' on input line 746.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\encodingdefault' on input line 1.
+(hyperref)                removing `\<def>-command' on input line 746.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\endL' on input line 1.
+(hyperref)                removing `\encodingdefault' on input line 746.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\endL' on input line 746.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\beginL' on input line 1.
+(hyperref)                removing `\beginL' on input line 746.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\<def>-command' on input line 1.
+(hyperref)                removing `\<def>-command' on input line 746.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\encodingdefault' on input line 1.
+(hyperref)                removing `\encodingdefault' on input line 746.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\endL' on input line 1.
+(hyperref)                removing `\endL' on input line 746.
 
 [62]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\beginL' on input line 786.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<def>-command' on input line 786.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\encodingdefault' on input line 786.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\endL' on input line 786.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\beginL' on input line 786.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\<def>-command' on input line 786.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\encodingdefault' on input line 786.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\endL' on input line 786.
+
+[63]) (./chapters/04-limitations.tex
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\beginL' on input line 1.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<def>-command' on input line 1.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\encodingdefault' on input line 1.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\endL' on input line 1.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\beginL' on input line 1.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\<def>-command' on input line 1.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\encodingdefault' on input line 1.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\endL' on input line 1.
+
+[64]
 Chapter 5.
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
@@ -4209,40 +4413,40 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `\endL' on input line 25.
 
-[63
+[65
 
 ]
-<img/limitation_network_geometry.png, id=1550, 1678.27pt x 944.52875pt>
+<img/limitation_network_geometry.png, id=1622, 1678.27pt x 944.52875pt>
 File: img/limitation_network_geometry.png Graphic file (type png)
 <use img/limitation_network_geometry.png>
 Package pdftex.def Info: img/limitation_network_geometry.png  used on input line 28.
 (pdftex.def)             Requested size: 478.00963pt x 269.02054pt.
-<img/limitation_sinr_vs_required_prbs.png, id=1552, 570.933pt x 353.1594pt>
+<img/limitation_sinr_vs_required_prbs.png, id=1624, 570.933pt x 353.1594pt>
 File: img/limitation_sinr_vs_required_prbs.png Graphic file (type png)
 <use img/limitation_sinr_vs_required_prbs.png>
 Package pdftex.def Info: img/limitation_sinr_vs_required_prbs.png  used on input line 45.
 (pdftex.def)             Requested size: 243.9851pt x 150.91792pt.
-<img/limitation_sinr_vs_spectral_efficiency.png, id=1553, 570.933pt x 353.1594pt>
+<img/limitation_sinr_vs_spectral_efficiency.png, id=1625, 570.933pt x 353.1594pt>
 File: img/limitation_sinr_vs_spectral_efficiency.png Graphic file (type png)
 <use img/limitation_sinr_vs_spectral_efficiency.png>
 Package pdftex.def Info: img/limitation_sinr_vs_spectral_efficiency.png  used on input line 52.
 (pdftex.def)             Requested size: 243.9851pt x 150.91792pt.
-<img/limitation_spectral_efficiency_vs_prbs.png, id=1554, 570.933pt x 353.1594pt>
+<img/limitation_spectral_efficiency_vs_prbs.png, id=1626, 570.933pt x 353.1594pt>
 File: img/limitation_spectral_efficiency_vs_prbs.png Graphic file (type png)
 <use img/limitation_spectral_efficiency_vs_prbs.png>
 Package pdftex.def Info: img/limitation_spectral_efficiency_vs_prbs.png  used on input line 61.
 (pdftex.def)             Requested size: 243.9851pt x 150.91792pt.
-<img/limitation_sinr_vs_throughput_per_prb.png, id=1555, 570.933pt x 353.1594pt>
+<img/limitation_sinr_vs_throughput_per_prb.png, id=1627, 570.933pt x 353.1594pt>
 File: img/limitation_sinr_vs_throughput_per_prb.png Graphic file (type png)
 <use img/limitation_sinr_vs_throughput_per_prb.png>
 Package pdftex.def Info: img/limitation_sinr_vs_throughput_per_prb.png  used on input line 68.
 (pdftex.def)             Requested size: 243.9851pt x 150.91792pt.
-<img/limitation_before_after_handover_kpis.png, id=1557, 715.473pt x 389.0535pt>
+<img/limitation_before_after_handover_kpis.png, id=1629, 715.473pt x 389.0535pt>
 File: img/limitation_before_after_handover_kpis.png Graphic file (type png)
 <use img/limitation_before_after_handover_kpis.png>
 Package pdftex.def Info: img/limitation_before_after_handover_kpis.png  used on input line 82.
 (pdftex.def)             Requested size: 243.9851pt x 132.66824pt.
-<img/limitation_normalized_kpi_change.png, id=1558, 643.203pt x 389.0535pt>
+<img/limitation_normalized_kpi_change.png, id=1630, 643.203pt x 389.0535pt>
 File: img/limitation_normalized_kpi_change.png Graphic file (type png)
 <use img/limitation_normalized_kpi_change.png>
 Package pdftex.def Info: img/limitation_normalized_kpi_change.png  used on input line 89.
@@ -4280,7 +4484,7 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `\endL' on input line 102.
 
-[64 <./img/limitation_network_geometry.png (PNG copy)>]
+[66 <./img/limitation_network_geometry.png (PNG copy)>]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\beginL' on input line 102.
@@ -4313,8 +4517,8 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `\endL' on input line 102.
 
-[65 <./img/limitation_sinr_vs_required_prbs.png> <./img/limitation_sinr_vs_spectral_efficiency.png> <./img/limitation_spectral_efficiency_vs_prbs.png> <./img/limitation_sinr_vs_throughput_per_prb.png> <./img/limitation_before_after_handover_kpis.png> <./img/limitation_normalized_kpi_change.png>]
-<img/limitation_joint_training.png, id=1573, 591.3pt x 344.925pt>
+[67 <./img/limitation_sinr_vs_required_prbs.png> <./img/limitation_sinr_vs_spectral_efficiency.png> <./img/limitation_spectral_efficiency_vs_prbs.png> <./img/limitation_sinr_vs_throughput_per_prb.png> <./img/limitation_before_after_handover_kpis.png> <./img/limitation_normalized_kpi_change.png>]
+<img/limitation_joint_training.png, id=1645, 591.3pt x 344.925pt>
 File: img/limitation_joint_training.png Graphic file (type png)
 <use img/limitation_joint_training.png>
 Package pdftex.def Info: img/limitation_joint_training.png  used on input line 121.
@@ -4352,73 +4556,73 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `\endL' on input line 136.
 
-[66]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\beginL' on input line 157.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 157.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\encodingdefault' on input line 157.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\endL' on input line 157.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\beginL' on input line 157.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\<def>-command' on input line 157.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\encodingdefault' on input line 157.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\endL' on input line 157.
-
-[67 <./img/limitation_joint_training.png (PNG copy)>]) (./chapters/04-conclusion.tex
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\beginL' on input line 1.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 1.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\encodingdefault' on input line 1.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\endL' on input line 1.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\beginL' on input line 1.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\<def>-command' on input line 1.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\encodingdefault' on input line 1.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\endL' on input line 1.
-
 [68]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\beginL' on input line 157.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<def>-command' on input line 157.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\encodingdefault' on input line 157.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\endL' on input line 157.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\beginL' on input line 157.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\<def>-command' on input line 157.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\encodingdefault' on input line 157.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\endL' on input line 157.
+
+[69 <./img/limitation_joint_training.png (PNG copy)>]) (./chapters/04-conclusion.tex
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\beginL' on input line 1.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<def>-command' on input line 1.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\encodingdefault' on input line 1.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\endL' on input line 1.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\beginL' on input line 1.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\<def>-command' on input line 1.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\encodingdefault' on input line 1.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\endL' on input line 1.
+
+[70]
 Chapter 6.
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
@@ -4468,7 +4672,7 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `\endL' on input line 27.
 
-[69
+[71
 
 ])
 
@@ -4503,7 +4707,7 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `\endL' on input line 119.
 
-[70]
+[72]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\beginL' on input line 119.
@@ -4536,7 +4740,7 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `\endL' on input line 119.
 
-[71] (./main.bbl)
+[73] (./main.bbl)
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\beginL' on input line 122.
@@ -4569,7 +4773,7 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `\endL' on input line 122.
 
-[72
+[74
 
 
 ] (./main.aux)
@@ -4581,22 +4785,25 @@ L3 programming layer <2026-01-19>
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
+
+LaTeX Warning: There were undefined references.
+
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 2F012794886A40B85879072647037E2D;30151.
+(rerunfilecheck)             Checksum: 043339085E2A8029BB55005C0227A641;30830.
  ) 
 Here is how much of TeX's memory you used:
- 35277 strings out of 467533
- 676575 string characters out of 5422138
- 1126075 words of memory out of 5000000
- 63097 multiletter control sequences out of 15000+600000
- 657161 words of font info for 90 fonts, out of 8000000 for 9000
+ 35319 strings out of 467533
+ 678089 string characters out of 5422138
+ 1126595 words of memory out of 5000000
+ 63127 multiletter control sequences out of 15000+600000
+ 659326 words of font info for 98 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 89i,14n,107p,898b,850s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texlive/texmf-dist/fonts/type1/arabi/arabeyes/ae_almohanad_bold.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1440.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1728.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx2488.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0500.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0700.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0800.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1440.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1440.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt1000.pfb>
-Output written on main.pdf (83 pages, 16440877 bytes).
+ 89i,14n,107p,937b,850s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texlive/texmf-dist/fonts/type1/arabi/arabeyes/ae_almohanad_bold.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1440.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1728.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx2488.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0500.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0700.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0800.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1440.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1440.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt1000.pfb>
+Output written on main.pdf (85 pages, 17280351 bytes).
 PDF statistics:
- 1832 PDF objects out of 2073 (max. 8388607)
- 1592 compressed objects within 16 object streams
- 454 named destinations out of 1000 (max. 500000)
- 1468 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1910 PDF objects out of 2073 (max. 8388607)
+ 1649 compressed objects within 17 object streams
+ 460 named destinations out of 1000 (max. 500000)
+ 1517 words of extra memory for PDF output out of 10000 (max. 10000000)
 

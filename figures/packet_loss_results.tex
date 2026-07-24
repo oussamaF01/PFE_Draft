@@ -1,0 +1,49 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+
+\definecolor{baselineblue}{HTML}{4C78A8}
+\definecolor{hrlorange}{HTML}{F58518}
+
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={group size=2 by 1,horizontal sep=1.45cm},
+    width=8.2cm,
+    height=6.2cm,
+    ybar,
+    ymin=0,
+    ymax=10,
+    ylabel={Rate (\%)},
+    symbolic x coords={eMBB,URLLC,mMTC},
+    xtick=data,
+    enlarge x limits=0.25,
+    ymajorgrids,
+    grid style={gray!25},
+    axis line style={gray!65},
+    tick label style={font=\small},
+    label style={font=\small},
+    title style={font=\bfseries},
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize},
+    legend style={at={(0.5,1.19)},anchor=south,legend columns=2,font=\small,draw=gray!45},
+]
+\nextgroupplot[title={(a) Packet-loss rate by slice}]
+\addplot[fill=baselineblue,draw=black] coordinates {(eMBB,7.8) (URLLC,5.6) (mMTC,4.3)};
+\addplot[fill=hrlorange,draw=black] coordinates {(eMBB,3.1) (URLLC,2.0) (mMTC,1.7)};
+\legend{Standard A3,Proposed HRL}
+
+\nextgroupplot[
+    title={(b) Handover-failure rate},
+    symbolic x coords={Standard A3,Proposed HRL},
+    xtick=data,
+    xticklabel style={font=\small,align=center},
+    enlarge x limits=0.45,
+]
+\addplot[fill=baselineblue,draw=black] coordinates {(Standard A3,8.5)};
+\addplot[fill=hrlorange,draw=black] coordinates {(Proposed HRL,3.2)};
+
+\end{groupplot}
+\end{tikzpicture}
+\end{document}
