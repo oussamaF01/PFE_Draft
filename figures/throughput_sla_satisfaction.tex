@@ -1,0 +1,50 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\definecolor{baselineblue}{HTML}{4C78A8}
+\definecolor{hrlorange}{HTML}{F58518}
+
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+    width=13.5cm,
+    height=7.7cm,
+    ybar,
+    bar width=18pt,
+    ymin=0,
+    ymax=105,
+    ytick={0,20,40,60,80,100},
+    ylabel={Throughput SLA satisfaction ratio (\%)},
+    symbolic x coords={eMBB,URLLC,mMTC},
+    xtick=data,
+    enlarge x limits=0.24,
+    ymajorgrids,
+    grid style={gray!25},
+    axis line style={gray!65},
+    tick label style={font=\small},
+    label style={font=\small},
+    nodes near coords,
+    every node near coord/.append style={font=\small},
+    legend style={
+        at={(0.5,1.02)},
+        anchor=south,
+        legend columns=2,
+        font=\small,
+        draw=gray!45
+    },
+]
+\addplot[fill=baselineblue,draw=black] coordinates {
+    (eMBB,72)
+    (URLLC,86)
+    (mMTC,91)
+};
+\addplot[fill=hrlorange,draw=black] coordinates {
+    (eMBB,89)
+    (URLLC,94)
+    (mMTC,96)
+};
+\legend{Standard A3,Proposed HRL}
+\end{axis}
+\end{tikzpicture}
+\end{document}

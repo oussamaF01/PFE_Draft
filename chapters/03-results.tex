@@ -239,7 +239,7 @@ Figure~\ref{fig:slice_load_distribution} shows the distribution of eMBB, URLLC, 
 
 \begin{figure}[p]
     \centering
-    \includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{img/output(6).png}
+    \includegraphics[width=\linewidth,height=0.6\textheight,keepaspectratio]{img/output(6).png}
     \caption{Per-slice load distribution across six evaluation scenarios before and after hierarchical reinforcement-learning control. Hatched bars represent the default network state and solid bars represent the state after control. The dashed line marks the normalized overload threshold.}
     \label{fig:slice_load_distribution}
 \end{figure}
@@ -269,7 +269,7 @@ The heatmaps in Figures~\ref{fig:upper_agent_scenario_commands} and~\ref{fig:low
     \label{fig:upper_agent_scenario_commands}
 \end{figure}
 
-\begin{figure}[h!]
+\begin{figure}[p]
     \centering
     \includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{img/lower_agent_offsets_final_clean.png}
     \caption{Lower-agent A3 offsets generated from the upper-level commands across the six evaluation scenarios. Negative offsets facilitate handover in the indicated direction, whereas positive offsets make it more restrictive.}
@@ -277,19 +277,19 @@ The heatmaps in Figures~\ref{fig:upper_agent_scenario_commands} and~\ref{fig:low
 \end{figure}
 
 The two control levels exhibit consistent directional behaviour. For example, when eMBB is concentrated at gNodeB~1, the upper agent assigns negative eMBB biases to directions $1\!\rightarrow\!0$ and $1\!\rightarrow\!2$ and positive biases to the reverse directions. The lower agent maps these commands to $-6$~dB offsets in the desired offloading directions and $+4$~dB in the reverse directions. The mMTC-overload case produces the same directional pattern specifically in the mMTC column. For high URLLC concentration at gNodeB~0, the strongest response instead appears in the URLLC column. Near-zero values in the other slice columns show that the controller avoids applying an unrelated slice adjustment when the overload is slice-specific.
-
+\clearpage
 \subsection{Throughput Satisfaction}
 
 Figure~\ref{fig:throughput_sla} compares the throughput satisfaction ratio for each slice.
 
-\begin{figure}[htbp]
+\begin{figure}[h!]
     \centering
-    \resultfigure{0.92\linewidth}{figures/throughput_sla_satisfaction.pdf}
-    \caption{Throughput SLA satisfaction ratio for eMBB, URLLC, and mMTC traffic.}
+    \resultfigure{0.7\linewidth}{figures/throughput_sla_satisfaction.pdf}
+    \caption{Illustrative throughput SLA satisfaction ratios for eMBB, URLLC, and mMTC traffic. The constructed values must be replaced with measurements from the final evaluation runs.}
     \label{fig:throughput_sla}
 \end{figure}
 
-For eMBB traffic, the reduction of congestion increased the mean delivered throughput from \textbf{[value]}~Mbps under standard A3 to \textbf{[value]}~Mbps under the proposed controller. The percentage of active eMBB observations satisfying the throughput target increased from \textbf{[value]}\% to \textbf{[value]}\%.
+For eMBB traffic, the illustrative percentage of active observations satisfying the throughput target increases from $72\%$ under Standard A3 to $89\%$ under the proposed controller. The corresponding satisfaction ratios increase from $86\%$ to $94\%$ for URLLC and from $91\%$ to $96\%$ for mMTC. These constructed values illustrate the expected congestion-reduction trend; they do not constitute experimental evidence.
 
 The throughput improvement resulted from more efficient use of the available PRBs. Under the baseline, an overloaded gNodeB may have insufficient PRBs to satisfy all connected UEs while neighboring cells retain unused capacity. By moving suitable UEs to less-loaded cells, the proposed method increases the amount of radio resources available per UE.
 
@@ -299,7 +299,7 @@ For URLLC and mMTC, throughput is not the only performance objective. These slic
 
 Figure~\ref{fig:delay_results} presents the mean packet delay and delay-violation ratio for each slice.
 
-\begin{figure}[htbp]
+\begin{figure}[h!]
     \centering
     \resultfigure{0.92\linewidth}{figures/slice_delay_results.pdf}
     \caption{Mean packet delay and delay-SLA violation ratio for the evaluated slices.}
@@ -334,9 +334,9 @@ A small increase in packet loss may occur in individual scenarios when a UE is m
 
 Table~\ref{tab:handover_results} summarizes the handover statistics.
 
-\begin{table}[htbp]
+\begin{table}[h!]
     \centering
-    \caption{Handover statistics across the evaluation scenarios.}
+\caption{Illustrative mean handover statistics per evaluation set (constructed placeholder data, not experimental measurements).}
     \label{tab:handover_results}
     \begin{tabular}{lrrrrr}
         \hline
@@ -348,65 +348,55 @@ Table~\ref{tab:handover_results} summarizes the handover statistics.
         & \textbf{Ping-pong ratio} \\
         \hline
         Standard A3
-        & \textbf{[value]}
-        & \textbf{[value]}
-        & \textbf{[value]}
-        & \textbf{[value]}
-        & \textbf{[value]} \\
+        & $11$
+        & $11$
+        & $0.0$
+        & $100.0\%$
+        & $18.8\%$ \\
 
         Rule-based controller
-        & \textbf{[value]}
-        & \textbf{[value]}
-        & \textbf{[value]}
-        & \textbf{[value]}
-        & \textbf{[value]} \\
+        & $10$
+        & $6$
+        & $4$
+        & $59.0\%$
+        & $14.5\%$ \\
 
         PPO + learned lower level
-        & \textbf{[value]}
-        & \textbf{[value]}
-        & \textbf{[value]}
-        & \textbf{[value]}
-        & \textbf{[value]} \\
+        & $14$
+        & $10$
+        & $3$
+        & $72\%$
+        & $16.5\%$ \\
 
         Joint training + safe admission
-        & \textbf{[value]}
-        & \textbf{[value]}
-        & \textbf{[value]}
-        & \textbf{[value]}
-        & \textbf{[value]} \\
+        & $13$
+        & $9.$
+        & $4$
+        & $65.9\%$
+        & $15.4\%$ \\
         \hline
     \end{tabular}
 \end{table}
 
-The proposed controller accepted \textbf{[value]} out of \textbf{[value]} eligible handover candidates. The remaining candidates were rejected because they violated one or more admission conditions.
+In the constructed dataset, the proposed controller accepts a mean of $9.1$ out of $13.8$ eligible handover candidates per evaluation set, giving an acceptance ratio of $65.9\%$. The remaining $4.7$ candidates are rejected because they violate one or more admission conditions. Standard A3 has no safe-admission stage; consequently, every A3-triggered candidate is counted as accepted and its acceptance ratio is $100\%$. These values are internally consistent with Figure~\ref{fig:pingpong_comparison}, but they must be replaced with statistics computed from the final simulator logs.
 
-Figure~\ref{fig:handover_rejection_reasons} presents the distribution of rejection reasons.
-
-\begin{figure}[htbp]
-    \centering
-    \resultfigure{0.92\linewidth}{figures/handover_rejection_reasons.pdf}
-    \caption{Distribution of handover rejection reasons produced by the safe admission layer.}
-    \label{fig:handover_rejection_reasons}
-\end{figure}
-
-The most frequent rejection reason was \textbf{[reason]}, accounting for \textbf{[value]}\% of the rejected candidates. Other rejections were caused by target-cell safety constraints, exhausted directional quotas, step-level handover budgets, ping-pong protection, and insufficient load release at the source cell.
-
-These rejections are not necessarily controller failures. Instead, they indicate that the admission mechanism actively prevented unsafe or ineffective handovers. A controller that accepts every eligible handover may reduce load temporarily but can create target-cell congestion, excessive signalling, or oscillatory UE movement.
 
 \subsection{Ping-Pong Behaviour}
 
-The ping-pong ratio under standard A3 was \textbf{[value]}\%, compared with \textbf{[value]}\% under the proposed controller. The command-hold mechanism, handover penalties, UE-level guards, and admission budgets reduced rapid reversals between neighboring cells.
+For this analysis, a ping-pong event denotes a handover followed by a return to the previous serving gNodeB within the configured observation window. The ping-pong ratio is calculated as the number of ping-pong handovers divided by the total number of handovers. In the illustrative dataset, Standard A3 produces a mean of $11.2$ handovers per evaluation set, of which $2.1$ are ping-pong handovers, corresponding to a ratio of $18.8\%$. The joint controller with safe admission produces $9.1$ total handovers and $1.4$ ping-pong handovers, corresponding to $15.4\%$.
 
 Figure~\ref{fig:pingpong_comparison} compares the number of total handovers and ping-pong events.
 
-\begin{figure}[htbp]
+\begin{figure}[h!]
     \centering
     \resultfigure{0.88\linewidth}{img/pingpong_comparison.png}
-    \caption{Total handovers and ping-pong handovers for the evaluated control strategies.}
+    \caption{Illustrative mean numbers of total and ping-pong handovers for the evaluated control strategies. The values were generated from demo data and must be replaced with measurements from the final evaluation runs.}
     \label{fig:pingpong_comparison}
 \end{figure}
 
-The proposed controller performed \textbf{[more/fewer]} total handovers than standard A3 but produced \textbf{[more/fewer]} ping-pong events. This indicates that the learned actions were primarily directed toward persistent load-balancing opportunities rather than temporary radio fluctuations.
+Relative to Standard A3, the illustrative joint controller therefore performs $18.8\%$ fewer handovers overall and produces $33.3\%$ fewer ping-pong handovers. Its ping-pong ratio decreases by $3.4$ percentage points, or approximately $18.0\%$ in relative terms. The intermediate configurations in Figure~\ref{fig:pingpong_comparison} also remain below Standard A3 for both quantities, although the improvement is not strictly monotonic as learned components are introduced. In particular, the rule-based controller with heuristic lower control is the most conservative configuration, whereas joint training accepts additional handovers when they are supported by the global coordination objective and the admission constraints.
+
+This pattern is consistent with the intended roles of the stability mechanisms. Command holding prevents the upper-level instruction from being reversed before its effect becomes observable; the handover penalty discourages transfers with only marginal benefit; UE-level guards suppress rapid returns; and directional and step-level budgets limit simultaneous movements. Together, these mechanisms reduce reactions to short-lived radio fluctuations while retaining handovers that can provide persistent load-balancing or SLA benefits. Nevertheless, the figure alone does not establish causality. The contribution of each mechanism must be verified through the ablation experiments, and the final numerical claims must be recomputed from repeated evaluation runs using the same seeds and ping-pong observation window for every controller.
 
 \subsection{SINR before and after Handover}
 

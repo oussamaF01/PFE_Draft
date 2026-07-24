@@ -662,6 +662,10 @@ INPUT ./img/lower_agent_offsets_final_clean.png
 INPUT ./img/lower_agent_offsets_final_clean.png
 INPUT ./img/lower_agent_offsets_final_clean.png
 INPUT ./img/lower_agent_offsets_final_clean.png
+INPUT ./figures/throughput_sla_satisfaction.pdf
+INPUT ./figures/throughput_sla_satisfaction.pdf
+INPUT ./figures/throughput_sla_satisfaction.pdf
+INPUT ./figures/throughput_sla_satisfaction.pdf
 INPUT ./figures/packet_loss_results.pdf
 INPUT ./figures/packet_loss_results.pdf
 INPUT ./figures/packet_loss_results.pdf

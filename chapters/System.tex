@@ -1637,24 +1637,6 @@ The upper and lower objectives remain separate:
 
 The admission layer described in Section~\ref{subsec:safe_admission} remains active during all joint-training exploration.
 
-\begin{figure}[h!]
-    \centering
-    \fbox{
-        \parbox[c][6.8cm][c]{0.88\linewidth}{
-            \centering
-            \textbf{Placeholder for final joint training}\\[0.3cm]
-            Global State $\rightarrow$ PPO $\rightarrow$ Commands\\[0.2cm]
-            Local States + Commands $\rightarrow$ Shared TD3 Instances
-            $\rightarrow$ Offsets\\[0.2cm]
-            Safe Admission $\rightarrow$ Environment\\[0.2cm]
-            Window-Level Global Reward $\rightarrow$ PPO
-            \qquad
-            Step-Level Local Rewards $\rightarrow$ TD3
-        }
-    }
-    \caption{Joint training initialized from the separately pretrained upper and lower policies.}
-    \label{fig:joint_training_architecture}
-\end{figure}
 \newpage
 \subsection{Baselines and Ablation Design}
 
